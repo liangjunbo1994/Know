@@ -7,7 +7,7 @@ import sys
 root = Path(__file__).resolve().parent.parent
 text = (root / "深度学习与智能系统学习地图.md").read_text(encoding="utf8")
 intro, *parts = text.split("\n## ")
-assert len(parts) == 15
+assert parts
 menu, blocks = [], []
 count = focus = 0
 for i, part in enumerate(parts):
@@ -20,14 +20,16 @@ for i, part in enumerate(parts):
         level, name, desc = line.removeprefix("- ").split("｜")
         assert level in ("重点", "速览", "查阅")
         if "--scaffold" in sys.argv:
-            assert re.fullmatch(r"[\w-]+", title) and re.fullmatch(r"[\w-]+", name)
+            assert re.fullmatch(r"[\w-]+", title)
+            if i in (0, 1, 2) or title == "前沿技术追踪":
+                assert re.fullmatch(r"[\w -]+", name)
             folder.mkdir(exist_ok=True)
             stem = f"{j:02d}-{name}" if i in (1, 2) else name
             if i in (0, 1):
                 target = folder / (stem + ".md")
                 if not target.exists():
                     target.write_text(f"# {name}\n\n大纲 · {level}｜{desc}\n", encoding="utf8")
-            elif i in (2, 13, 14):
+            elif title in ("计算机视觉", "前沿技术追踪"):
                 (folder / stem).mkdir(exist_ok=True)
         count += 1
         focus += level == "重点"
@@ -43,7 +45,7 @@ if "--scaffold" in sys.argv:
     for name in ("papers", "implementations", "notebooks", "assets", "projects"):
         (root / name).mkdir(exist_ok=True)
 page = (root / "web/reader.html").read_text(encoding="utf8")
-for key, value in dict(menu="".join(menu), blocks="\n".join(blocks), count=count, focus=focus,
+for key, value in dict(menu="".join(menu), blocks="\n".join(blocks), modules=len(parts), count=count, focus=focus,
                        route=escape(intro.strip().splitlines()[-1])).items():
     page = page.replace("{{" + key + "}}", str(value))
 assert "{{" not in page
