@@ -72,6 +72,26 @@ em{margin-left:auto;font:13px system-ui;color:var(--muted);white-space:nowrap;pa
  ol{padding-left:18px}
  li:before{left:-23px}
 }
+.read,article a{color:var(--blue)}
+.read:hover,article a:hover{text-decoration:underline;text-underline-offset:4px}
+body.reading :is(.cover,main,header input){display:none}
+article{width:min(740px,90%);margin:36px auto 80px;line-height:1.85;overflow-wrap:anywhere}
+article>small{float:right}
+article h1{font-size:clamp(29px,4vw,40px);margin:22px 0}
+article h2{font-size:21px;margin:34px 0 12px}
+article p{color:var(--ink);margin:14px 0}
+article strong{font-size:inherit}
+article table{display:block;overflow:auto;border-collapse:collapse;font-size:15px;line-height:1.65}
+article th,article td{text-align:left;padding:12px;border-bottom:1px solid var(--line);vertical-align:top;min-width:100px}
+article tr>*:last-child{width:100%}
+article th,article code{background:var(--wash)}
+article code{padding:2px 5px;border-radius:4px;font-size:.92em}
+article pre{background:var(--ink);color:white;overflow:auto;padding:18px;line-height:1.6;border-radius:8px}
+article pre code{padding:0;background:none}
+article blockquote{border-left:3px solid var(--blue);margin:24px 0;padding-left:18px}
+article footer{border-top:1px solid var(--line);margin-top:36px;padding-top:20px;display:flex;justify-content:space-between;gap:18px;font-size:15px}
+article footer a:last-child{text-align:right}
+@media(prefers-reduced-motion:no-preference){article{animation:appear .2s ease-out}}
 </style>
 <body id="top">
 <header><div class="wrap"><a href="#top">Know</a><small>算法学习手册</small>
@@ -97,6 +117,7 @@ em{margin-left:auto;font:13px system-ui;color:var(--muted);white-space:nowrap;pa
 <p id="empty" role="status" hidden>没有匹配的专题。请更换关键词或切回全部大纲。</p>
 {{blocks}}
 </section></main>
+{{articles}}
 <script>
 const $=s=>document.querySelector(s)
 const groups=[...document.querySelectorAll('details')]
@@ -139,11 +160,18 @@ function filter(){
     }
     g.querySelector('small').textContent=n+' 个专题'
     links[i].hidden=g.hidden=n===0
-    g.open=!!n&&(priority||!!term||i===0||i===7)
+    g.open=!!n&&(priority||!!term||i===0||i===1)
   })
   sync()
 }
+const homeTitle=document.title
+const articles=[...document.querySelectorAll('article')]
 function jump(){
+  const reading=articles.find(a=>'#'+a.id===location.hash)
+  document.body.classList.toggle('reading',!!reading)
+  articles.forEach(a=>a.hidden=a!==reading)
+  document.title=reading?reading.querySelector('h1').textContent+' · Know':homeTitle
+  if(reading||location.hash==='#top'){window.scrollTo(0,0);return}
   const g=groups.find(g=>'#'+g.id===location.hash)
   if(!g)return
   if(g.hidden){priority=false;$('input').value='';filter()}

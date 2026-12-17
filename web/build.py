@@ -3,12 +3,14 @@ from html import escape
 from pathlib import Path
 import re
 import sys
+import markdown
 
 root = Path(__file__).resolve().parent.parent
 text = (root / "深度学习与智能系统学习地图.md").read_text(encoding="utf8")
 intro, *parts = text.split("\n## ")
 assert parts
 menu, blocks = [], []
+lessons = []
 count = focus = 0
 for i, part in enumerate(parts):
     header, _, *lines = part.strip().splitlines()
@@ -43,11 +45,20 @@ for i, part in enumerate(parts):
                 (folder / stem).mkdir(exist_ok=True)
         count += 1
         focus += level == "重点"
-        rows.append(f'<li data-level="{level}"><i>{j:02d}</i><div><b>{escape(name)}</b>'
+        topic = escape(name)
+        if num in ("00", "01"):
+            prefix = "" if num == "00" else f"{j:02d}-"
+            source = (folder / f"{prefix}{name}.md").read_text(encoding="utf8")
+            assert source.startswith(f"# {name}\n") and "大纲 · " not in source
+            key = f"read-{num}-{j:02d}"
+            body = markdown.markdown(source, extensions=["tables", "fenced_code"])
+            lessons.append((key, topic, num, escape(title), body))
+            topic = f'<a class="read" href="#{key}">{topic}　阅读 →</a>'
+        rows.append(f'<li data-level="{level}"><i>{j:02d}</i><div><b>{topic}</b>'
                     f'<p>{escape(desc)}</p></div><em>{level}</em></li>')
     label = escape(title)
     menu.append(f'<a href="#m{num}"><i>{num}</i>{label}</a>')
-    opened = " open" if i in (0, 7) else ""
+    opened = " open" if i in (0, 1) else ""
     content = []
     for heading, items in sections:
         assert items
@@ -59,12 +70,22 @@ for i, part in enumerate(parts):
 if "--scaffold" in sys.argv:
     for name in ("papers", "implementations", "notebooks", "assets", "projects"):
         (root / name).mkdir(exist_ok=True)
+articles = []
+for k, (key, topic, num, module, body) in enumerate(lessons):
+    prev = (f'<a href="#{lessons[k-1][0]}">← {lessons[k-1][1]}</a>'
+            if k else '<a href="#top">← 学习地图</a>')
+    nxt = (f'<a href="#{lessons[k+1][0]}">{lessons[k+1][1]} →</a>'
+           if k+1 < len(lessons) else '<a href="#m01">返回目录 ↑</a>')
+    articles.append(f'<article id="{key}" hidden><a href="#m{num}">← {num} {module}</a>'
+                    f'<small>第 {k+1} / {len(lessons)} 篇</small>{body}'
+                    f'<footer>{prev}{nxt}</footer></article>')
 page = (root / "web/reader.html").read_text(encoding="utf8")
 for key, value in dict(menu="".join(menu), blocks="\n".join(blocks), modules=len(parts), count=count, focus=focus,
-                       route=escape(intro.strip().splitlines()[-1])).items():
+                       articles="\n".join(articles), route=escape(intro.strip().splitlines()[-1])).items():
     page = page.replace("{{" + key + "}}", str(value))
 assert "{{" not in page
 assert set(re.findall('href="#(m[0-9]+)"', page)) == set(re.findall('id="(m[0-9]+)"', page))
+assert not set(re.findall(r'href="#([^"]+)"', page)).difference(re.findall(r' id="([^"]+)"', page))
 output = root / "_site" if "--site" in sys.argv else root
 output.mkdir(exist_ok=True)
 (output / "index.html").write_text(page, encoding="utf8")
