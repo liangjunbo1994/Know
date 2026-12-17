@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Know · 深度学习与智能系统</title>
+<style>
+:root{--blue:#244fd4;--ink:#152443;--muted:#586983;--line:#dce3ef;--wash:#edf3ff}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.65 system-ui,"PingFang SC",sans-serif}
+.wrap,main{width:min(1150px,90%);margin:auto}
+header,.bar,summary,li,header .wrap{display:flex;align-items:center;gap:18px}
+header{height:68px;border-bottom:1px solid var(--line);background:white}
+a{text-decoration:none;color:inherit}
+header a{font:bold 27px system-ui;letter-spacing:-1.4px}
+header a:before{content:"";display:inline-block;width:23px;height:20px;margin-right:11px;background:repeating-linear-gradient(90deg,var(--blue) 0 5px,transparent 5px 9px);transform:skew(-24deg)}
+small,p,i{color:var(--muted)}
+header small{border-left:1px solid var(--line);padding-left:18px}
+input{margin-left:auto;width:min(45vw,285px);padding:10px 16px;background:#f6f8fc;border:1px solid var(--line);border-radius:22px;font:14px system-ui}
+.cover{position:relative;overflow:hidden;background:#f1f6ff;border-bottom:1px solid var(--line)}
+.cover .wrap{position:relative;padding:48px 0}
+svg{position:absolute;right:0;top:0;height:100%;width:52%;color:var(--blue)}
+i,.kicker{font:500 13px ui-monospace,monospace;letter-spacing:.05em}
+.kicker{color:var(--blue);letter-spacing:.15em}
+h1{font-size:clamp(32px,4vw,56px);line-height:1.25;margin:13px 0 14px;letter-spacing:-.04em}
+p{margin:0}
+main{display:grid;grid-template-columns:220px minmax(0,1fr);gap:6%;padding:36px 0 100px}
+nav,.bar{position:sticky;top:0;background:white}
+nav{align-self:start;max-height:100vh;overflow:auto;padding:10px 0}
+nav a{display:block;font-size:14px;padding:7px 12px;border-radius:6px;transition:background .2s}
+nav a:hover,nav a.active{background:var(--wash);color:var(--blue)}
+nav i{margin-right:15px}
+nav .kicker{display:block;margin:0 12px 14px}
+.bar{padding:4px 0 12px;border-bottom:2px solid var(--ink);z-index:1}
+button{background:none;border:0;padding:8px 0;font:500 15px system-ui;color:var(--muted);cursor:pointer}
+button[aria-pressed=true],button:hover{color:var(--blue);font-weight:650}
+#expand{margin-left:auto;font-size:14px}
+details{scroll-margin-top:64px;border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:22px 0}
+summary::-webkit-details-marker{display:none}
+summary i{color:var(--blue);font-size:17px}
+strong{font-size:21px;letter-spacing:-.02em}
+summary small{margin-left:auto}
+summary:after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 6px 4px;transition:transform .2s}
+details[open] summary:after{transform:rotate(225deg);margin-top:7px}
+summary:hover,details[open] strong{color:var(--blue)}
+ol{margin:0 0 22px 9px;padding:0 0 0 26px;border-left:1px solid #c7d7fb}
+li{position:relative;padding:11px 0;gap:14px}
+li:before{content:"";position:absolute;left:-30px;width:7px;height:7px;background:white;border:1px solid #9cb3ef;border-radius:50%}
+li p{font-size:14px;margin-top:2px;overflow-wrap:anywhere}
+em{margin-left:auto;font:13px system-ui;color:var(--muted);white-space:nowrap;padding:3px 8px}
+[data-level=重点] em{background:var(--wash);color:var(--blue);border-radius:5px}
+#route,#empty{padding:20px 0;scroll-margin-top:64px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){
+ svg,details[open] ol{animation:appear .32s ease-out}
+ @keyframes appear{from{opacity:.1;transform:translateY(5px)}}
+}
+@media(max-width:800px){
+ main{display:block;padding-top:8px}
+ nav{display:flex;position:static;white-space:nowrap;gap:4px;margin-bottom:10px}
+ nav .kicker,header small,li i{display:none}
+ nav i{margin-right:6px}
+ svg{width:100%;height:112px;top:auto;bottom:-16px}
+ .cover .wrap{padding:30px 0 94px}
+ .cover p{font-size:14px}
+ strong{font-size:17px}
+ summary,.bar{gap:12px}
+ summary small,em{font-size:12px}
+ button,#expand{font-size:13px}
+ ol{padding-left:18px}
+ li:before{left:-23px}
+}
+</style>
+<body id="top">
+<header><div class="wrap"><a href="#top">Know</a><small>算法学习手册</small>
+<input type="search" aria-label="搜索模块、专题或模型" placeholder="搜索专题或模型，如 GRPO"></div></header>
+<div class="cover">
+<svg viewBox="0 0 600 245" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="currentColor">
+<defs><path id="wave" d="M0 150 C160 215 150 -45 314 100 S490 249 660 20"/></defs>
+<g opacity=".52" stroke-width=".85" id="mesh"></g>
+</svg>
+<div class="wrap"><span class="kicker">KNOW　/　学习地图</span>
+<h1>深度学习与智能系统</h1>
+<p>15 个模块　·　80 个专题　·　55 个重点</p></div></div>
+<main>
+<nav aria-label="模块索引"><span class="kicker">模块索引</span><a href="#m00"><i>00</i>技术发展全景</a><a href="#m01"><i>01</i>深度学习基础</a><a href="#m02"><i>02</i>计算机视觉</a><a href="#m03"><i>03</i>自然语言处理</a><a href="#m04"><i>04</i>自监督与表示学习</a><a href="#m05"><i>05</i>生成模型</a><a href="#m06"><i>06</i>强化学习</a><a href="#m07"><i>07</i>大语言模型</a><a href="#m08"><i>08</i>多模态大模型</a><a href="#m09"><i>09</i>RAG与知识系统</a><a href="#m10"><i>10</i>智能体</a><a href="#m11"><i>11</i>具身智能</a><a href="#m12"><i>12</i>AI基础设施</a><a href="#m13"><i>13</i>前沿技术追踪</a><a href="#m14"><i>14</i>数学基础</a></nav>
+<section>
+<div class="bar">
+<button id="all" aria-pressed="true">全部大纲</button>
+<button id="focus" aria-pressed="false">只看重点</button>
+<button id="path" aria-expanded="false">学习路线</button>
+<button id="expand">全部展开</button>
+</div>
+<p id="route" hidden>建议主线：00 全景 → 03 Transformer → 07 大语言模型 → 06 强化学习 → 09 检索 → 10 智能体 → 08 多模态 → 11 具身智能。穿插 12 工程与 13 前沿。</p>
+<p id="empty" role="status" hidden>没有匹配的专题。请更换关键词或切回全部大纲。</p>
+<details id="m00" open><summary><i>00</i><strong>技术发展全景</strong><small>3 个专题</small></summary><ol><li data-level="速览"><i>01</i><div><b>人工智能发展时间线</b><p>从 AlexNet、Transformer 到推理模型与 VLA</p></div><em>速览</em></li><li data-level="重点"><i>02</i><div><b>核心技术演进关系</b><p>视觉、语言、生成与决策如何汇合</p></div><em>重点</em></li><li data-level="重点"><i>03</i><div><b>必读论文清单</b><p>奠基工作、近年技术报告与可复现实验</p></div><em>重点</em></li></ol></details>
+<details id="m01"><summary><i>01</i><strong>深度学习基础</strong><small>6 个专题</small></summary><ol><li data-level="速览"><i>01</i><div><b>深度学习的起源</b><p>特征工程、表示学习与规模化训练</p></div><em>速览</em></li><li data-level="速览"><i>02</i><div><b>神经网络与反向传播</b><p>计算图、梯度传播与残差连接</p></div><em>速览</em></li><li data-level="速览"><i>03</i><div><b>激活函数</b><p>ReLU、GELU、SiLU 与 SwiGLU</p></div><em>速览</em></li><li data-level="重点"><i>04</i><div><b>优化器</b><p>AdamW、Muon 与学习率调度</p></div><em>重点</em></li><li data-level="重点"><i>05</i><div><b>训练稳定性</b><p>初始化、Pre-Norm、RMSNorm 与梯度裁剪</p></div><em>重点</em></li><li data-level="速览"><i>06</i><div><b>泛化与正则化</b><p>数据增强、Dropout 与权重衰减</p></div><em>速览</em></li></ol></details>
+<details id="m02"><summary><i>02</i><strong>计算机视觉</strong><small>6 个专题</small></summary><ol><li data-level="速览"><i>01</i><div><b>图像分类</b><p>LeNet、ResNet、ViT 与视觉骨干演进</p></div><em>速览</em></li><li data-level="重点"><i>02</i><div><b>目标检测</b><p>YOLO、DETR、开放词汇检测与视觉定位</p></div><em>重点</em></li><li data-level="重点"><i>03</i><div><b>图像分割</b><p>U-Net、Mask2Former、SAM 与提示分割</p></div><em>重点</em></li><li data-level="重点"><i>04</i><div><b>视频理解</b><p>动作识别、目标跟踪与长视频时序建模</p></div><em>重点</em></li><li data-level="重点"><i>05</i><div><b>三维视觉</b><p>深度估计、NeRF、3DGS 与空间重建</p></div><em>重点</em></li><li data-level="速览"><i>06</i><div><b>视觉应用</b><p>OCR、人脸识别、姿态估计与图像修复</p></div><em>速览</em></li></ol></details>
+<details id="m03"><summary><i>03</i><strong>自然语言处理</strong><small>5 个专题</small></summary><ol><li data-level="速览"><i>01</i><div><b>文本表示</b><p>分词、TF-IDF、Word2Vec 与上下文表示</p></div><em>速览</em></li><li data-level="速览"><i>02</i><div><b>经典任务</b><p>文本分类、实体识别、翻译、摘要与问答</p></div><em>速览</em></li><li data-level="速览"><i>03</i><div><b>序列建模</b><p>LSTM、Seq2Seq 与注意力机制</p></div><em>速览</em></li><li data-level="重点"><i>04</i><div><b>Transformer</b><p>QKV、掩码、位置编码与张量形状</p></div><em>重点</em></li><li data-level="重点"><i>05</i><div><b>预训练范式</b><p>BERT、T5、GPT 与 Decoder-only 的取舍</p></div><em>重点</em></li></ol></details>
+<details id="m04"><summary><i>04</i><strong>自监督与表示学习</strong><small>4 个专题</small></summary><ol><li data-level="速览"><i>01</i><div><b>学习范式</b><p>迁移学习、半监督、少样本与零样本</p></div><em>速览</em></li><li data-level="重点"><i>02</i><div><b>对比学习</b><p>InfoNCE、MoCo、CLIP 与负样本选择</p></div><em>重点</em></li><li data-level="重点"><i>03</i><div><b>掩码建模与自蒸馏</b><p>MAE、DINO 系列与特征迁移</p></div><em>重点</em></li><li data-level="重点"><i>04</i><div><b>预测式表示</b><p>I-JEPA、V-JEPA 与潜空间预测</p></div><em>重点</em></li></ol></details>
+<details id="m05"><summary><i>05</i><strong>生成模型</strong><small>5 个专题</small></summary><ol><li data-level="速览"><i>01</i><div><b>生成建模路线</b><p>VAE、GAN、自回归与归一化流</p></div><em>速览</em></li><li data-level="重点"><i>02</i><div><b>扩散模型</b><p>DDPM、DDIM、潜空间扩散与条件控制</p></div><em>重点</em></li><li data-level="重点"><i>03</i><div><b>流匹配</b><p>Flow Matching、Rectified Flow 与采样加速</p></div><em>重点</em></li><li data-level="重点"><i>04</i><div><b>图像生成与编辑</b><p>DiT、文本条件、可控生成与一致性</p></div><em>重点</em></li><li data-level="重点"><i>05</i><div><b>视频生成</b><p>时空建模、长时一致性与动作控制</p></div><em>重点</em></li></ol></details>
+<details id="m06"><summary><i>06</i><strong>强化学习</strong><small>5 个专题</small></summary><ol><li data-level="速览"><i>01</i><div><b>决策基础</b><p>MDP、Bellman 方程、DQN 与探索</p></div><em>速览</em></li><li data-level="速览"><i>02</i><div><b>策略优化</b><p>策略梯度、Actor-Critic、PPO 与 SAC</p></div><em>速览</em></li><li data-level="重点"><i>03</i><div><b>偏好与奖励</b><p>奖励模型、RLHF、DPO 与目标差异</p></div><em>重点</em></li><li data-level="重点"><i>04</i><div><b>推理强化学习</b><p>GRPO、DAPO、可验证奖励与采样效率</p></div><em>重点</em></li><li data-level="重点"><i>05</i><div><b>离线与模型式学习</b><p>离线数据、MuZero、Dreamer 与规划</p></div><em>重点</em></li></ol></details>
+<details id="m07" open><summary><i>07</i><strong>大语言模型</strong><small>7 个专题</small></summary><ol><li data-level="速览"><i>01</i><div><b>模型家族</b><p>GPT、LLaMA、Qwen 与 DeepSeek 的技术脉络</p></div><em>速览</em></li><li data-level="重点"><i>02</i><div><b>现代架构</b><p>Tokenizer、RoPE、GQA、MLA、MoE 与混合架构</p></div><em>重点</em></li><li data-level="重点"><i>03</i><div><b>预训练</b><p>数据配比、去重、Scaling Laws 与算力预算</p></div><em>重点</em></li><li data-level="重点"><i>04</i><div><b>后训练</b><p>SFT、LoRA、偏好优化、强化学习与蒸馏</p></div><em>重点</em></li><li data-level="重点"><i>05</i><div><b>推理模型</b><p>推理时计算、搜索、验证器与自适应预算</p></div><em>重点</em></li><li data-level="重点"><i>06</i><div><b>长上下文</b><p>位置外推、稀疏注意力与有效上下文长度</p></div><em>重点</em></li><li data-level="重点"><i>07</i><div><b>能力评测</b><p>数学、代码、事实性、数据污染与裁判偏差</p></div><em>重点</em></li></ol></details>
+<details id="m08"><summary><i>08</i><strong>多模态大模型</strong><small>5 个专题</small></summary><ol><li data-level="速览"><i>01</i><div><b>视觉语言对齐</b><p>CLIP、BLIP-2、Flamingo 与 LLaVA</p></div><em>速览</em></li><li data-level="重点"><i>02</i><div><b>视觉语言模型</b><p>VLM、动态分辨率、视觉 Token 与跨模态连接</p></div><em>重点</em></li><li data-level="重点"><i>03</i><div><b>多模态推理</b><p>文档、图表、GUI、视觉定位与空间推理</p></div><em>重点</em></li><li data-level="重点"><i>04</i><div><b>语音与视频</b><p>语音识别、音频编码、视听对齐与流式交互</p></div><em>重点</em></li><li data-level="重点"><i>05</i><div><b>原生多模态</b><p>统一理解与生成、端到端交互与评测</p></div><em>重点</em></li></ol></details>
+<details id="m09"><summary><i>09</i><strong>RAG与知识系统</strong><small>5 个专题</small></summary><ol><li data-level="速览"><i>01</i><div><b>检索基础</b><p>BM25、双塔、向量索引与重排</p></div><em>速览</em></li><li data-level="重点"><i>02</i><div><b>知识库构建</b><p>文档解析、切分、混合召回与知识更新</p></div><em>重点</em></li><li data-level="重点"><i>03</i><div><b>上下文组织</b><p>查询改写、证据压缩、引用与长上下文</p></div><em>重点</em></li><li data-level="重点"><i>04</i><div><b>复杂检索</b><p>GraphRAG、Agentic RAG 与多模态检索</p></div><em>重点</em></li><li data-level="重点"><i>05</i><div><b>故障定位</b><p>召回率、证据覆盖、忠实度与端到端评估</p></div><em>重点</em></li></ol></details>
+<details id="m10"><summary><i>10</i><strong>智能体</strong><small>6 个专题</small></summary><ol><li data-level="速览"><i>01</i><div><b>从对话到行动</b><p>ReAct、工具调用与固定工作流</p></div><em>速览</em></li><li data-level="重点"><i>02</i><div><b>工具与协议</b><p>Function Calling、MCP、权限与执行反馈</p></div><em>重点</em></li><li data-level="重点"><i>03</i><div><b>上下文工程</b><p>状态、长期记忆、经验检索与压缩</p></div><em>重点</em></li><li data-level="重点"><i>04</i><div><b>长程任务</b><p>规划、验证、失败恢复与停止条件</p></div><em>重点</em></li><li data-level="重点"><i>05</i><div><b>多智能体</b><p>任务分工、通信、并行协作与成本对照</p></div><em>重点</em></li><li data-level="重点"><i>06</i><div><b>应用与评测</b><p>Coding Agent、浏览器操作、深度研究与轨迹评估</p></div><em>重点</em></li></ol></details>
+<details id="m11"><summary><i>11</i><strong>具身智能</strong><small>6 个专题</small></summary><ol><li data-level="速览"><i>01</i><div><b>机器人学</b><p>坐标变换、运动学、轨迹规划与控制</p></div><em>速览</em></li><li data-level="重点"><i>02</i><div><b>空间感知</b><p>SLAM、位姿估计、三维场景与触觉融合</p></div><em>重点</em></li><li data-level="重点"><i>03</i><div><b>模仿学习</b><p>BC、ACT、Diffusion Policy 与动作块</p></div><em>重点</em></li><li data-level="重点"><i>04</i><div><b>视觉语言动作模型</b><p>RT-2、OpenVLA、π0 系列与连续动作</p></div><em>重点</em></li><li data-level="重点"><i>05</i><div><b>数据与泛化</b><p>遥操作、跨本体数据、仿真与 Sim2Real</p></div><em>重点</em></li><li data-level="重点"><i>06</i><div><b>闭环评测</b><p>控制频率、任务成功率、扰动与失败恢复</p></div><em>重点</em></li></ol></details>
+<details id="m12"><summary><i>12</i><strong>AI基础设施</strong><small>6 个专题</small></summary><ol><li data-level="速览"><i>01</i><div><b>框架与硬件</b><p>PyTorch、Autograd、CUDA 与存储层级</p></div><em>速览</em></li><li data-level="重点"><i>02</i><div><b>分布式训练</b><p>FSDP、ZeRO、张量并行与专家并行</p></div><em>重点</em></li><li data-level="重点"><i>03</i><div><b>训练优化</b><p>混合精度、重计算、FlashAttention 与通信重叠</p></div><em>重点</em></li><li data-level="重点"><i>04</i><div><b>推理引擎</b><p>KV Cache、分页、连续批处理、vLLM 与 SGLang</p></div><em>重点</em></li><li data-level="重点"><i>05</i><div><b>服务优化</b><p>量化、推测解码、预填充与解码分离</p></div><em>重点</em></li><li data-level="重点"><i>06</i><div><b>性能分析</b><p>显存估算、吞吐、首字延迟与单位任务成本</p></div><em>重点</em></li></ol></details>
+<details id="m13"><summary><i>13</i><strong>前沿技术追踪</strong><small>6 个专题</small></summary><ol><li data-level="重点"><i>01</i><div><b>推理模型</b><p>固定成本下，增加推理计算能否稳定提升正确率？</p></div><em>重点</em></li><li data-level="重点"><i>02</i><div><b>Agentic-RL</b><p>长程任务中的奖励如何分配到具体动作？</p></div><em>重点</em></li><li data-level="重点"><i>03</i><div><b>世界模型</b><p>视频预测何时能改善闭环规划？</p></div><em>重点</em></li><li data-level="重点"><i>04</i><div><b>高效架构</b><p>稀疏、线性与混合注意力各在何时占优？</p></div><em>重点</em></li><li data-level="重点"><i>05</i><div><b>持续学习</b><p>新知识如何进入参数、外部记忆与工具？</p></div><em>重点</em></li><li data-level="重点"><i>06</i><div><b>具身基础模型</b><p>如何区分新场景泛化与训练数据覆盖？</p></div><em>重点</em></li></ol></details>
+<details id="m14"><summary><i>14</i><strong>数学基础</strong><small>5 个专题</small></summary><ol><li data-level="查阅"><i>01</i><div><b>线性代数</b><p>矩阵分解、低秩近似与注意力</p></div><em>查阅</em></li><li data-level="查阅"><i>02</i><div><b>概率论</b><p>条件概率、贝叶斯推断与采样</p></div><em>查阅</em></li><li data-level="查阅"><i>03</i><div><b>信息论</b><p>熵、交叉熵、KL 散度与互信息</p></div><em>查阅</em></li><li data-level="查阅"><i>04</i><div><b>优化理论</b><p>梯度估计、约束优化与收敛</p></div><em>查阅</em></li><li data-level="查阅"><i>05</i><div><b>随机过程</b><p>马尔可夫链、布朗运动与随机微分方程</p></div><em>查阅</em></li></ol></details>
+</section></main>
+<script>
+const $=s=>document.querySelector(s)
+const groups=[...document.querySelectorAll('details')]
+const links=[...document.querySelectorAll('nav a')]
+for(let i=0;i<51;i++){
+  const line=document.createElementNS('http://www.w3.org/2000/svg','use')
+  line.setAttribute('href','#wave')
+  line.setAttribute('transform',`translate(310 114) rotate(${i-25}) scale(${1+i*.006} ${1-i*.012}) translate(-310 -114)`)
+  $('#mesh').append(line)
+}
+let priority=false
+function sync(){
+  const visible=groups.filter(g=>!g.hidden)
+  $('#expand').hidden=!visible.length
+  $('#empty').hidden=!!visible.length
+  $('#expand').textContent=visible.every(g=>g.open)?'全部收起':'全部展开'
+  mark()
+}
+function mark(){
+  const visible=groups.filter(g=>!g.hidden)
+  const current=visible.filter(g=>g.getBoundingClientRect().top<=90).pop()||visible[0]
+  links.forEach((a,i)=>a.classList.toggle('active',groups[i]===current))
+}
+function filter(){
+  const term=$('input').value.trim().toLowerCase()
+  $('#all').setAttribute('aria-pressed',String(!priority))
+  $('#focus').setAttribute('aria-pressed',String(priority))
+  groups.forEach((g,i)=>{
+    let n=0
+    const title=g.querySelector('strong').textContent
+    for(const row of g.querySelectorAll('li')){
+      row.hidden=(priority&&row.dataset.level!=='重点')||!(title+' '+row.textContent).toLowerCase().includes(term)
+      if(!row.hidden)n++
+    }
+    g.querySelector('small').textContent=n+' 个专题'
+    links[i].hidden=g.hidden=n===0
+    g.open=!!n&&(priority||!!term||i===0||i===7)
+  })
+  sync()
+}
+function jump(){
+  const g=groups.find(g=>'#'+g.id===location.hash)
+  if(!g)return
+  if(g.hidden){priority=false;$('input').value='';filter()}
+  g.open=true
+  g.scrollIntoView()
+}
+links.forEach(a=>a.onclick=()=>{if(location.hash===a.hash)jump()})
+groups.forEach(g=>g.ontoggle=sync)
+$('input').oninput=filter
+$('#focus').onclick=()=>{priority=true;filter()}
+$('#all').onclick=()=>{priority=false;filter()}
+$('#expand').onclick=()=>{
+  const open=groups.some(g=>!g.hidden&&!g.open)
+  groups.forEach(g=>{if(!g.hidden)g.open=open})
+}
+$('#path').onclick=()=>{
+  $('#route').hidden=!$('#route').hidden
+  $('#path').setAttribute('aria-expanded',String(!$('#route').hidden))
+  if(!$('#route').hidden)$('#route').scrollIntoView({block:'start'})
+}
+window.onhashchange=jump
+window.onscroll=mark
+filter()
+jump()
+</script>
+</body></html>

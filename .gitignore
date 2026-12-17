@@ -1,0 +1,8 @@
+/旧稿/
+/test.py
+/.popo.json
+.DS_Store
+.env*
+__pycache__/
+/.venv/
+/_site/
