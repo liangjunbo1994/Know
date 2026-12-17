@@ -11,7 +11,7 @@ intro, *parts = text.split("\n## ")
 assert parts
 menu, blocks = [], []
 lessons = []
-count = focus = 0
+count = 0
 for i, part in enumerate(parts):
     header, _, *lines = part.strip().splitlines()
     num, title = header.split(" ", 1)
@@ -44,7 +44,6 @@ for i, part in enumerate(parts):
             elif title == "计算机视觉":
                 (folder / stem).mkdir(exist_ok=True)
         count += 1
-        focus += level == "重点"
         topic = escape(name)
         if num in ("00", "01"):
             prefix = "" if num == "00" else f"{j:02d}-"
@@ -52,10 +51,14 @@ for i, part in enumerate(parts):
             assert source.startswith(f"# {name}\n") and "大纲 · " not in source
             key = f"read-{num}-{j:02d}"
             body = markdown.markdown(source, extensions=["tables", "fenced_code"])
+            def size_table(match):
+                columns = len(re.findall(r"<th(?:\s|>)", match.group(1)))
+                return f'<table class="table-{columns}">{match.group(1)}</table>'
+            body = re.sub(r"<table>(.*?)</table>", size_table, body, flags=re.S)
             lessons.append((key, topic, num, escape(title), body))
-            topic = f'<a class="read" href="#{key}">{topic}　阅读 →</a>'
-        rows.append(f'<li data-level="{level}"><i>{j:02d}</i><div><b>{topic}</b>'
-                    f'<p>{escape(desc)}</p></div><em>{level}</em></li>')
+            topic = f'<a class="read" href="#{key}">{topic}</a>'
+        rows.append(f'<li><i>{j:02d}</i><div><b>{topic}</b>'
+                    f'<p>{escape(desc)}</p></div></li>')
     label = escape(title)
     menu.append(f'<a href="#m{num}"><i>{num}</i>{label}</a>')
     opened = " open" if i in (0, 1) else ""
@@ -77,10 +80,10 @@ for k, (key, topic, num, module, body) in enumerate(lessons):
     nxt = (f'<a href="#{lessons[k+1][0]}">{lessons[k+1][1]} →</a>'
            if k+1 < len(lessons) else '<a href="#m01">返回目录 ↑</a>')
     articles.append(f'<article id="{key}" hidden><a href="#m{num}">← {num} {module}</a>'
-                    f'<small>第 {k+1} / {len(lessons)} 篇</small>{body}'
+                    f'{body}'
                     f'<footer>{prev}{nxt}</footer></article>')
 page = (root / "web/reader.html").read_text(encoding="utf8")
-for key, value in dict(menu="".join(menu), blocks="\n".join(blocks), modules=len(parts), count=count, focus=focus,
+for key, value in dict(menu="".join(menu), blocks="\n".join(blocks), modules=len(parts), count=count,
                        articles="\n".join(articles), route=escape(intro.strip().splitlines()[-1])).items():
     page = page.replace("{{" + key + "}}", str(value))
 assert "{{" not in page
@@ -89,4 +92,4 @@ assert not set(re.findall(r'href="#([^"]+)"', page)).difference(re.findall(r' id
 output = root / "_site" if "--site" in sys.argv else root
 output.mkdir(exist_ok=True)
 (output / "index.html").write_text(page, encoding="utf8")
-print(f"{len(parts)} modules / {count} topics / {focus} priority; navigation checked")
+print(f"{len(parts)} modules / {count} topics; navigation checked")

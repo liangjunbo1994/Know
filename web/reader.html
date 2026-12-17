@@ -49,8 +49,6 @@ ol{margin:0 0 22px 9px;padding:0 0 0 26px;border-left:1px solid #c7d7fb}
 li{position:relative;padding:11px 0;gap:14px}
 li:before{content:"";position:absolute;left:-30px;width:7px;height:7px;background:white;border:1px solid #9cb3ef;border-radius:50%}
 li p{font-size:14px;margin-top:2px;overflow-wrap:anywhere}
-em{margin-left:auto;font:13px system-ui;color:var(--muted);white-space:nowrap;padding:3px 8px}
-[data-level=重点] em{background:var(--wash);color:var(--blue);border-radius:5px}
 #route,#empty{padding:20px 0;scroll-margin-top:64px}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:no-preference){
@@ -76,14 +74,20 @@ em{margin-left:auto;font:13px system-ui;color:var(--muted);white-space:nowrap;pa
 .read:hover,article a:hover{text-decoration:underline;text-underline-offset:4px}
 body.reading :is(.cover,main,header input){display:none}
 article{width:min(740px,90%);margin:36px auto 80px;line-height:1.85;overflow-wrap:anywhere}
-article>small{float:right}
 article h1{font-size:clamp(29px,4vw,40px);margin:22px 0}
 article h2{font-size:21px;margin:34px 0 12px}
 article p{color:var(--ink);margin:14px 0}
 article strong{font-size:inherit}
-article table{display:block;overflow:auto;border-collapse:collapse;font-size:15px;line-height:1.65}
+article table{display:table;width:100%;table-layout:auto;border-collapse:collapse;font-size:15px;line-height:1.65}
 article th,article td{text-align:left;padding:12px;border-bottom:1px solid var(--line);vertical-align:top;min-width:100px}
-article tr>*:last-child{width:100%}
+article table.table-2{table-layout:fixed}
+article table.table-2 th:first-child,article table.table-2 td:first-child{width:27%}
+article table.table-2 th:last-child,article table.table-2 td:last-child{width:73%}
+article table.table-3{table-layout:fixed}
+article table.table-3 th:first-child,article table.table-3 td:first-child{width:17%}
+article table.table-3 th:nth-child(2),article table.table-3 td:nth-child(2){width:29%}
+article table.table-3 th:last-child,article table.table-3 td:last-child{width:54%}
+article td,article th{overflow-wrap:anywhere;word-break:normal}
 article th,article code{background:var(--wash)}
 article code{padding:2px 5px;border-radius:4px;font-size:.92em}
 article pre{background:var(--ink);color:white;overflow:auto;padding:18px;line-height:1.6;border-radius:8px}
@@ -103,13 +107,11 @@ article footer a:last-child{text-align:right}
 </svg>
 <div class="wrap"><span class="kicker">KNOW　/　学习地图</span>
 <h1>深度学习与智能系统</h1>
-<p>{{modules}} 个模块　·　{{count}} 个专题　·　{{focus}} 个重点</p></div></div>
+<p>{{modules}} 个模块　·　{{count}} 个专题</p></div></div>
 <main>
 <nav aria-label="模块索引"><span class="kicker">模块索引</span>{{menu}}</nav>
 <section>
 <div class="bar">
-<button id="all" aria-pressed="true">全部大纲</button>
-<button id="focus" aria-pressed="false">只看重点</button>
 <button id="path" aria-expanded="false">学习路线</button>
 <button id="expand">全部展开</button>
 </div>
@@ -128,7 +130,6 @@ for(let i=0;i<51;i++){
   line.setAttribute('transform',`translate(310 114) rotate(${i-25}) scale(${1+i*.006} ${1-i*.012}) translate(-310 -114)`)
   $('#mesh').append(line)
 }
-let priority=false
 function sync(){
   const visible=groups.filter(g=>!g.hidden)
   $('#expand').hidden=!visible.length
@@ -143,8 +144,6 @@ function mark(){
 }
 function filter(){
   const term=$('input').value.trim().toLowerCase()
-  $('#all').setAttribute('aria-pressed',String(!priority))
-  $('#focus').setAttribute('aria-pressed',String(priority))
   groups.forEach((g,i)=>{
     let n=0
     const title=g.querySelector('strong').textContent
@@ -153,14 +152,14 @@ function filter(){
       const before=n
       for(const row of group.querySelectorAll('li')){
         const text=[title,heading,row.textContent].join(' ').toLowerCase()
-        row.hidden=(priority&&row.dataset.level!=='重点')||!text.includes(term)
+        row.hidden=!text.includes(term)
         if(!row.hidden)n++
       }
       group.hidden=n===before
     }
     g.querySelector('small').textContent=n+' 个专题'
     links[i].hidden=g.hidden=n===0
-    g.open=!!n&&(priority||!!term||i===0||i===1)
+    g.open=!!n&&(!!term||i===0||i===1)
   })
   sync()
 }
@@ -174,15 +173,13 @@ function jump(){
   if(reading||location.hash==='#top'){window.scrollTo(0,0);return}
   const g=groups.find(g=>'#'+g.id===location.hash)
   if(!g)return
-  if(g.hidden){priority=false;$('input').value='';filter()}
+  if(g.hidden){$('input').value='';filter()}
   g.open=true
   g.scrollIntoView()
 }
 links.forEach(a=>a.onclick=()=>{if(location.hash===a.hash)jump()})
 groups.forEach(g=>g.ontoggle=sync)
 $('input').oninput=filter
-$('#focus').onclick=()=>{priority=true;filter()}
-$('#all').onclick=()=>{priority=false;filter()}
 $('#expand').onclick=()=>{
   const open=groups.some(g=>!g.hidden&&!g.open)
   groups.forEach(g=>{if(!g.hidden)g.open=open})
