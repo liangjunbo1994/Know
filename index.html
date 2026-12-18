@@ -107,7 +107,7 @@ article footer a:last-child{text-align:right}
 </svg>
 <div class="wrap"><span class="kicker">KNOW　/　学习地图</span>
 <h1>深度学习与智能系统</h1>
-<p>12 个模块　·　138 个专题</p></div></div>
+<p>12 个模块　·　148 个专题</p></div></div>
 <main>
 <nav aria-label="模块索引"><span class="kicker">模块索引</span><a href="#m00"><i>00</i>技术发展全景</a><a href="#m01"><i>01</i>深度学习基础</a><a href="#m02"><i>02</i>计算机视觉</a><a href="#m03"><i>03</i>自然语言处理</a><a href="#m04"><i>04</i>自监督与表示学习</a><a href="#m05"><i>05</i>生成模型</a><a href="#m06"><i>06</i>强化学习</a><a href="#m07"><i>07</i>大语言模型</a><a href="#m08"><i>08</i>多模态大模型</a><a href="#m09"><i>09</i>RAG与知识系统</a><a href="#m10"><i>10</i>智能体</a><a href="#m11"><i>11</i>具身智能</a></nav>
 <section>
@@ -118,7 +118,7 @@ article footer a:last-child{text-align:right}
 <p id="route" hidden>建议路线：00 全景 → 01 基础 → 03 语言建模 → 07 大语言模型。应用方向选 09 检索 → 10 智能体；视觉方向选 02 视觉与 OCR → 04 表示学习 → 08 多模态 → 11 具身智能。05 生成与 06 强化学习按需穿插。搜索「前沿」查看跨章研究问题。</p>
 <p id="empty" role="status" hidden>没有匹配的专题。请更换关键词或切回全部大纲。</p>
 <details id="m00" open><summary><i>00</i><strong>技术发展全景</strong><small>2 个专题</small></summary><div class="topic-group"><ol><li><i>01</i><div><b><a class="read" href="#read-00-01">人工智能发展时间线</a></b><p>速览 · 从 AlexNet、Transformer 到推理模型与 VLA</p></div></li><li><i>02</i><div><b><a class="read" href="#read-00-02">核心技术演进关系</a></b><p>重点 · 从特征学习到预训练，理解 Transformer、多模态与后训练的关系</p></div></li></ol></div></details>
-<details id="m01" open><summary><i>01</i><strong>深度学习基础</strong><small>3 个专题</small></summary><div class="topic-group"><ol><li><i>01</i><div><b><a class="read" href="#read-01-01">网络如何学习</a></b><p>速览 · 从人工特征到表示学习、损失函数与反向传播</p></div></li><li><i>02</i><div><b><a class="read" href="#read-01-02">现代网络结构</a></b><p>重点 · 激活与门控、残差连接、Pre-Norm 与 RMSNorm</p></div></li><li><i>03</i><div><b><a class="read" href="#read-01-03">优化与泛化</a></b><p>重点 · AdamW、Muon、学习率调度、训练稳定性与正则化</p></div></li></ol></div></details>
+<details id="m01" open><summary><i>01</i><strong>深度学习基础</strong><small>13 个专题</small></summary><div class="topic-group"><h3>一、从输入到损失：网络学什么</h3><ol><li><i>01</i><div><b><a class="read" href="#read-01-01">网络如何学习</a></b><p>重点 · 训练目标、参数与梯度，手算一次完整更新</p></div></li><li><i>02</i><div><b><a class="read" href="#read-01-04">张量与特征表示</a></b><p>重点 · Embedding、广播、矩阵乘法、池化与输出头</p></div></li><li><i>03</i><div><b><a class="read" href="#read-01-05">激活函数与门控</a></b><p>重点 · Sigmoid、Tanh、ReLU、GELU、SiLU 与 GLU</p></div></li><li><i>04</i><div><b><a class="read" href="#read-01-06">输出分布与损失函数</a></b><p>重点 · Softmax、交叉熵、KL 散度、回归损失与语言模型监督</p></div></li></ol></div><div class="topic-group"><h3>二、梯度与网络结构：信息如何传递</h3><ol><li><i>05</i><div><b><a class="read" href="#read-01-07">反向传播与参数初始化</a></b><p>重点 · 两层 MLP 的矩阵梯度、梯度消失与爆炸、Xavier 与 He</p></div></li><li><i>06</i><div><b><a class="read" href="#read-01-08">卷积与循环网络</a></b><p>重点 · CNN 感受野、下采样、RNN、LSTM 与 GRU</p></div></li><li><i>07</i><div><b><a class="read" href="#read-01-09">残差连接与归一化</a></b><p>重点 · BatchNorm、GroupNorm、LayerNorm、RMSNorm 与 Pre-Norm</p></div></li></ol></div><div class="topic-group"><h3>三、Transformer：从词元交互到完整网络</h3><ol><li><i>08</i><div><b><a class="read" href="#read-01-10">注意力与多头机制</a></b><p>重点 · QKV、缩放点积、因果掩码、MHA、MQA、GQA 与 KV Cache</p></div></li><li><i>09</i><div><b><a class="read" href="#read-01-11">位置编码与上下文长度</a></b><p>重点 · 绝对位置、正弦编码、RoPE 推导、ALiBi 与长度外推</p></div></li><li><i>10</i><div><b><a class="read" href="#read-01-02">现代网络结构</a></b><p>重点 · 组装编码器与解码器，推导 SwiGLU 宽度、参数量与计算开销</p></div></li></ol></div><div class="topic-group"><h3>四、训练与评估：如何判断模型学得好不好</h3><ol><li><i>11</i><div><b><a class="read" href="#read-01-12">优化器与学习率</a></b><p>重点 · SGD、Momentum、AdaGrad、RMSProp、AdamW、Muon 与学习率调度</p></div></li><li><i>12</i><div><b><a class="read" href="#read-01-13">批量训练与数值稳定性</a></b><p>重点 · 梯度累积、有效词元、FP16、BF16、梯度缩放与裁剪</p></div></li><li><i>13</i><div><b><a class="read" href="#read-01-03">优化与泛化</a></b><p>重点 · 正则化、Dropout、早停、精确率与召回率、F1、困惑度与故障排查</p></div></li></ol></div></details>
 <details id="m02"><summary><i>02</i><strong>计算机视觉</strong><small>13 个专题</small></summary><div class="topic-group"><h3>图像识别：判断类别与匹配对象</h3><ol><li><i>01</i><div><b><a class="read" href="#read-02-01">图像分类</a></b><p>速览 · ResNet、ViT、ConvNeXt、DINOv3 · 残差学习、图块交互与自监督特征</p></div></li><li><i>02</i><div><b><a class="read" href="#read-02-02">图像检索与重识别</a></b><p>速览 · FaceNet、ArcFace、OSNet、TransReID · 人脸验证、行人检索与角度间隔</p></div></li></ol></div><div class="topic-group"><h3>目标定位：从边界框到像素掩码</h3><ol><li><i>03</i><div><b><a class="read" href="#read-02-03">目标检测</a></b><p>重点 · YOLO v1、DETR、DINO、Grounding DINO · 从候选框去重到开放词汇定位</p></div></li><li><i>04</i><div><b><a class="read" href="#read-02-04">图像分割</a></b><p>重点 · U-Net、Mask2Former、SAM 2、SAM 3 · 从像素分类到概念提示分割</p></div></li></ol></div><div class="topic-group"><h3>OCR 与文档智能：从文字定位到结构还原</h3><ol><li><i>05</i><div><b><a class="read" href="#read-02-05">OCR 文字检测</a></b><p>重点 · EAST、DBNet、PAN、DPText-DETR · 倾斜与弯曲文字的边界建模</p></div></li><li><i>06</i><div><b><a class="read" href="#read-02-06">OCR 文字识别</a></b><p>重点 · CRNN、SVTR、PARSeq、SVTRv2 · CTC 对齐与上下文解码</p></div></li><li><i>07</i><div><b><a class="read" href="#read-02-07">OCR 端到端系统</a></b><p>重点 · ABCNet v2、DeepSolo++、PP-OCRv5、PaddleOCR-VL-1.5 · 检测和识别如何共享信息</p></div></li><li><i>08</i><div><b><a class="read" href="#read-02-08">OCR 文档解析</a></b><p>重点 · Donut、Docling、MinerU2.5、PaddleOCR-VL-1.5 · 版面、阅读顺序与结构还原</p></div></li></ol></div><div class="topic-group"><h3>运动分析：从单帧姿态到视频事件</h3><ol><li><i>09</i><div><b><a class="read" href="#read-02-09">关键点与姿态估计</a></b><p>速览 · OpenPose、HRNet、ViTPose、HaMeR · 多人关节关联与三维手部重建</p></div></li><li><i>10</i><div><b><a class="read" href="#read-02-10">目标跟踪</a></b><p>速览 · ByteTrack、OSTrack、OC-SORT · 单目标匹配、遮挡与身份保持</p></div></li><li><i>11</i><div><b><a class="read" href="#read-02-11">视频理解</a></b><p>重点 · SlowFast、VideoMAE、ActionFormer、InternVideo2 · 动作识别、时序定位与视频问答</p></div></li></ol></div><div class="topic-group"><h3>视觉重建：恢复场景几何与图像细节</h3><ol><li><i>12</i><div><b><a class="read" href="#read-02-12">三维视觉</a></b><p>重点 · NeRF、3D Gaussian Splatting、Depth Anything V2、VGGT · 单目深度、多视图几何与新视角合成</p></div></li><li><i>13</i><div><b><a class="read" href="#read-02-13">图像复原</a></b><p>速览 · SwinIR、Restormer、Real-ESRGAN、SUPIR · 去噪、去模糊与超分辨率</p></div></li></ol></div></details>
 <details id="m03"><summary><i>03</i><strong>自然语言处理</strong><small>17 个专题</small></summary><div class="topic-group"><h3>技术演进：语言如何表示与建模</h3><ol><li><i>01</i><div><b>统计语言建模</b><p>速览 · 分词、N-gram、平滑与稀疏表示</p></div></li><li><i>02</i><div><b>分布式词表示</b><p>速览 · Word2Vec、GloVe、FastText 与静态词向量的局限</p></div></li><li><i>03</i><div><b>循环序列建模</b><p>速览 · 从 BiLSTM-CRF 实体识别到 Seq2Seq 翻译，理解序列表示的瓶颈</p></div></li><li><i>04</i><div><b>从注意力到 Transformer</b><p>重点 · 交叉注意力、自注意力、QKV、位置编码与掩码</p></div></li><li><i>05</i><div><b>预训练语言模型</b><p>重点 · 从 ELMo 到 BERT、T5 与 GPT，用分类、问答和摘要对比训练目标</p></div></li></ol></div><div class="topic-group"><h3>经典任务：词句分析与信息抽取</h3><ol><li><i>06</i><div><b>中文分词与词性标注</b><p>速览 · 词边界、未登录词、HMM 与 CRF</p></div></li><li><i>07</i><div><b>句法分析</b><p>速览 · 成分句法、依存关系与歧义消解</p></div></li><li><i>08</i><div><b>命名实体识别</b><p>速览 · BIO 标注、嵌套实体、BiLSTM-CRF 与实体级 F1</p></div></li><li><i>09</i><div><b>关系与事件抽取</b><p>重点 · 实体对、触发词、论元与结构化生成</p></div></li><li><i>10</i><div><b>指代消解与实体链接</b><p>速览 · 跨句共指、实体消歧与知识库对齐</p></div></li></ol></div><div class="topic-group"><h3>经典任务：语义理解与文本生成</h3><ol><li><i>11</i><div><b>文本分类与情感分析</b><p>速览 · 主题、意图、多标签与细粒度情感</p></div></li><li><i>12</i><div><b>语义匹配与自然语言推断</b><p>重点 · 相似度、复述识别、蕴含与矛盾</p></div></li><li><i>13</i><div><b>阅读理解与问答</b><p>重点 · 抽取式、生成式、多跳推理与不可回答问题</p></div></li><li><i>14</i><div><b>机器翻译</b><p>速览 · 统计翻译、神经翻译、低资源语言与 BLEU</p></div></li><li><i>15</i><div><b>自动摘要</b><p>速览 · 抽取与生成、多文档归纳、ROUGE 与事实一致性</p></div></li><li><i>16</i><div><b>对话系统</b><p>速览 · 意图识别、槽位填充、状态跟踪与多轮响应</p></div></li><li><i>17</i><div><b>文本纠错与改写</b><p>速览 · 拼写、语法、风格迁移与语义保持</p></div></li></ol></div></details>
 <details id="m04"><summary><i>04</i><strong>自监督与表示学习</strong><small>8 个专题</small></summary><div class="topic-group"><h3>学习信号：标签从哪里来</h3><ol><li><i>01</i><div><b>监督与自监督</b><p>速览 · 人工标注、半监督伪标签、从数据自身构造预测目标</p></div></li><li><i>02</i><div><b>视图与不变性</b><p>速览 · 裁剪、颜色扰动与时序采样；哪些变化不应改变表示？</p></div></li></ol></div><div class="topic-group"><h3>方法演进：从样本对比到潜空间预测</h3><ol><li><i>03</i><div><b>对比学习</b><p>重点 · InfoNCE、SimCLR、MoCo，正负样本与队列设计</p></div></li><li><i>04</i><div><b>无负样本学习与自蒸馏</b><p>重点 · BYOL、SimSiam、DINO 系列与表示坍塌</p></div></li><li><i>05</i><div><b>掩码建模</b><p>重点 · BEiT 与 MAE，比较离散视觉词元和像素重建目标</p></div></li><li><i>06</i><div><b>预测式表示</b><p>重点 · I-JEPA、V-JEPA，比较预测潜在特征与重建输入</p></div></li></ol></div><div class="topic-group"><h3>迁移与评测：特征能否复用</h3><ol><li><i>07</i><div><b>迁移学习</b><p>重点 · 冻结骨干、线性探测、少样本微调与全量微调</p></div></li><li><i>08</i><div><b>跨任务评测</b><p>重点 · 对比 DINO 与 CLIP 在图像检索、零样本分类和密集预测上的适用条件</p></div></li></ol></div></details>
@@ -279,8 +279,35 @@ article footer a:last-child{text-align:right}
 <p>读一个新模型时，先看三个问题。<strong>它改变了信息传递方式吗？训练目标来自哪里？它复用了哪些已经学好的能力？</strong></p><footer><a href="#read-00-01">← 人工智能发展时间线</a><a href="#read-01-01">网络如何学习 →</a></footer></article>
 <article id="read-01-01" hidden><a href="#m01">← 01 深度学习基础</a><h1>网络如何学习</h1>
 <p><strong>前向传播算预测，损失函数定义误差，反向传播算梯度，优化器更新参数。</strong> 调用 <code>loss.backward()</code> 不会让权重自动改变。</p>
-<h2>从固定特征到端到端学习</h2>
-<p>判断图片里有没有杯子。HOG + 线性分类器先用固定规则提取边缘方向，再学习分类权重。神经网络把特征也写成可训练函数 <code>h = fθ(x)</code>，分类头计算 <code>z = wᵀh + b</code>。只要梯度能传回 θ，分类错误就能同时修正分类头和特征提取器。</p>
+<h2>先看完整的训练目标</h2>
+<p>对一批 B 个样本，网络产生分数 z，目标函数把分数和标注压成一个标量。最简单的训练目标是 <code>L = Σᵢ ℓ(fθ(xᵢ), yᵢ) / B</code>。训练时用小批量梯度估计总体下降方向，验证时固定参数，在没用于拟合的数据上度量效果。</p>
+<p>把网络拆成 <code>h = fθ(x)</code> 和 <code>z = hW + b</code>。前者学表示，后者把表示转换成任务分数。若冻结 θ，训练只能移动分类边界。若允许梯度回传，网络还可以改变样本在特征空间中的位置。这也是同一骨干既能做分类又能迁移到其他任务的原因。</p>
+<table class="table-2">
+<thead>
+<tr>
+<th>训练过程中保存的量</th>
+<th>什么时候变化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>权重和偏置</td>
+<td>优化器更新时变化，推理时复用</td>
+</tr>
+<tr>
+<td>中间激活</td>
+<td>每次前向随输入变化，反向会用到其中一部分</td>
+</tr>
+<tr>
+<td>参数梯度</td>
+<td>反向传播时累加，通常在下一轮累积前清空</td>
+</tr>
+<tr>
+<td>优化器状态</td>
+<td>随更新步变化，精确续训时需要恢复</td>
+</tr>
+</tbody>
+</table>
 <h2>手算一次更新</h2>
 <p>取一个标量网络，输入 <code>x = 2</code>，标签 <code>y = 1</code>。隐藏层权重 <code>u = 0.5</code>，输出层权重 <code>w = 1</code>，省略偏置。</p>
 <table class="table-3">
@@ -340,7 +367,232 @@ print(before.item(), loss().item())
 </code></pre>
 <blockquote>
 <p><code>BCEWithLogitsLoss</code> 直接接收原始分数，内部已合并 sigmoid 和交叉熵。提前再做一次 sigmoid 会改变目标。多类单标签任务用 <code>CrossEntropyLoss</code> 时也不要先做 softmax。</p>
-</blockquote><footer><a href="#read-00-02">← 核心技术演进关系</a><a href="#read-01-02">现代网络结构 →</a></footer></article>
+</blockquote><footer><a href="#read-00-02">← 核心技术演进关系</a><a href="#read-01-04">张量与特征表示 →</a></footer></article>
+<article id="read-01-04" hidden><a href="#m01">← 01 深度学习基础</a><h1>张量与特征表示</h1>
+<p><strong>先标出每根轴的含义，再判断一个操作能混合哪些信息。</strong> 设 B 为批量，T 为序列长度，d 为特征宽度，V 为词表大小。全文按行向量写公式。</p>
+<h2>查表与线性变换</h2>
+<p>分词器把文本变成整数矩阵 <code>I[B,T]</code>。编号只表示索引，编号之差没有语义距离。词嵌入矩阵 <code>E[V,d]</code> 把第 t 个编号换成一行向量，得到 <code>X[B,T,d]</code>。这等价于独热向量乘 E，实际查表无需构造 V 维独热向量。</p>
+<p>当同一个词在多个位置出现时，查表分支把这些位置的梯度累加到 E 的同一行。若输出层也共享 E，分类损失还会通过输出投影更新这张表。</p>
+<p><code>Y = XW + b</code> 中，<code>W[d,m]</code> 只作用于最后一维。偏置 <code>b[m]</code> 广播到全部位置。输出形状是 <code>[B,T,m]</code>，参数量是 <code>dm + m</code>。把 T 翻倍会增加计算和激活，参数量保持不变。PyTorch 的 Linear 权重按 <code>[m,d]</code> 存储，计算时使用转置。</p>
+<h2>同一个形状可以表示不同的运算</h2>
+<table class="table-2">
+<thead>
+<tr>
+<th>运算</th>
+<th>对 <code>[B,T,d]</code> 的含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>X ⊙ G</td>
+<td>同形状逐元素门控，每个位置的每个通道单独缩放</td>
+</tr>
+<tr>
+<td>XW</td>
+<td>混合通道，所有位置共享参数</td>
+</tr>
+<tr>
+<td>AX，A 为 [B,T,T]</td>
+<td>沿位置轴加权汇总，允许跨位置传递信息</td>
+</tr>
+<tr>
+<td>沿 T 求均值</td>
+<td>每条序列变为一个 d 维向量，丢失显式顺序</td>
+</tr>
+</tbody>
+</table>
+<p>变形 reshape 只重排元素的分组方式。把 <code>[B,T,H,r]</code> 变成 <code>[B,H,T,r]</code> 必须交换轴。仅修改形状也可能通过尺寸检查，却会把不同位置的内容分到错误的头。</p>
+<h2>输出头决定监督粒度</h2>
+<p>句子分类先汇总成 <code>[B,d]</code> 再映射到 <code>[B,C]</code>。按位置预测下一个词则保留 T，输出 <code>[B,T,V]</code>。若输入含填充，平均池化应先把无效位置清零，再除以有效位置数。直接对补齐后的长度求平均会让短句的表示随同批其他样本改变。</p><footer><a href="#read-01-01">← 网络如何学习</a><a href="#read-01-05">激活函数与门控 →</a></footer></article>
+<article id="read-01-05" hidden><a href="#m01">← 01 深度学习基础</a><h1>激活函数与门控</h1>
+<p>两层仿射变换连用得到 <code>(xW₁+b₁)W₂+b₂ = x(W₁W₂)+b₁W₂+b₂</code>。无论中间层多宽，仍可合并。加入非线性后，输入不同，网络在局部采用的变换也会不同。</p>
+<h2>用导数判断梯度能否通过</h2>
+<p>设中间层 <code>h = φ(z)</code>，则传回 z 的梯度是上游梯度逐元素乘 <code>φ′(z)</code>。激活曲线的斜率决定每个位置保留多少梯度。</p>
+<table class="table-2">
+<thead>
+<tr>
+<th>函数</th>
+<th>形状与代价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sigmoid</td>
+<td>输出在 0 和 1 之间，导数 σ(1−σ) 至多 1/4。大幅值输入进入饱和区，适合作概率和门值</td>
+</tr>
+<tr>
+<td>Tanh</td>
+<td>输出以零为中心，导数 1−tanh²(z)。原点附近斜率接近 1，两端仍饱和</td>
+</tr>
+<tr>
+<td>ReLU</td>
+<td>正区间斜率为 1，负区间为 0。若某单元对所有样本都落在负区间，数据梯度无法直接将它拉回</td>
+</tr>
+<tr>
+<td>Leaky ReLU</td>
+<td>负区间保留小斜率，降低长期无梯度的风险</td>
+</tr>
+</tbody>
+</table>
+<h2>GELU 和 SiLU 保留了什么</h2>
+<p>GELU 写成 <code>zΦ(z)</code>，Φ 是标准正态分布的累积分布函数。SiLU 写成 <code>zσ(z)</code>，也称 Swish 在系数为 1 时的形式。它们用连续的权重调节输入，在零点附近保留部分负值。两者在足够负的区域都可能有负斜率。</p>
+<p>以 SiLU 为例，导数为 <code>σ(z) + zσ(z)(1−σ(z))</code>。第一项是内容直接通过的部分，第二项来自门值随 z 的变化。这也是平滑门控与固定截断的差别。</p>
+<h2>从单路激活到 GLU</h2>
+<p>GLU 把输入投影为两路 <code>a = xW₁</code>、<code>b = xW₂</code>，再计算 <code>a ⊙ σ(b)</code>。一条支路产生内容，另一条决定它如何通过。SwiGLU 把 σ 换成 SiLU，门值可以是负数，也可以超过 1。它可以改变内容的符号和幅度。</p>
+<p>两路投影均独立作用于每个位置。门控能选择已有特征，却无法凭空取得另一个位置的信息。跨位置通信留给卷积、循环或注意力。</p><footer><a href="#read-01-04">← 张量与特征表示</a><a href="#read-01-06">输出分布与损失函数 →</a></footer></article>
+<article id="read-01-06" hidden><a href="#m01">← 01 深度学习基础</a><h1>输出分布与损失函数</h1>
+<p><strong>同样输出 C 个数，标签能否同时成立，决定应采用哪种概率模型。</strong> 网络最后一层的原始分数称为 logits，尚未归一化。</p>
+<h2>互斥分类与多标签分类</h2>
+<p>互斥分类用 <code>pᵢ = exp(zᵢ) / Σⱼ exp(zⱼ)</code>。所有类别共享分母，提高一个分数会压低其他类别的概率。真实类为 k 时：</p>
+<p><code>L = −log pₖ = log Σⱼ exp(zⱼ) − zₖ</code></p>
+<p>第一项对每个分数求导得到 p，第二项只在真实类上贡献 −1。因此 <code>∂L/∂z = p − onehot(k)</code>。模型越自信地分错，真实类与错误类收到的修正越大。计算时可先对全部分数减去最大值，概率保持不变，并避免指数溢出。</p>
+<p>多标签任务对每一类独立使用 sigmoid 与二元交叉熵。每一项可写成 <code>max(z,0) − yz + log(1+exp(−|z|))</code>。共享骨干仍能学习标签间关联，输出概率无需加和为 1。</p>
+<h2>软标签与回归目标</h2>
+<p>交叉熵 <code>H(q,p) = H(q) + KL(q‖p)</code>。当目标 q 固定时，最小化交叉熵和最小化该方向的 KL 有相同的参数梯度。标签平滑把目标换成 <code>(1−ε)onehot(k) + ε/C</code>，减弱持续拉大正确类与其余类间隔的压力。蒸馏则让不同错误类别获得教师指定的不同权重。</p>
+<table class="table-2">
+<thead>
+<tr>
+<th>回归损失</th>
+<th>对误差 e 的响应</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MSE</td>
+<td>e² 的导数为 2e，大误差影响更强，最优点预测为条件均值</td>
+</tr>
+<tr>
+<td>MAE</td>
+<td>绝对误差在非零处斜率大小为 1，最优点预测为条件中位数</td>
+</tr>
+<tr>
+<td>Huber</td>
+<td>小误差区用半平方，大误差区改为线性并保持斜率连续，阈值随目标量纲选择</td>
+</tr>
+</tbody>
+</table>
+<h2>语言模型如何构造监督</h2>
+<p>把 <code>[A,B,C,EOS]</code> 错开一位，输入 <code>[A,B,C]</code> 对应标签 <code>[B,C,EOS]</code>。若模型内部已移位，外部再移一次就变成预测后两个位置。对指令微调，提示词通常可以被读取，但只有回答位置计入损失。</p>
+<p>设 m 为标签有效标志，平均损失是 <code>Σ mᵢℓᵢ / Σ mᵢ</code>。当有效数为零时应跳过或修正该批。损失掩码管哪些预测接受监督，注意力掩码管哪些输入能被读取，两者不能互相替代。</p><footer><a href="#read-01-05">← 激活函数与门控</a><a href="#read-01-07">反向传播与参数初始化 →</a></footer></article>
+<article id="read-01-07" hidden><a href="#m01">← 01 深度学习基础</a><h1>反向传播与参数初始化</h1>
+<p>反向传播从标量损失开始，为每个中间量计算“它改变一点，损失会怎样改变”。每层只需要上游梯度和本层前向时保存的量。共享节点收到多条路径的贡献时，梯度相加。</p>
+<h2>把一次分类更新推到矩阵形式</h2>
+<p>把批量和位置展平为 N 行，输入 X 为 <code>[N,d]</code>，隐藏宽度 m，类别数 C。省略偏置，假设所有行有效，交叉熵取平均。</p>
+<pre><code class="language-text">Z = X W₁       [N,m]     W₁ [d,m]
+H = φ(Z)       [N,m]
+S = H W₂       [N,C]     W₂ [m,C]
+P = softmax(S) [N,C]     每行独立归一化
+</code></pre>
+<p>记 G 为损失对对应变量的梯度，Y 为独热标签。按前向的逆序计算：</p>
+<pre><code class="language-text">G_S  = (P − Y) / N
+G_W₂ = Hᵀ G_S              [m,C]
+G_H  = G_S W₂ᵀ             [N,m]
+G_Z  = G_H ⊙ φ′(Z)         [N,m]
+G_W₁ = Xᵀ G_Z              [d,m]
+G_X  = G_Z W₁ᵀ             [N,d]
+</code></pre>
+<p>为什么权重梯度左乘输入的转置？输出 <code>Sᵢⱼ = Σₖ Hᵢₖ W₂ₖⱼ</code>，同一个权重参与 N 行计算，其贡献要沿 i 求和，即 <code>Σᵢ Hᵢₖ G_Sᵢⱼ</code>。若加了偏置，其梯度就是 G_S 的列和。平均因子已经在第一步使用，后面的矩阵乘法无需再除 N。</p>
+<h2>深层网络为什么难训练</h2>
+<p>每经过一层，梯度都要乘权重转置和激活导数。若某个方向每层只剩 0.8，经过 30 层约剩 0.12%。另一些方向可能持续放大。只看最后一层的梯度范数会漏掉早期层的问题。</p>
+<p>所有隐藏单元若用相同参数初始化，它们接收到相同更新就会保持对称。随机初始化打破对称，权重尺度还要兼顾信号传播。</p>
+<h2>Xavier 与 He 从哪里来</h2>
+<p>设一层有 n 个独立输入，权重独立、零均值且与输入独立，忽略偏置。加权和的二阶矩约为 <code>n·Var(w)·E[x²]</code>。若每层都把它放大两倍，深度很快就会成为问题。</p>
+<ul>
+<li><strong>Xavier</strong> 兼顾前向和反向，常取 <code>Var(w)=2/(fan_in+fan_out)</code>，适合近似线性的工作区间。</li>
+<li><strong>He</strong> 对称分布过 ReLU 后约保留一半二阶矩，取 <code>Var(w)=2/fan_in</code> 抵消这次缩小。这里减半的是二阶矩，ReLU 输出的均值已经偏离零。</li>
+</ul>
+<p>这些推导描述初始化时刻。训练后各层会相关，残差分支也会累积，仍需观察各层激活均方根和梯度范数。<a href="https://arxiv.org/abs/1502.01852">He 初始化原论文</a></p><footer><a href="#read-01-06">← 输出分布与损失函数</a><a href="#read-01-08">卷积与循环网络 →</a></footer></article>
+<article id="read-01-08" hidden><a href="#m01">← 01 深度学习基础</a><h1>卷积与循环网络</h1>
+<p>一个逐位置的全连接层无法读取邻居。卷积指定固定邻域，循环网络让状态沿时间传递，注意力则让当前内容决定从哪些位置读取。三种选择对应不同的计算成本和结构假设。</p>
+<h2>卷积怎样利用空间结构</h2>
+<p>二维卷积核在所有位置复用。普通卷积参数量为 <code>k² C_in C_out</code>，与图像面积无关。局部感受野限制单层可见范围，权重共享使同样的模式能在不同位置触发响应。边界填充和步幅会限制严格的平移等变性。</p>
+<p>对单条空间轴，输入长度 n、两端各补 p、核宽 k、膨胀率 r、步幅 s，输出长度为 <code>floor((n+2p−r(k−1)−1)/s)+1</code>。步幅控制取样间隔，膨胀率控制核内采样间隔。两层步幅 1 的 3×3 卷积能覆盖 5×5 区域，并多一次非线性。</p>
+<p>深度可分离卷积把操作拆成逐通道空间卷积和 1×1 通道混合。参数量变为 <code>k² C_in + C_in C_out</code>。下采样能节省后续计算，也会损失定位细节，因此分类常做全局平均池化，分割则常保留高分辨率分支。</p>
+<h2>循环网络如何传递历史</h2>
+<p>RNN 在每个时刻共享参数，<code>hₜ = tanh(xₜWₓ + hₜ₋₁Wₕ + b)</code>。读完 t 步只需保留当前状态，但早期信息要经过多次压缩。反向传播沿时间展开，Wₕ 在所有时刻的梯度贡献相加。截断反传会限制梯度能追溯的距离，即使状态值仍被传到下一段。</p>
+<p>LSTM 增加记忆 c。遗忘门 f、写入门 i 与输出门 o 由当前输入和旧状态产生，候选内容 g 通常使用 tanh。</p>
+<pre><code class="language-text">cₜ = fₜ ⊙ cₜ₋₁ + iₜ ⊙ gₜ
+hₜ = oₜ ⊙ tanh(cₜ)
+</code></pre>
+<p>沿记忆的直接路径，梯度乘的是遗忘门。f 接近 1 时能长时间保留信息，持续小于 1 时仍会衰减。GRU 将记忆和隐藏状态合并，用更新门插值旧状态与候选状态，用重置门控制候选状态读取多少历史。</p>
+<h2>长距离依赖的代价</h2>
+<p>宽度固定的普通卷积要靠堆叠扩大范围。RNN 适合流式处理，但同一序列内的新状态依赖旧状态。全局注意力能在一层内连接任意可见位置，代价是长度 T 对应 T² 个位置对。选择结构时要同时看信息路径长度、并行性和部署时可保留的状态。</p><footer><a href="#read-01-07">← 反向传播与参数初始化</a><a href="#read-01-09">残差连接与归一化 →</a></footer></article>
+<article id="read-01-09" hidden><a href="#m01">← 01 深度学习基础</a><h1>残差连接与归一化</h1>
+<p><strong>残差改变信息走哪条路径，归一化改变分支接收到的数值尺度。</strong> 两者结合前，先看它们各自控制什么。</p>
+<h2>残差给反向传播留下一条直接路径</h2>
+<p>对 <code>y = x + F(x)</code>，反向有 <code>gₓ = gᵧ + J_Fᵀgᵧ</code>。即使分支导数很小，仍有一项原样传回。如果两项方向相反也可能相互抵消。若主路改成投影 P，直接项变成 <code>Pᵀgᵧ</code>，不再是原样复制。</p>
+<p>前向同样有代价。<code>Var(x+F) = Var(x) + Var(F) + 2Cov(x,F)</code>。即使分支各自稳定，反复相加也可能让主路越来越大，因此有些深层模型会缩小残差分支的初始输出。</p>
+<h2>先选统计轴，再选公式</h2>
+<p>常见标准化写成 <code>γ ⊙ (x−μ)/√(σ²+ε) + β</code>。均值与方差来自给定的一组元素，γ、β 是可学习的缩放和平移。ε 避免方差过小时除零。</p>
+<table class="table-2">
+<thead>
+<tr>
+<th>方法</th>
+<th>哪些元素共享统计量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://arxiv.org/abs/1502.03155">BatchNorm</a></td>
+<td>图像 [B,C,H,W] 固定通道，沿 B、H、W 统计。常规推理使用训练期间积累的运行统计</td>
+</tr>
+<tr>
+<td>GroupNorm</td>
+<td>每个样本独立，沿同一组的通道和空间位置统计，适合每卡批量很小的视觉网络</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/1607.06450">LayerNorm</a></td>
+<td>Transformer 中固定样本和位置，只沿最后的 d 个通道统计</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/1910.07467">RMSNorm</a></td>
+<td>同样沿 d 计算，使用均方根缩放，通常只学习 γ，不减均值</td>
+</tr>
+</tbody>
+</table>
+<p>在自回归训练中，如果沿 B 和 T 一起统计，当前位置可能通过统计量接触后文，补齐长度也会影响结果。逐位置 LayerNorm 避开了这种依赖。小批量的 BatchNorm 还要注意梯度累积只累积梯度，每次前向的统计量依然来自微批次。</p>
+<h2>LayerNorm 和 RMSNorm 保留的信息不同</h2>
+<p>RMSNorm 计算 <code>γ ⊙ x / √(mean(x²)+ε)</code>。取 x=[3,4]，忽略 ε 和仿射参数，LayerNorm 得 [−1,1]，RMSNorm 约为 [0.849,1.131]。若给两个分量同时加 10，前者不变，后者方向发生变化。区别来自是否移除公共偏移。</p>
+<h2>Pre-Norm 与 Post-Norm</h2>
+<p><a href="https://arxiv.org/abs/2002.04745">Pre-Norm</a> 写成 <code>x + F(Norm(x))</code>，直接路径保留恒等项，常在整个堆叠末尾再做一次归一化。Post-Norm 写成 <code>Norm(x + F(x))</code>，两条路径的梯度都要经过归一化导数。前者通常更容易训练深层网络，主路幅度仍可能随深度增长。选择 LN 或 RMSNorm 与选择放置位置是两个独立决定。</p><footer><a href="#read-01-08">← 卷积与循环网络</a><a href="#read-01-10">注意力与多头机制 →</a></footer></article>
+<article id="read-01-10" hidden><a href="#m01">← 01 深度学习基础</a><h1>注意力与多头机制</h1>
+<p>注意力是一次按内容加权的读取。位置 i 用查询 qᵢ 表达要找什么，位置 j 用键 kⱼ 参与匹配，用值 vⱼ 提供实际传递的内容。键和值可以来自同一输入，但使用不同的投影矩阵。</p>
+<h2>从一次点积到整层输出</h2>
+<p>设 X 为 [B,T,d]，单头宽度 r，暂时省略批量轴。</p>
+<pre><code class="language-text">Q = XWq, K = XWk, V = XWv     [T,r]
+S = QKᵀ / √r + M               [T,T]
+A = softmax(S, dim=最后一维)    [T,T]
+O = AV                         [T,r]
+</code></pre>
+<p>若 q 和 k 的各分量独立、均值为零且方差为 1，点积是 r 项乘积之和，方差约为 r。除以 √r 使分数的典型尺度不随头宽增长，减轻 softmax 过早接近独热分布的问题。<a href="https://arxiv.org/abs/1706.03762">原始 Transformer</a></p>
+<p>每行对应一个查询。若缩放后的分数为 <code>[0, ln 2, 5]</code>，第三个位置不可见，掩码将该项改为负无穷。指数归一化后权重为 <code>[1/3, 2/3, 0]</code>。输出是前两个值向量的加权和。若在 softmax 后直接清零第三项，剩余权重之和会远小于 1。</p>
+<h2>哪些位置允许互相读取</h2>
+<ul>
+<li><strong>双向自注意力</strong>的 Q、K、V 来自同一序列，通常可读取全部有效位置。</li>
+<li><strong>因果自注意力</strong>在 j 大于 i 时屏蔽分数。允许看自己，因为位置 i 的目标是下一词。</li>
+<li><strong>交叉注意力</strong>的 Q 来自当前序列，K、V 来自另一组特征。目标长 T、来源长 S 时，分数矩阵为 T×S。</li>
+</ul>
+<p>填充掩码屏蔽无效键，因果掩码屏蔽未来，两者可以叠加。若一整行都被屏蔽，直接做 softmax 将遇到未定义的归一化，需显式处理无效行。</p>
+<h2>多头与 KV 共享</h2>
+<p>H 个查询头各有独立的权重分布，输出拼接后经 Wₒ 混合。若 d=Hr，各头的分数计算合计约为 T²d 次乘加。多头允许同一位置同时保留多种读取方式，头数增加不会自动降低这一项。</p>
+<p>MHA 为每个查询头配一组 K/V。MQA 的全部查询头共享一组 K/V。<a href="https://arxiv.org/abs/2305.13245">GQA</a> 让若干查询头共享一组，共有 G 组。共享的是键和值，各头仍用自己的查询计算权重。</p>
+<p>推理时缓存旧位置的 K、V，L 层缓存字节数为 <code>2LB T G r × 每元素字节数</code>。32 层、批量 1、4096 个位置、8 组、头宽 128、每元素 2 字节，合计 512 MiB。若改为 32 组则为 2 GiB。减少组数节省缓存和读取带宽，查询依然要与可见历史计算匹配分数。</p><footer><a href="#read-01-09">← 残差连接与归一化</a><a href="#read-01-11">位置编码与上下文长度 →</a></footer></article>
+<article id="read-01-11" hidden><a href="#m01">← 01 深度学习基础</a><h1>位置编码与上下文长度</h1>
+<p>没有位置输入和掩码的自注意力，对输入行做置换，输出也按相同方式置换。查询能匹配内容，却无法单凭内容判断两个相同词元谁在前面。因果掩码提供可见方向，距离仍需要额外机制来表达。</p>
+<h2>绝对位置加在哪里</h2>
+<p>可学习位置表直接把 <code>E[token] + P[t]</code> 送入网络。它可以为每个位置学习独立偏好，但训练范围以外的行缺少监督。正弦编码使用多组频率，第 i 对通道取 <code>sin(tωᵢ)</code> 和 <code>cos(tωᵢ)</code>。平移固定距离等价于每对通道做固定旋转，因此相对位移可以通过线性变换表达。</p>
+<p>公式在更远的位置仍能算出数值，只能说明编码有定义。模型训练时是否见过类似的距离分布，决定了它能否正确使用这些数值。</p>
+<h2>RoPE 为什么带出相对距离</h2>
+<p><a href="https://arxiv.org/abs/2104.09864">RoPE</a> 将查询与键的通道两两分组。对一对通道，位置 m 的旋转角是 mω。设 R 为二维旋转矩阵，列向量形式下：</p>
+<pre><code class="language-text">q′ₘ = R(mω) qₘ
+k′ₙ = R(nω) kₙ
+q′ₘᵀ k′ₙ = qₘᵀ R(mω)ᵀ R(nω) kₙ
+          = qₘᵀ R((n−m)ω) kₙ
+</code></pre>
+<p>两边共同平移相同距离，旋转引入的相位差不变。原始 q、k 仍携带内容，因此同样距离的两个词对可以有不同分数。常规 RoPE 旋转 Q、K，保留 V。增量解码时，新查询的位置必须接续缓存中已有的位置，不能在每次只输入一个词时重置为零。</p>
+<h2>ALiBi 与长度扩展</h2>
+<p><a href="https://arxiv.org/abs/2108.12409">ALiBi</a> 在因果注意力的分数上减去 <code>sₕ(i−j)</code>，不同头的正斜率不同。在原始内容分数相同时，远 Δ 个位置的相对权重会乘上 <code>exp(−sₕΔ)</code>。斜率越大，越偏好近邻。RoPE 通过方向改变匹配结果，没有规定分数必须随距离单调下降。</p>
+<p>把位置索引压缩回训练区间可以减少未见相位，同时也会缩小相邻位置的相位差。评估扩展效果要拆开三个问题：显存是否容纳得下，长文本平均损失是否恶化，模型能否在开头、中间和末尾准确利用证据。增加缓存容量只解决第一个问题。</p><footer><a href="#read-01-10">← 注意力与多头机制</a><a href="#read-01-02">现代网络结构 →</a></footer></article>
 <article id="read-01-02" hidden><a href="#m01">← 01 深度学习基础</a><h1>现代网络结构</h1>
 <p>读现代 Transformer，先分清三个维度：<strong>注意力在位置之间交换信息，前馈网络在通道之间变换特征，残差连接让信息跨层传递。</strong></p>
 <h2>一个常见的 Pre-Norm 解码器块</h2>
@@ -349,104 +601,125 @@ h = x + CausalAttention(RMSNorm₁(x))
 y = h + SwiGLU_FFN(RMSNorm₂(h))
 </code></pre>
 <p>两条分支的输出都要恢复成 <code>[B, T, d]</code> 才能相加。注意力允许当前位置读取前文；FFN 对每个位置独立使用同一套参数，不会把后文传给前文。</p>
-<h2>残差与归一化解决不同问题</h2>
-<p>残差块 <code>y = x + F(x)</code> 的雅可比是 <code>I + J_F</code>。反传时有一条不经过 F 的直接路径；这有助于训练深层网络，但不能保证梯度永远稳定。</p>
-<table class="table-3">
-<thead>
-<tr>
-<th>布局</th>
-<th>子层公式</th>
-<th>反传差异</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Post-Norm</td>
-<td><code>Norm(x + F(x))</code></td>
-<td>直连分支也要经过归一化的导数</td>
-</tr>
-<tr>
-<td>Pre-Norm</td>
-<td><code>x + F(Norm(x))</code></td>
-<td>残差主路径保留恒等项，深层训练通常更容易启动</td>
-</tr>
-</tbody>
-</table>
-<p>LayerNorm 对每个 token 的 d 个通道减均值、除以标准差；RMSNorm 不减均值，计算 <code>γ ⊙ x / √(mean(x²) + ε)</code>。两者都不依赖批次统计量。</p>
-<p>例如 <code>x = [3, 4]</code>，忽略 ε 和仿射参数。LayerNorm 得 <code>[-1, 1]</code>，RMSNorm 得 <code>[0.849, 1.131]</code>。后者控制幅度，不把共同偏移消掉。<strong>Pre-Norm 决定放哪，RMSNorm 决定怎么算。</strong></p>
+<h2>同一个块如何组成三类模型</h2>
+<p>编码器把上式中的因果注意力换成双向自注意力，每个位置都可聚合上下文。仅解码器模型堆叠因果块，最后沿词表方向分类。编码器—解码器架构在解码端额外插入交叉注意力，查询来自解码状态，键和值来自编码器输出。</p>
+<p>以仅解码器模型为例，输入 ID 查表后变成 [B,T,d]，每层在 Q、K 上应用位置旋转，经过 L 层后做最终归一化。乘 <code>W_vocab[d,V]</code> 得 [B,T,V]。若输出投影与输入嵌入共享权重，<code>W_vocab = Eᵀ</code>，节省 Vd 个参数。训练可以同时计算所有有效位置的损失，生成下一词只需要最后一个有效位置的分数。</p>
 <h2>SwiGLU 为什么常配更窄的中间层？</h2>
 <p>不加非线性时，两次线性投影仍可合并成一次。ReLU 截断负值；SiLU 用 <code>x × sigmoid(x)</code> 平滑调节。SwiGLU 再用一条独立投影提供被调节的内容。</p>
 <pre><code class="language-text">gate = SiLU(x Wg)       [B, T, m]
 up   = x Wu             [B, T, m]
 out  = (gate ⊙ up) Wd   [B, T, d]
 </code></pre>
-<p>忽略偏置，普通 FFN 的 <code>d → 4d → d</code> 有 <code>8d²</code> 个参数。SwiGLU 有三块矩阵，共 <code>3dm</code> 个参数。为对齐参数预算，令 <code>3dm = 8d²</code>，得到 <code>m = 8d/3</code>。例如 <code>d = 3072</code> 时取 <code>m = 8192</code>。实际模型还会按硬件和容量调整。</p><footer><a href="#read-01-01">← 网络如何学习</a><a href="#read-01-03">优化与泛化 →</a></footer></article>
+<p>忽略偏置，普通 FFN 的 <code>d → 4d → d</code> 有 <code>8d²</code> 个参数。SwiGLU 有三块矩阵，共 <code>3dm</code> 个参数。为对齐参数预算，令 <code>3dm = 8d²</code>，得到 <code>m = 8d/3</code>。例如 <code>d = 3072</code> 时取 <code>m = 8192</code>。实际模型还会按硬件和容量调整。</p>
+<h2>参数量、计算量和缓存要分开算</h2>
+<p>设头宽 r，查询头数 H，键值组数 G，d=Hr。忽略偏置和归一化，Q 和输出投影各为 d²，K 和 V 各为 dGr，单层权重共 <code>2d² + 2dGr + 3dm</code>。取标准多头 G=H 且 m=8d/3，约为 12d²。</p>
+<p>序列长度翻倍，参数量不变。一次全序列前向中，线性投影的计算约翻倍，全局注意力的位置对约变成四倍。增量解码时缓存长度翻倍，单个新查询读取的历史也约翻倍。这三类开销分别对应模型容量、长序列训练和逐词推理。</p><footer><a href="#read-01-11">← 位置编码与上下文长度</a><a href="#read-01-12">优化器与学习率 →</a></footer></article>
+<article id="read-01-12" hidden><a href="#m01">← 01 深度学习基础</a><h1>优化器与学习率</h1>
+<p>反向传播提供当前批次的梯度 g。优化器决定使用多少历史信息、是否按坐标调整步幅，学习率调度再决定整步更新的尺度。</p>
+<h2>从 SGD 到自适应步长</h2>
+<p>SGD 每步执行 <code>θ ← θ − ηg</code>。若损失曲面在一个方向很陡、另一个方向很平，同一个学习率可能让陡峭方向来回振荡，平缓方向却移动很慢。</p>
+<p>Momentum 可写成 <code>uₜ = βuₜ₋₁ + gₜ</code>，再沿 −u 更新。符号反复变化的梯度会抵消，方向一致的梯度会累积。也有实现给当前梯度乘 1−β，比较学习率时需确认采用哪种约定。</p>
+<p>AdaGrad 为每个参数维护梯度平方累加和，用它的平方根缩放步长。很少更新的坐标保留较大的相对步幅，频繁更新的坐标步幅可能长期衰减。RMSProp 改用指数移动平均，让早期大梯度逐渐退出统计。</p>
+<h2>Adam 的两组状态</h2>
+<p><a href="https://arxiv.org/abs/1412.6980">Adam</a> 同时估计方向与尺度。以下运算按坐标进行，初始状态为零，t 从 1 开始。</p>
+<pre><code class="language-text">mₜ = β₁mₜ₋₁ + (1−β₁)gₜ
+vₜ = β₂vₜ₋₁ + (1−β₂)gₜ²
+m̂ₜ = mₜ / (1−β₁ᵗ)
+v̂ₜ = vₜ / (1−β₂ᵗ)
+Δθ = −η m̂ₜ / (√v̂ₜ + ε)
+</code></pre>
+<p>v 估计的是梯度平方的均值，未减去均值的平方。若每步梯度恒定，第一步 m 只有真实梯度的 1−β₁ 倍，除以同一因子可以消除零初始化的偏差。修正后首步在非零坐标、ε 很小时近似按梯度符号走一步。</p>
+<h2>AdamW 为什么单独衰减权重</h2>
+<p>给目标加 <code>λ‖θ‖²/2</code>，梯度多出 λθ。普通无动量 SGD 中，这等价于每步先把权重乘 <code>1−ηλ</code>。若直接把 λθ 加进 Adam，它也会进入一阶和二阶状态，导致各坐标的收缩受历史梯度影响。</p>
+<p><a href="https://arxiv.org/abs/1711.05101">AdamW</a> 单独计算 <code>θₜ = (1−ηₜλ)θₜ₋₁ + Δθₜ</code>。只看衰减项，累计倍率是各步 <code>(1−ηₜλ)</code> 的乘积。η=0.001、λ=0.1 时，1000 步保留约 90.48%。改变调度或总步数也会改变正则强度。</p>
+<h2>调度和参数分组</h2>
+<p>Warmup 在最初若干更新内升到峰值，限制早期不稳定的更新。余弦衰减令剩余训练进度 u 从 0 走到 1，取 <code>η_min + (η_peak−η_min)(1+cos(πu))/2</code>。梯度累积时调度通常随真正的参数更新推进，否则峰值会提前到达。</p>
+<p>Muon 对矩阵动量做近似正交化，常用 Newton–Schulz 迭代调整奇异值分布。它利用行列之间的关系，Adam 按元素缩放。常见做法是隐藏层矩阵用 Muon，嵌入、输出头、偏置和归一化参数另行分组。比较时分别调学习率，固定训练数据量，同时看验证损失与耗时。</p><footer><a href="#read-01-02">← 现代网络结构</a><a href="#read-01-13">批量训练与数值稳定性 →</a></footer></article>
+<article id="read-01-13" hidden><a href="#m01">← 01 深度学习基础</a><h1>批量训练与数值稳定性</h1>
+<p><strong>微批次决定一次前向装下多少数据，有效批量决定一次参数更新聚合多少数据。</strong> 梯度累积减少同时保留的激活量，权重和优化器状态仍需保存。</p>
+<h2>先确定平均的单位</h2>
+<p>每卡微批量 b，累积 K 次，数据并行副本数 D，满批时一次更新包含 bKD 个样本。若每个样本权重相同且每批等长，把每次平均损失除以 K 再反传，累积后得到各样本的平均梯度。含 BatchNorm 时，微批次前向统计与完整大批不同，因此结果可能不同。</p>
+<p>语言模型常按有效标签数取平均。设两批分别有 10 和 90 个有效词元，平均损失为 2 和 4。直接平均得到 3，按全部词元计算则为 <code>(10×2+90×4)/100=3.8</code>。两种方法对应不同的优化目标。</p>
+<p>希望每个词元等权时，可以先累加未平均的损失梯度，再除以本轮有效词元总数。若 D 个副本的梯度同步默认取均值，且各卡反传的是本地损失和，同步结果还应乘 <code>D/全局有效词元数</code>。框架若已归一化，避免重复除法。</p>
+<h2>混合精度与梯度缩放</h2>
+<p>FP16 有 5 位指数、10 位尾数字段，BF16 有 8 位指数、7 位尾数字段。BF16 数值范围更接近 FP32，同一数量级下可区分的相邻值更少。矩阵乘法可用低精度，归约、指数、归一化等敏感计算常保留更高精度。</p>
+<p><a href="https://arxiv.org/abs/1710.03740">混合精度训练</a>中，FP16 的小梯度可能下溢。把损失乘缩放因子 S，反传梯度也放大 S 倍。更新前必须恢复原尺度。若前向已出现无穷大，放大损失无法修复，需要定位最先异常的算子。</p>
+<h2>一次更新的正确顺序</h2>
+<ol>
+<li>清空上一轮梯度。对各微批次前向、计算损失并反传，累积期间保持相同缩放因子。</li>
+<li>完成必要的梯度同步、反缩放与有效词元归一化。检查非有限值，溢出时跳过更新并调整缩放因子。</li>
+<li>记录裁剪前全局范数。若超过阈值 c，把全部梯度乘 <code>c/‖g‖₂</code>。这保持原始梯度方向，Adam 的最终更新仍会受历史矩影响。</li>
+<li>更新参数。按更新步调度时，仅在实际更新成功后推进学习率。续训需一并恢复优化器、调度器、缩放状态和数据进度。</li>
+</ol>
+<p>若每步都触发裁剪，先核对损失的分母和缩放顺序。若只有特定批次异常，保存样本标识、有效长度与掩码，用 FP32 回放以区分精度问题和数据问题。</p><footer><a href="#read-01-12">← 优化器与学习率</a><a href="#read-01-03">优化与泛化 →</a></footer></article>
 <article id="read-01-03" hidden><a href="#m01">← 01 深度学习基础</a><h1>优化与泛化</h1>
-<p>先分清两个问题：<strong>训练集拟合不好，查优化和数据管线；训练集持续变好、验证集变差，查泛化和分布差异。</strong></p>
-<h2>优化器究竟改了什么</h2>
-<table class="table-3">
+<p>训练损失反映模型能否拟合已见数据。验证指标反映当前数据划分下能否迁移。只有先对齐两边的计算条件，训练与验证的差距才有解释价值。</p>
+<h2>先排除评估口径差异</h2>
+<p>训练损失往往在参数不断变化时记录，同时带有增强、Dropout 或标签平滑。验证通常在固定检查点、关闭随机扰动后计算。验证损失低于训练损失未必异常。用同一个检查点，在评估模式下对一份训练子集和验证集重新计算相同指标，才能判断泛化差距。</p>
+<p>在 PyTorch 中，<code>model.eval()</code> 改变 Dropout、BatchNorm 等模块的行为。<code>no_grad()</code> 关闭梯度记录。只关闭梯度不会停止训练模式下的随机失活或运行统计更新。</p>
+<h2>不同正则化方法约束了什么</h2>
+<table class="table-2">
 <thead>
 <tr>
 <th>方法</th>
-<th>怎样处理梯度</th>
-<th>实际取舍</th>
+<th>作用与边界</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>SGD + Momentum</td>
-<td>累积历史方向，减少来回震荡</td>
-<td>状态少，对学习率较敏感</td>
+<td>权重衰减</td>
+<td>持续缩小指定参数，强度受学习率和步数影响。偏置、归一化参数通常单独设置</td>
 </tr>
 <tr>
-<td>AdamW</td>
-<td>用一阶矩估计方向、二阶原始矩调整各坐标步幅，单独衰减权重</td>
-<td>通用基线，需要保存两组矩估计</td>
+<td>Dropout</td>
+<td>训练时以概率 p 丢弃激活，其余除以 1−p，保持期望。评估时直接传递，避免再次缩放</td>
 </tr>
 <tr>
-<td>Muon</td>
-<td>对矩阵动量做近似正交化，常用 Newton–Schulz 迭代</td>
-<td>常用于隐藏层矩阵；嵌入、输出头、偏置和归一化参数通常另用 AdamW 等处理</td>
+<td>数据增强</td>
+<td>隐式要求变换前后预测保持一致。若变换改变标签含义，必须同步改变标注或取消该增强</td>
+</tr>
+<tr>
+<td>标签平滑</td>
+<td>降低对单个类别极端置信度的奖励，可能改变概率校准，需要独立评估</td>
+</tr>
+<tr>
+<td>早停</td>
+<td>依据验证集选择检查点。反复用测试集决定停止时机，会把测试信息引入模型选择</td>
 </tr>
 </tbody>
 </table>
-<p>AdamW 的简化更新式，η 是学习率，λ 是衰减系数，m̂、v̂ 已做偏差修正：</p>
-<pre><code class="language-text">θ ← (1 − ηλ) θ − η m̂ / (√v̂ + ε)
-</code></pre>
-<p>把 L2 惩罚直接加进 Adam 的损失时，惩罚梯度也会参与矩估计。AdamW 把收缩放在自适应缩放之外。若梯度和动量均为零、η = 0.001、λ = 0.1，连续 1,000 次更新后权重约剩 <code>0.9999¹⁰⁰⁰ ≈ 90.48%</code>。因此更改学习率或步数也会改变累计衰减。</p>
-<h2>学习率与稳定性</h2>
-<p><strong>Warmup</strong> 从小步幅逐渐升到峰值，降低训练早期更新过大的风险。<strong>余弦衰减</strong> 在后期逐步缩小步幅。比较两条曲线时，先对齐训练 token 总量和有效批量。</p>
-<p><strong>梯度裁剪</strong> 在全局梯度范数超过阈值时等比例缩小梯度。用 FP16 梯度缩放时，顺序是：累积完一个有效批次 → 反缩放 → 裁剪 → 更新。记录裁剪前范数和触发比例；几乎每步都裁剪时，先查损失归一化、异常样本与学习率。</p>
-<h2>训练异常排查顺序</h2>
+<h2>损失下降，为什么业务指标可能不升</h2>
+<p>交叉熵关心概率，准确率只看最大分数的类别。正确类概率从 0.55 提到 0.95，即使分类结果不变，损失仍会下降。阈值任务还要看正负样本比例与误判成本。</p>
+<p>精确率 <code>P=TP/(TP+FP)</code> 衡量报出的正例有多少是真的，召回率 <code>R=TP/(TP+FN)</code> 衡量真实正例找回多少。<code>F1=2PR/(P+R)</code>。宏平均先按类别计算再等权平均，微平均先合并计数，容易受大类主导。阈值在验证集选择，最终测试固定阈值。</p>
+<p>语言模型若使用自然对数，困惑度 <code>PPL=exp(有效词元平均交叉熵)</code>。应先汇总所有有效词元的损失再取指数。分词器、预测区间和上下文窗口不同会改变每个词元承担的信息量，对比前要统一。</p>
+<h2>用最小对照定位训练故障</h2>
 <table class="table-2">
 <thead>
 <tr>
 <th>现象</th>
-<th>优先做的对照</th>
+<th>先做的对照</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>训练损失不降</td>
-<td>关掉增强和 Dropout，用 32 个干净样本尝试过拟合。失败先查标签、掩码、参数梯度和优化器参数组。</td>
+<td>关闭增强和 Dropout，试拟合少量干净样本。失败时依次检查标签移位、掩码、参数梯度和更新前后的权重差</td>
 </tr>
 <tr>
 <td>损失突然爆炸</td>
-<td>保存异常批次，回放 FP32；查非有限值、有效 token 数和梯度范数。</td>
+<td>固定检查点和异常批次，回放 FP32，找第一个非有限激活，核对有效标签数与裁剪前梯度</td>
 </tr>
 <tr>
 <td>训练降、验证升</td>
-<td>先统一验证模式与预处理，核对数据划分；再分别试早停、权重衰减、增强或 Dropout。</td>
+<td>对齐评估条件后按类别、长度和来源分组，区分普遍过拟合与局部分布变化</td>
 </tr>
 <tr>
-<td>验证很好、上线很差</td>
-<td>排查重复样本与未来信息泄漏，按时间、用户或文档来源重新划分。</td>
+<td>离线很好、上线差</td>
+<td>按用户、文档或时间重新划分，清理跨集合近重复，排查未来信息、预处理差异和线上分布漂移</td>
 </tr>
 </tbody>
 </table>
-<blockquote>
-<p>比较 AdamW 和 Muon 时，用相同数据、模型、训练预算，分别调学习率。既看达到相同验证损失需要的 token 数，也看实际耗时；步数少未必更快。</p>
-</blockquote><footer><a href="#read-01-02">← 现代网络结构</a><a href="#read-02-01">图像分类 →</a></footer></article>
+<p>一次对照只改变一个关键变量，记录数据版本、随机种子、有效样本量和验证指标。若改进幅度与多次训练的波动相当，就还缺少足够证据判断哪种配置更好。</p><footer><a href="#read-01-13">← 批量训练与数值稳定性</a><a href="#read-02-01">图像分类 →</a></footer></article>
 <article id="read-02-01" hidden><a href="#m02">← 02 计算机视觉</a><h1>图像分类</h1>
 <p>分类要把空间特征压成类别分数。理解现代分类模型，先分清两个选择：特征在哪些位置之间交互，以及训练信号来自哪里。</p>
 <h2>ResNet · 让深层网络学增量</h2>
