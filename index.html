@@ -132,7 +132,7 @@ article footer a:last-child{text-align:right}
 </section></main>
 <article id="read-00-01" hidden><a href="#m00">← 00 技术发展全景</a><h1>人工智能发展时间线</h1>
 <p>读技术史抓三个变量：<strong>训练信号从哪来、哪些能力可以复用、模型最终输出什么。</strong></p>
-<h2>1998–2016：从设计特征到学习特征</h2>
+<h2>1943–2016：从神经元模型到深度视觉系统</h2>
 <table class="table-2">
 <thead>
 <tr>
@@ -142,8 +142,24 @@ article footer a:last-child{text-align:right}
 </thead>
 <tbody>
 <tr>
+<td>1943 · McCulloch–Pitts 神经元</td>
+<td>用阈值逻辑模型抽象神经元，给出人工神经网络的早期数学形式。它不是今天通过数据训练的深度网络。</td>
+</tr>
+<tr>
+<td>1957–1958 · 感知机</td>
+<td>Rosenblatt 在 1957 年报告并于 1958 年发表感知机，提出可从样例调整权重的学习系统。</td>
+</tr>
+<tr>
+<td>1980 · Neocognitron</td>
+<td>Fukushima 提出受视觉皮层启发的层级网络，包含局部感受野与逐层特征抽取，是卷积网络的重要先驱。</td>
+</tr>
+<tr>
+<td>1989 · 卷积网络反向传播</td>
+<td>LeCun 等人展示用反向传播训练多层卷积网络识别手写邮政编码。卷积结构在此之前已出现。</td>
+</tr>
+<tr>
 <td>1998 · LeNet-5</td>
-<td>卷积共享权重，让图像不同位置的笔画共用检测器。卷积早于深度学习热潮。</td>
+<td>将卷积、下采样和梯度学习用于文档识别。1998 是这一代表性系统的发表年份，不是卷积或卷积神经网络的起点。</td>
 </tr>
 <tr>
 <td>2012 · AlexNet</td>
@@ -163,7 +179,7 @@ article footer a:last-child{text-align:right}
 </tr>
 </tbody>
 </table>
-<h2>2017–2022：从单任务训练到可复用基座</h2>
+<h2>生成建模与基础模型：从学习分布到通用对话</h2>
 <table class="table-2">
 <thead>
 <tr>
@@ -173,12 +189,20 @@ article footer a:last-child{text-align:right}
 </thead>
 <tbody>
 <tr>
+<td>1985 · Boltzmann Machine</td>
+<td>Ackley、Hinton 与 Sejnowski 提出可学习数据分布的随机神经网络。神经生成建模早于近年的生成式 AI 热潮；生成模型本身的历史还要更早。</td>
+</tr>
+<tr>
+<td>2013–2015 · VAE、GAN 与扩散</td>
+<td>VAE 用概率潜变量生成样本，GAN 通过生成器与判别器对抗训练，扩散模型学习逐步加噪过程的逆过程。它们是深度生成模型的重要代表路线，不是生成模型的起点。</td>
+</tr>
+<tr>
 <td>2017 · Transformer</td>
 <td>自注意力让不同位置直接交换信息，训练时可并行处理整段已知序列。</td>
 </tr>
 <tr>
-<td>2018–2020 · BERT 与 GPT-3</td>
-<td>BERT 遮住词再预测，常接任务头微调；GPT-3 预测下一个 token，可通过上下文示例切换任务而不改参数。</td>
+<td>2018–2020 · GPT 与大规模语言模型</td>
+<td>GPT（2018）展示生成式预训练路线；GPT-3（2020）以 1750 亿参数展示规模扩大后的少样本能力。BERT（2018）通过遮住词再预测学习双向表示，常接任务头微调。“大模型”没有统一的参数门槛或单一诞生年份，这里按现代大语言模型的代表性发展来标记。</td>
 </tr>
 <tr>
 <td>2020–2021 · ViT 与 CLIP</td>
@@ -189,8 +213,8 @@ article footer a:last-child{text-align:right}
 <td>DDPM 学习逐步去噪；潜空间扩散在压缩表示上去噪，降低高分辨率生成的计算量。</td>
 </tr>
 <tr>
-<td>2022 · InstructGPT</td>
-<td>用示范和人类偏好调整输出行为。预测网页文本与遵循用户指令需要分开评估。</td>
+<td>2022 · InstructGPT 与 ChatGPT</td>
+<td>InstructGPT 用示范和人类偏好调整输出行为；ChatGPT 于 2022 年 11 月发布，让对话式大语言模型进入大众视野。预测网页文本与遵循用户指令需要分开评估。</td>
 </tr>
 </tbody>
 </table>
@@ -200,8 +224,7 @@ article footer a:last-child{text-align:right}
 <p><strong>推理训练接验证器。</strong> DeepSeek-R1（2025）展示了用可核验奖励训练推理策略的路线。训练时改参数，推理时增加采样或搜索预算；读结果表时要分清收益来自哪一项。</p>
 <blockquote>
 <p>Transformer 能并行训练，为什么聊天时还逐步输出？训练时正确前缀已知，因果掩码阻止偷看后文；自回归生成时下一步的输入依赖刚采样的结果。</p>
-</blockquote>
-<p>原文：<a href="https://papers.nips.cc/paper/4824-imagenet-classification-with-deep-convolutional-neural-networks">AlexNet §6</a> · <a href="https://arxiv.org/abs/1706.03762">Transformer §3</a> · <a href="https://arxiv.org/abs/2501.12948">DeepSeek-R1 §2</a></p><footer><a href="#top">← 学习地图</a><a href="#read-00-02">核心技术演进关系 →</a></footer></article>
+</blockquote><footer><a href="#top">← 学习地图</a><a href="#read-00-02">核心技术演进关系 →</a></footer></article>
 <article id="read-00-02" hidden><a href="#m00">← 00 技术发展全景</a><h1>核心技术演进关系</h1>
 <p>面对同一张桌面照片和同一句“拿起左边的红杯子”，不同模型能做什么，取决于<strong>训练目标、输出形式和环境反馈</strong>。</p>
 <h2>一条指令，四种能力</h2>
@@ -245,8 +268,7 @@ article footer a:last-child{text-align:right}
 <p>对模块化抓取系统固定一批场景，每次只替换一个输入：无歧义指令、人工标注目标框、正确三维位姿。分别与原始系统比较成功率。</p>
 <blockquote>
 <p>正确目标框带来明显改善，先查定位；给定正确位姿仍频繁滑落，就查抓取姿态、接触力和控制延迟。单看最终成功率无法区分两者。</p>
-</blockquote>
-<p>原文：<a href="https://arxiv.org/abs/2103.00020">CLIP</a> · <a href="https://arxiv.org/abs/2303.04137">Diffusion Policy</a> · <a href="https://arxiv.org/abs/2410.24164">π0</a></p><footer><a href="#read-00-01">← 人工智能发展时间线</a><a href="#read-01-01">网络如何学习 →</a></footer></article>
+</blockquote><footer><a href="#read-00-01">← 人工智能发展时间线</a><a href="#read-01-01">网络如何学习 →</a></footer></article>
 <article id="read-01-01" hidden><a href="#m01">← 01 深度学习基础</a><h1>网络如何学习</h1>
 <p><strong>前向传播算预测，损失函数定义误差，反向传播算梯度，优化器更新参数。</strong> 调用 <code>loss.backward()</code> 不会让权重自动改变。</p>
 <h2>从固定特征到端到端学习</h2>
@@ -350,8 +372,7 @@ y = h + SwiGLU_FFN(RMSNorm₂(h))
 up   = x Wu             [B, T, m]
 out  = (gate ⊙ up) Wd   [B, T, d]
 </code></pre>
-<p>忽略偏置，普通 FFN 的 <code>d → 4d → d</code> 有 <code>8d²</code> 个参数。SwiGLU 有三块矩阵，共 <code>3dm</code> 个参数。为对齐参数预算，令 <code>3dm = 8d²</code>，得到 <code>m = 8d/3</code>。例如 <code>d = 3072</code> 时取 <code>m = 8192</code>。实际模型还会按硬件和容量调整。</p>
-<p>原文：<a href="https://arxiv.org/abs/2002.04745">Pre-Norm</a> · <a href="https://arxiv.org/abs/1910.07467">RMSNorm</a> · <a href="https://arxiv.org/abs/2002.05202">GLU 变体</a></p><footer><a href="#read-01-01">← 网络如何学习</a><a href="#read-01-03">优化与泛化 →</a></footer></article>
+<p>忽略偏置，普通 FFN 的 <code>d → 4d → d</code> 有 <code>8d²</code> 个参数。SwiGLU 有三块矩阵，共 <code>3dm</code> 个参数。为对齐参数预算，令 <code>3dm = 8d²</code>，得到 <code>m = 8d/3</code>。例如 <code>d = 3072</code> 时取 <code>m = 8192</code>。实际模型还会按硬件和容量调整。</p><footer><a href="#read-01-01">← 网络如何学习</a><a href="#read-01-03">优化与泛化 →</a></footer></article>
 <article id="read-01-03" hidden><a href="#m01">← 01 深度学习基础</a><h1>优化与泛化</h1>
 <p>先分清两个问题：<strong>训练集拟合不好，查优化和数据管线；训练集持续变好、验证集变差，查泛化和分布差异。</strong></p>
 <h2>优化器究竟改了什么</h2>
@@ -417,8 +438,7 @@ out  = (gate ⊙ up) Wd   [B, T, d]
 </table>
 <blockquote>
 <p>比较 AdamW 和 Muon 时，用相同数据、模型、训练预算，分别调学习率。既看达到相同验证损失需要的 token 数，也看实际耗时；步数少未必更快。</p>
-</blockquote>
-<p>原文：<a href="https://arxiv.org/abs/1711.05101">AdamW</a> · <a href="https://kellerjordan.github.io/posts/muon/">Muon</a></p><footer><a href="#read-01-02">← 现代网络结构</a><a href="#m01">返回目录 ↑</a></footer></article>
+</blockquote><footer><a href="#read-01-02">← 现代网络结构</a><a href="#m01">返回目录 ↑</a></footer></article>
 <script>
 const $=s=>document.querySelector(s)
 const groups=[...document.querySelectorAll('details')]
