@@ -33,23 +33,26 @@ for i, part in enumerate(parts):
         assert level in ("重点", "速览", "查阅")
         if "--scaffold" in sys.argv:
             assert re.fullmatch(r"[\w-]+", title)
-            if i in (0, 1, 2):
+            if title == "计算机视觉":
                 assert re.fullmatch(r"[\w -]+", name)
             folder.mkdir(exist_ok=True)
-            stem = f"{j:02d}-{name}" if i in (1, 2) else name
-            if i in (0, 1):
-                target = folder / (stem + ".md")
-                if not target.exists():
-                    target.write_text(f"# {name}\n\n大纲 · {level}｜{desc}\n", encoding="utf8")
-            elif title == "计算机视觉":
-                (folder / stem).mkdir(exist_ok=True)
+            if title == "计算机视觉":
+                (folder / f"{j:02d}-{name}").mkdir(exist_ok=True)
         count += 1
         topic = escape(name)
-        if num in ("00", "01"):
-            prefix = "" if num == "00" else f"{j:02d}-"
-            source = (folder / f"{prefix}{name}.md").read_text(encoding="utf8")
+        # Existing file numbers are permanent article IDs, independent of syllabus order.
+        sources = [path for path in folder.glob("*.md")
+                   if re.sub(r"^\d+-", "", path.stem) == name]
+        assert len(sources) <= 1, name
+        if sources:
+            path = sources[0]
+            source = path.read_text(encoding="utf8")
             assert source.startswith(f"# {name}\n") and "大纲 · " not in source
-            key = f"read-{num}-{j:02d}"
+            legacy = {"人工智能发展时间线": "01", "核心技术演进关系": "02"}
+            article_id = legacy.get(path.stem, path.stem.split("-", 1)[0])
+            assert article_id.isdigit(), path
+            key = f"read-{num}-{article_id}"
+            assert all(item[0] != key for item in lessons), key
             body = markdown.markdown(source, extensions=["tables", "fenced_code"])
             def size_table(match):
                 columns = len(re.findall(r"<th(?:\s|>)", match.group(1)))
@@ -58,7 +61,7 @@ for i, part in enumerate(parts):
             lessons.append((key, topic, num, escape(title), body))
             topic = f'<a class="read" href="#{key}">{topic}</a>'
         rows.append(f'<li><i>{j:02d}</i><div><b>{topic}</b>'
-                    f'<p>{escape(desc)}</p></div></li>')
+                    f'<p>{level} · {escape(desc)}</p></div></li>')
     label = escape(title)
     menu.append(f'<a href="#m{num}"><i>{num}</i>{label}</a>')
     opened = " open" if i in (0, 1) else ""
