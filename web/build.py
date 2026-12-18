@@ -35,6 +35,7 @@ for i, part in enumerate(parts):
             assert re.fullmatch(r"[\w-]+", title)
             folder.mkdir(exist_ok=True)
         count += 1
+        search_key = ""
         topic = escape(name)
         # Existing file numbers are permanent article IDs, independent of syllabus order.
         sources = [path for path in folder.glob("*.md")
@@ -49,14 +50,23 @@ for i, part in enumerate(parts):
             assert article_id.isdigit(), path
             key = f"read-{num}-{article_id}"
             assert all(item[0] != key for item in lessons), key
-            body = markdown.markdown(source, extensions=["tables", "fenced_code"])
+            # Section anchors preserve bookmarks to the former short lessons.
+            headings = re.findall(r"^## (.+) <!-- (read-[\w-]+) -->$", source, re.M)
+            source = re.sub(r" <!-- (read-[\w-]+) -->", r" {#\1}", source)
+            body = markdown.markdown(source, extensions=["tables", "fenced_code", "attr_list"])
+            if headings:
+                toc = "".join(f'<a href="#{anchor}">{escape(label)}</a>'
+                              for label, anchor in headings)
+                body = body.replace("</h1>", f'</h1><div class="contents">{toc}</div>', 1)
+                search_key = key
             def size_table(match):
                 columns = len(re.findall(r"<th(?:\s|>)", match.group(1)))
                 return f'<table class="table-{columns}">{match.group(1)}</table>'
             body = re.sub(r"<table>(.*?)</table>", size_table, body, flags=re.S)
             lessons.append((key, topic, num, escape(title), body))
             topic = f'<a class="read" href="#{key}">{topic}</a>'
-        rows.append(f'<li><i>{j:02d}</i><div><b>{topic}</b>'
+        search = f' data-article="{search_key}"' if search_key else ""
+        rows.append(f'<li{search}><i>{j:02d}</i><div><b>{topic}</b>'
                     f'<p>{level} · {escape(desc)}</p></div></li>')
     label = escape(title)
     menu.append(f'<a href="#m{num}"><i>{num}</i>{label}</a>')

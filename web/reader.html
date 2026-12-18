@@ -75,7 +75,10 @@ li p{font-size:14px;margin-top:2px;overflow-wrap:anywhere}
 body.reading :is(.cover,main,header input){display:none}
 article{width:min(740px,90%);margin:36px auto 80px;line-height:1.85;overflow-wrap:anywhere}
 article h1{font-size:clamp(29px,4vw,40px);margin:22px 0}
-article h2{font-size:21px;margin:34px 0 12px}
+.contents{display:grid;gap:5px;padding:14px 18px;background:var(--wash);font-size:15px;counter-reset:part}
+.contents a:before{counter-increment:part;content:counter(part,decimal-leading-zero);margin-right:12px;font:13px monospace;color:var(--muted)}
+article h3{font-size:17px;margin:24px 0 8px}
+article h2{scroll-margin-top:24px;font-size:21px;margin:34px 0 12px}
 article p{color:var(--ink);margin:14px 0}
 article strong{font-size:inherit}
 article table{display:table;width:100%;table-layout:auto;border-collapse:collapse;font-size:15px;line-height:1.65}
@@ -151,7 +154,8 @@ function filter(){
       const heading=group.querySelector('h3')?.textContent||''
       const before=n
       for(const row of group.querySelectorAll('li')){
-        const text=[title,heading,row.textContent].join(' ').toLowerCase()
+        const body=row.dataset.article ? document.getElementById(row.dataset.article).innerText : ''
+        const text=[title,heading,row.textContent,body].join(' ').toLowerCase()
         row.hidden=!text.includes(term)
         if(!row.hidden)n++
       }
@@ -166,10 +170,12 @@ function filter(){
 const homeTitle=document.title
 const articles=[...document.querySelectorAll('article')]
 function jump(){
-  const reading=articles.find(a=>'#'+a.id===location.hash)
+  const target=document.getElementById(location.hash.slice(1))
+  const reading=target?.closest('article')
   document.body.classList.toggle('reading',!!reading)
   articles.forEach(a=>a.hidden=a!==reading)
   document.title=reading?reading.querySelector('h1').textContent+' · Know':homeTitle
+  if(reading && target!==reading){target.scrollIntoView();return}
   if(reading||location.hash==='#top'){window.scrollTo(0,0);return}
   const g=groups.find(g=>'#'+g.id===location.hash)
   if(!g)return
