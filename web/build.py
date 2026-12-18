@@ -50,6 +50,7 @@ for i, part in enumerate(parts):
             assert article_id.isdigit(), path
             key = f"read-{num}-{article_id}"
             assert all(item[0] != key for item in lessons), key
+            source = source.replace("](https://liangjunbo1994.github.io/Know/#read-", "](#read-")
             # Section anchors preserve bookmarks to the former short lessons.
             headings = re.findall(r"^## (.+) <!-- (read-[\w-]+) -->$", source, re.M)
             source = re.sub(r" <!-- (read-[\w-]+) -->", r" {#\1}", source)
