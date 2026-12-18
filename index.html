@@ -107,7 +107,7 @@ article footer a:last-child{text-align:right}
 </svg>
 <div class="wrap"><span class="kicker">KNOW　/　学习地图</span>
 <h1>深度学习与智能系统</h1>
-<p>12 个模块　·　155 个专题</p></div></div>
+<p>12 个模块　·　138 个专题</p></div></div>
 <main>
 <nav aria-label="模块索引"><span class="kicker">模块索引</span><a href="#m00"><i>00</i>技术发展全景</a><a href="#m01"><i>01</i>深度学习基础</a><a href="#m02"><i>02</i>计算机视觉</a><a href="#m03"><i>03</i>自然语言处理</a><a href="#m04"><i>04</i>自监督与表示学习</a><a href="#m05"><i>05</i>生成模型</a><a href="#m06"><i>06</i>强化学习</a><a href="#m07"><i>07</i>大语言模型</a><a href="#m08"><i>08</i>多模态大模型</a><a href="#m09"><i>09</i>RAG与知识系统</a><a href="#m10"><i>10</i>智能体</a><a href="#m11"><i>11</i>具身智能</a></nav>
 <section>
@@ -115,19 +115,19 @@ article footer a:last-child{text-align:right}
 <button id="path" aria-expanded="false">学习路线</button>
 <button id="expand">全部展开</button>
 </div>
-<p id="route" hidden>主线从 00 全景进入 01 基础，完成手写神经网络后跳到 03 语言建模，搭好 Transformer 再学 07 大语言模型。应用方向接 09 检索 → 10 智能体，视觉方向从 01 转入 02 视觉 → 04 表示学习 → 08 多模态 → 11 具身智能。学图像生成时读 05，学奖励与策略优化时读 06。</p>
+<p id="route" hidden>建议路线：00 全景 → 01 基础 → 03 语言建模 → 07 大语言模型。应用方向选 09 检索 → 10 智能体；视觉方向选 02 视觉与 OCR → 04 表示学习 → 08 多模态 → 11 具身智能。05 生成与 06 强化学习按需穿插。搜索「前沿」查看跨章研究问题。</p>
 <p id="empty" role="status" hidden>没有匹配的专题。请更换关键词或切回全部大纲。</p>
-<details id="m00" open><summary><i>00</i><strong>技术发展全景</strong><small>2 个专题</small></summary><div class="topic-group"><ol><li><i>01</i><div><b><a class="read" href="#read-00-01">人工智能发展时间线</a></b><p>速览 · 从 AlexNet、Transformer 到推理模型与 VLA</p></div></li><li><i>02</i><div><b><a class="read" href="#read-00-02">核心技术演进关系</a></b><p>重点 · 视觉、语言、生成与决策如何汇合</p></div></li></ol></div></details>
-<details id="m01" open><summary><i>01</i><strong>深度学习基础</strong><small>12 个专题</small></summary><div class="topic-group"><h3>数学基础：看懂一次参数更新</h3><ol><li><i>01</i><div><b>向量与矩阵</b><p>速览 · 用一批样本计算 XW + b，标出矩阵形状，区分点积、矩阵乘法和逐元素乘法</p></div></li><li><i>02</i><div><b>概率与梯度</b><p>速览 · 从预测概率算负对数似然，用链式法则求偏导，再用有限差分验证梯度</p></div></li></ol></div><div class="topic-group"><h3>机器学习：建立两个基线</h3><ol><li><i>03</i><div><b>线性回归与逻辑回归</b><p>速览 · 从预测数值到判断类别，用 NumPy 对比均方误差与二元交叉熵下的参数更新</p></div></li><li><i>04</i><div><b>模型选择与评估</b><p>速览 · 划分训练、验证和测试集，用决策树对照线性模型，识别过拟合与数据泄漏，按任务选择 MAE 或 F1</p></div></li></ol></div><div class="topic-group"><h3>神经网络：从手算到训练</h3><ol><li><i>05</i><div><b><a class="read" href="#read-01-01">网络如何学习</a></b><p>重点 · 手算前向传播、交叉熵、反向传播与一次 SGD 更新，用 PyTorch 验算</p></div></li><li><i>06</i><div><b>从单个神经元到多层网络</b><p>重点 · 用 XOR 说明线性层堆叠的局限，加入 ReLU，推导两层网络的批量梯度</p></div></li><li><i>07</i><div><b>实践一：手写神经网络</b><p>重点 · 用 NumPy 实现两层网络，在相同权重和输入下逐层核对 PyTorch 的输出与梯度</p></div></li><li><i>08</i><div><b>PyTorch 训练循环</b><p>重点 · 串起 Dataset、DataLoader、模型、损失与优化器，区分梯度清零、训练模式和验证模式</p></div></li><li><i>09</i><div><b><a class="read" href="#read-01-03">优化与泛化</a></b><p>重点 · 先掌握学习率、AdamW、正则化与训练异常排查，Muon 留作进阶查阅</p></div></li><li><i>10</i><div><b>实践二：手写数字分类</b><p>重点 · 先拟合 32 个样本，再用完整训练集比较两种学习率，画出损失曲线并分析错分样本</p></div></li></ol></div><div class="topic-group"><h3>结构进阶：学完 03 的自注意力后回看</h3><ol><li><i>11</i><div><b>残差与归一化入门</b><p>重点 · 用形状相同的张量实现跳跃连接，比较 BatchNorm 和 LayerNorm 的统计维度</p></div></li><li><i>12</i><div><b><a class="read" href="#read-01-02">现代网络结构</a></b><p>重点 · 沿解码器的数据流理解 Pre-Norm、RMSNorm、残差连接与 SwiGLU</p></div></li></ol></div></details>
+<details id="m00" open><summary><i>00</i><strong>技术发展全景</strong><small>2 个专题</small></summary><div class="topic-group"><ol><li><i>01</i><div><b><a class="read" href="#read-00-01">人工智能发展时间线</a></b><p>速览 · 从 AlexNet、Transformer 到推理模型与 VLA</p></div></li><li><i>02</i><div><b><a class="read" href="#read-00-02">核心技术演进关系</a></b><p>重点 · 从特征学习到预训练，理解 Transformer、多模态与后训练的关系</p></div></li></ol></div></details>
+<details id="m01" open><summary><i>01</i><strong>深度学习基础</strong><small>3 个专题</small></summary><div class="topic-group"><ol><li><i>01</i><div><b><a class="read" href="#read-01-01">网络如何学习</a></b><p>速览 · 从人工特征到表示学习、损失函数与反向传播</p></div></li><li><i>02</i><div><b><a class="read" href="#read-01-02">现代网络结构</a></b><p>重点 · 激活与门控、残差连接、Pre-Norm 与 RMSNorm</p></div></li><li><i>03</i><div><b><a class="read" href="#read-01-03">优化与泛化</a></b><p>重点 · AdamW、Muon、学习率调度、训练稳定性与正则化</p></div></li></ol></div></details>
 <details id="m02"><summary><i>02</i><strong>计算机视觉</strong><small>13 个专题</small></summary><div class="topic-group"><h3>图像识别：判断类别与匹配对象</h3><ol><li><i>01</i><div><b>图像分类</b><p>速览 · 从 CNN、ResNet 到 ViT 与现代视觉骨干</p></div></li><li><i>02</i><div><b>图像检索与重识别</b><p>速览 · 人脸验证、行人重识别、度量学习与召回评估</p></div></li></ol></div><div class="topic-group"><h3>目标定位：从边界框到像素掩码</h3><ol><li><i>03</i><div><b>目标检测</b><p>重点 · YOLO、DETR、开放词汇检测与视觉定位</p></div></li><li><i>04</i><div><b>图像分割</b><p>重点 · U-Net、Mask2Former、SAM 与提示分割</p></div></li></ol></div><div class="topic-group"><h3>OCR 与文档智能：从文字定位到结构还原</h3><ol><li><i>05</i><div><b>OCR 文字检测</b><p>重点 · 从 EAST 到 DBNet、弯曲文本定位、方向与几何校正</p></div></li><li><i>06</i><div><b>OCR 文字识别</b><p>重点 · CRNN 与 CTC、注意力解码、SVTR、多语种与手写体</p></div></li><li><i>07</i><div><b>OCR 端到端系统</b><p>重点 · PaddleOCR 流水线与视觉语言模型对照、字符错误率、延迟与误差归因</p></div></li><li><i>08</i><div><b>OCR 文档解析</b><p>重点 · 版面分析、阅读顺序、表格与公式还原、复杂 PDF 转 Markdown</p></div></li></ol></div><div class="topic-group"><h3>运动分析：从单帧姿态到视频事件</h3><ol><li><i>09</i><div><b>关键点与姿态估计</b><p>速览 · 人体骨架、手部关键点与三维姿态</p></div></li><li><i>10</i><div><b>目标跟踪</b><p>速览 · 单目标、多目标、遮挡与身份关联</p></div></li><li><i>11</i><div><b>视频理解</b><p>重点 · 动作识别、时序定位与长视频建模</p></div></li></ol></div><div class="topic-group"><h3>视觉重建：恢复场景几何与图像细节</h3><ol><li><i>12</i><div><b>三维视觉</b><p>重点 · 深度估计、点云、NeRF、3DGS 与空间重建</p></div></li><li><i>13</i><div><b>图像复原</b><p>速览 · 去噪、去模糊、超分辨率与生成式修复</p></div></li></ol></div></details>
-<details id="m03"><summary><i>03</i><strong>自然语言处理</strong><small>21 个专题</small></summary><div class="topic-group"><h3>技术演进：语言如何表示与建模</h3><ol><li><i>01</i><div><b>统计语言建模</b><p>速览 · 分词、N-gram、平滑与稀疏表示</p></div></li><li><i>02</i><div><b>分布式词表示</b><p>速览 · Word2Vec、GloVe、FastText 与静态词向量的局限</p></div></li><li><i>03</i><div><b>循环序列建模</b><p>速览 · 从 BiLSTM-CRF 实体识别到 Seq2Seq 翻译，理解序列表示的瓶颈</p></div></li></ol></div><div class="topic-group"><h3>Transformer：从三个词到一个解码器块</h3><ol><li><i>04</i><div><b>从词元到向量</b><p>重点 · 把文本转为 token ID，查表得到 Embedding，跟踪批量、序列长度和隐藏维度</p></div></li><li><i>05</i><div><b>手算自注意力</b><p>重点 · 用三个词构造 Q、K、V，算出缩放点积、softmax 权重与加权输出，对比交叉注意力</p></div></li><li><i>06</i><div><b>实践三：实现多头注意力</b><p>重点 · 拆分与拼接注意力头，加入因果掩码，修改未来词元并检查前面位置的输出是否不变</p></div></li><li><i>07</i><div><b>从注意力到 Transformer</b><p>重点 · 回看 01 结构进阶，串联位置编码、注意力与前馈层，对照编码器和解码器</p></div></li><li><i>08</i><div><b>实践四：搭建解码器块</b><p>重点 · 用 PyTorch 组装 Pre-Norm 模块，检查输入输出形状与各层梯度</p></div></li></ol></div><div class="topic-group"><h3>从预训练到下游任务</h3><ol><li><i>09</i><div><b>预训练语言模型</b><p>重点 · 从 ELMo 到 BERT、T5 与 GPT，用分类、问答和摘要对比训练目标</p></div></li></ol></div><div class="topic-group"><h3>经典任务：词句分析与信息抽取</h3><ol><li><i>10</i><div><b>中文分词与词性标注</b><p>速览 · 词边界、未登录词、HMM 与 CRF</p></div></li><li><i>11</i><div><b>句法分析</b><p>速览 · 成分句法、依存关系与歧义消解</p></div></li><li><i>12</i><div><b>命名实体识别</b><p>速览 · BIO 标注、嵌套实体、BiLSTM-CRF 与实体级 F1</p></div></li><li><i>13</i><div><b>关系与事件抽取</b><p>重点 · 实体对、触发词、论元与结构化生成</p></div></li><li><i>14</i><div><b>指代消解与实体链接</b><p>速览 · 跨句共指、实体消歧与知识库对齐</p></div></li></ol></div><div class="topic-group"><h3>经典任务：语义理解与文本生成</h3><ol><li><i>15</i><div><b>文本分类与情感分析</b><p>速览 · 主题、意图、多标签与细粒度情感</p></div></li><li><i>16</i><div><b>语义匹配与自然语言推断</b><p>重点 · 相似度、复述识别、蕴含与矛盾</p></div></li><li><i>17</i><div><b>阅读理解与问答</b><p>重点 · 抽取式、生成式、多跳推理与不可回答问题</p></div></li><li><i>18</i><div><b>机器翻译</b><p>速览 · 统计翻译、神经翻译、低资源语言与 BLEU</p></div></li><li><i>19</i><div><b>自动摘要</b><p>速览 · 抽取与生成、多文档归纳、ROUGE 与事实一致性</p></div></li><li><i>20</i><div><b>对话系统</b><p>速览 · 意图识别、槽位填充、状态跟踪与多轮响应</p></div></li><li><i>21</i><div><b>文本纠错与改写</b><p>速览 · 拼写、语法、风格迁移与语义保持</p></div></li></ol></div></details>
+<details id="m03"><summary><i>03</i><strong>自然语言处理</strong><small>17 个专题</small></summary><div class="topic-group"><h3>技术演进：语言如何表示与建模</h3><ol><li><i>01</i><div><b>统计语言建模</b><p>速览 · 分词、N-gram、平滑与稀疏表示</p></div></li><li><i>02</i><div><b>分布式词表示</b><p>速览 · Word2Vec、GloVe、FastText 与静态词向量的局限</p></div></li><li><i>03</i><div><b>循环序列建模</b><p>速览 · 从 BiLSTM-CRF 实体识别到 Seq2Seq 翻译，理解序列表示的瓶颈</p></div></li><li><i>04</i><div><b>从注意力到 Transformer</b><p>重点 · 交叉注意力、自注意力、QKV、位置编码与掩码</p></div></li><li><i>05</i><div><b>预训练语言模型</b><p>重点 · 从 ELMo 到 BERT、T5 与 GPT，用分类、问答和摘要对比训练目标</p></div></li></ol></div><div class="topic-group"><h3>经典任务：词句分析与信息抽取</h3><ol><li><i>06</i><div><b>中文分词与词性标注</b><p>速览 · 词边界、未登录词、HMM 与 CRF</p></div></li><li><i>07</i><div><b>句法分析</b><p>速览 · 成分句法、依存关系与歧义消解</p></div></li><li><i>08</i><div><b>命名实体识别</b><p>速览 · BIO 标注、嵌套实体、BiLSTM-CRF 与实体级 F1</p></div></li><li><i>09</i><div><b>关系与事件抽取</b><p>重点 · 实体对、触发词、论元与结构化生成</p></div></li><li><i>10</i><div><b>指代消解与实体链接</b><p>速览 · 跨句共指、实体消歧与知识库对齐</p></div></li></ol></div><div class="topic-group"><h3>经典任务：语义理解与文本生成</h3><ol><li><i>11</i><div><b>文本分类与情感分析</b><p>速览 · 主题、意图、多标签与细粒度情感</p></div></li><li><i>12</i><div><b>语义匹配与自然语言推断</b><p>重点 · 相似度、复述识别、蕴含与矛盾</p></div></li><li><i>13</i><div><b>阅读理解与问答</b><p>重点 · 抽取式、生成式、多跳推理与不可回答问题</p></div></li><li><i>14</i><div><b>机器翻译</b><p>速览 · 统计翻译、神经翻译、低资源语言与 BLEU</p></div></li><li><i>15</i><div><b>自动摘要</b><p>速览 · 抽取与生成、多文档归纳、ROUGE 与事实一致性</p></div></li><li><i>16</i><div><b>对话系统</b><p>速览 · 意图识别、槽位填充、状态跟踪与多轮响应</p></div></li><li><i>17</i><div><b>文本纠错与改写</b><p>速览 · 拼写、语法、风格迁移与语义保持</p></div></li></ol></div></details>
 <details id="m04"><summary><i>04</i><strong>自监督与表示学习</strong><small>8 个专题</small></summary><div class="topic-group"><h3>学习信号：标签从哪里来</h3><ol><li><i>01</i><div><b>监督与自监督</b><p>速览 · 人工标注、半监督伪标签、从数据自身构造预测目标</p></div></li><li><i>02</i><div><b>视图与不变性</b><p>速览 · 裁剪、颜色扰动与时序采样；哪些变化不应改变表示？</p></div></li></ol></div><div class="topic-group"><h3>方法演进：从样本对比到潜空间预测</h3><ol><li><i>03</i><div><b>对比学习</b><p>重点 · InfoNCE、SimCLR、MoCo，正负样本与队列设计</p></div></li><li><i>04</i><div><b>无负样本学习与自蒸馏</b><p>重点 · BYOL、SimSiam、DINO 系列与表示坍塌</p></div></li><li><i>05</i><div><b>掩码建模</b><p>重点 · BEiT 与 MAE，比较离散视觉词元和像素重建目标</p></div></li><li><i>06</i><div><b>预测式表示</b><p>重点 · I-JEPA、V-JEPA，比较预测潜在特征与重建输入</p></div></li></ol></div><div class="topic-group"><h3>迁移与评测：特征能否复用</h3><ol><li><i>07</i><div><b>迁移学习</b><p>重点 · 冻结骨干、线性探测、少样本微调与全量微调</p></div></li><li><i>08</i><div><b>跨任务评测</b><p>重点 · 对比 DINO 与 CLIP 在图像检索、零样本分类和密集预测上的适用条件</p></div></li></ol></div></details>
 <details id="m05"><summary><i>05</i><strong>生成模型</strong><small>9 个专题</small></summary><div class="topic-group"><h3>经典路线：如何表示数据分布</h3><ol><li><i>01</i><div><b>潜变量与对抗学习</b><p>速览 · VAE、GAN 与 StyleGAN，重建质量、样本多样性与模式坍塌</p></div></li><li><i>02</i><div><b>自回归与可逆变换</b><p>速览 · PixelCNN、视觉词元生成与归一化流，比较似然计算与采样方式</p></div></li></ol></div><div class="topic-group"><h3>现代生成方法：从去噪到学习速度场</h3><ol><li><i>03</i><div><b>扩散模型</b><p>重点 · DDPM、噪声预测、Score Matching 与反向去噪</p></div></li><li><i>04</i><div><b>流匹配</b><p>重点 · Flow Matching、Rectified Flow、概率路径与速度场</p></div></li><li><i>05</i><div><b>生成架构</b><p>重点 · 从像素空间到潜空间、从 U-Net 到 DiT，区分骨干和训练目标</p></div></li><li><i>06</i><div><b>采样与加速</b><p>重点 · DDIM、ODE 求解器、少步蒸馏与质量损失</p></div></li></ol></div><div class="topic-group"><h3>生成任务：内容控制与质量评测</h3><ol><li><i>07</i><div><b>文生图</b><p>重点 · 文本条件、Classifier-Free Guidance、提示遵循与多样性</p></div></li><li><i>08</i><div><b>图像编辑</b><p>重点 · 局部重绘、ControlNet、参考图控制与身份一致性</p></div></li><li><i>09</i><div><b>视频生成</b><p>重点 · 文生视频、图生视频、时空建模、长时一致性与镜头控制</p></div></li></ol></div></details>
 <details id="m06"><summary><i>06</i><strong>强化学习</strong><small>10 个专题</small></summary><div class="topic-group"><h3>决策基础：从回报到价值估计</h3><ol><li><i>01</i><div><b>序列决策</b><p>速览 · MDP、折扣回报、Bellman 方程与探索</p></div></li><li><i>02</i><div><b>价值学习</b><p>速览 · 时序差分、Q-Learning、DQN、经验回放与目标网络</p></div></li></ol></div><div class="topic-group"><h3>策略优化：直接学习如何行动</h3><ol><li><i>03</i><div><b>策略梯度</b><p>速览 · REINFORCE、基线、Actor-Critic 与优势估计</p></div></li><li><i>04</i><div><b>在线策略更新</b><p>重点 · 从 TRPO 到 PPO，概率比、裁剪与更新稳定性</p></div></li><li><i>05</i><div><b>连续控制</b><p>重点 · DDPG、TD3 与 SAC，离策略采样与最大熵目标</p></div></li></ol></div><div class="topic-group"><h3>数据与环境：交互成本高时怎样学习</h3><ol><li><i>06</i><div><b>离线强化学习</b><p>重点 · 从固定数据学习，分布偏移、保守价值估计与 IQL</p></div></li><li><i>07</i><div><b>基于模型的强化学习</b><p>重点 · MuZero 的搜索与 Dreamer 的想象轨迹，模型误差如何影响决策</p></div></li></ol></div><div class="topic-group"><h3>大模型后训练：奖励从哪里来</h3><ol><li><i>08</i><div><b>人类偏好</b><p>重点 · 奖励模型与 RLHF，对照直接偏好优化 DPO 的训练目标</p></div></li><li><i>09</i><div><b>可验证奖励</b><p>重点 · 推理强化学习、GRPO、DAPO、组内优势与采样效率</p></div></li><li><i>10</i><div><b>过程与结果监督</b><p>重点 · 步骤奖励、最终判分、信用分配与奖励投机</p></div></li></ol></div></details>
-<details id="m07"><summary><i>07</i><strong>大语言模型</strong><small>16 个专题</small></summary><div class="topic-group"><h3>架构、训练与能力</h3><ol><li><i>01</i><div><b>模型家族</b><p>速览 · GPT、LLaMA、Qwen 与 DeepSeek 的技术脉络</p></div></li><li><i>02</i><div><b>现代架构</b><p>重点 · Tokenizer、RoPE、GQA、MLA、MoE 与混合架构</p></div></li><li><i>03</i><div><b>预训练</b><p>重点 · 数据配比、去重、Scaling Laws 与算力预算</p></div></li><li><i>04</i><div><b>实践五：训练 Mini-GPT</b><p>重点 · 构造错位一位的输入与标签，训练字符级语言模型，记录验证损失并比较不同温度的生成结果</p></div></li><li><i>05</i><div><b>后训练</b><p>重点 · SFT、LoRA、偏好优化、强化学习与蒸馏</p></div></li><li><i>06</i><div><b>实践六：LoRA 微调</b><p>重点 · 固定测试集和解码参数，比较微调前后的任务准确率、可训练参数量和显存占用</p></div></li><li><i>07</i><div><b>推理模型</b><p>重点 · 推理时计算、搜索、验证器与自适应预算</p></div></li><li><i>08</i><div><b>长上下文</b><p>重点 · 位置外推、稀疏注意力与有效上下文长度</p></div></li><li><i>09</i><div><b>能力评测</b><p>重点 · 数学、代码、事实性、数据污染与裁判偏差</p></div></li></ol></div><div class="topic-group"><h3>训练与部署工程</h3><ol><li><i>10</i><div><b>工程篇：分布式训练</b><p>重点 · GPU 显存与通信、FSDP、ZeRO、张量并行与专家并行</p></div></li><li><i>11</i><div><b>工程篇：训练优化</b><p>重点 · 混合精度、重计算、FlashAttention 与通信重叠</p></div></li><li><i>12</i><div><b>工程篇：推理引擎</b><p>重点 · KV Cache、分页、连续批处理、vLLM 与 SGLang</p></div></li><li><i>13</i><div><b>工程篇：部署与成本</b><p>重点 · 量化、推测解码、预填充与解码分离、首字延迟与吞吐</p></div></li></ol></div><div class="topic-group"><h3>前沿：计算效率与知识更新</h3><ol><li><i>14</i><div><b>推理时扩展</b><p>重点 · 固定成本下，长思考、多次采样与验证器如何分配预算？</p></div></li><li><i>15</i><div><b>高效架构</b><p>重点 · 稀疏、线性与混合注意力在何种上下文长度和硬件上占优？</p></div></li><li><i>16</i><div><b>持续学习</b><p>重点 · 新知识该写入模型参数、检索库还是外部工具？如何测量遗忘？</p></div></li></ol></div></details>
+<details id="m07"><summary><i>07</i><strong>大语言模型</strong><small>14 个专题</small></summary><div class="topic-group"><h3>架构、训练与能力</h3><ol><li><i>01</i><div><b>模型家族</b><p>速览 · GPT、LLaMA、Qwen 与 DeepSeek 的技术脉络</p></div></li><li><i>02</i><div><b>现代架构</b><p>重点 · Tokenizer、RoPE、GQA、MLA、MoE 与混合架构</p></div></li><li><i>03</i><div><b>预训练</b><p>重点 · 数据配比、去重、Scaling Laws 与算力预算</p></div></li><li><i>04</i><div><b>后训练</b><p>重点 · SFT、LoRA、偏好优化、强化学习与蒸馏</p></div></li><li><i>05</i><div><b>推理模型</b><p>重点 · 推理时计算、搜索、验证器与自适应预算</p></div></li><li><i>06</i><div><b>长上下文</b><p>重点 · 位置外推、稀疏注意力与有效上下文长度</p></div></li><li><i>07</i><div><b>能力评测</b><p>重点 · 数学、代码、事实性、数据污染与裁判偏差</p></div></li></ol></div><div class="topic-group"><h3>训练与部署工程</h3><ol><li><i>08</i><div><b>工程篇：分布式训练</b><p>重点 · GPU 显存与通信、FSDP、ZeRO、张量并行与专家并行</p></div></li><li><i>09</i><div><b>工程篇：训练优化</b><p>重点 · 混合精度、重计算、FlashAttention 与通信重叠</p></div></li><li><i>10</i><div><b>工程篇：推理引擎</b><p>重点 · KV Cache、分页、连续批处理、vLLM 与 SGLang</p></div></li><li><i>11</i><div><b>工程篇：部署与成本</b><p>重点 · 量化、推测解码、预填充与解码分离、首字延迟与吞吐</p></div></li></ol></div><div class="topic-group"><h3>前沿：计算效率与知识更新</h3><ol><li><i>12</i><div><b>推理时扩展</b><p>重点 · 固定成本下，长思考、多次采样与验证器如何分配预算？</p></div></li><li><i>13</i><div><b>高效架构</b><p>重点 · 稀疏、线性与混合注意力在何种上下文长度和硬件上占优？</p></div></li><li><i>14</i><div><b>持续学习</b><p>重点 · 新知识该写入模型参数、检索库还是外部工具？如何测量遗忘？</p></div></li></ol></div></details>
 <details id="m08"><summary><i>08</i><strong>多模态大模型</strong><small>12 个专题</small></summary><div class="topic-group"><h3>架构演进：从图文对齐到视觉语言模型</h3><ol><li><i>01</i><div><b>双编码器对齐</b><p>速览 · CLIP、ALIGN 与图文检索，理解共享表示空间</p></div></li><li><i>02</i><div><b>跨模态连接</b><p>重点 · BLIP-2 的 Q-Former、Flamingo 的交叉注意力与 LLaVA 的投影层</p></div></li><li><i>03</i><div><b>视觉语言模型训练</b><p>重点 · VLM 预训练、动态分辨率、视觉 Token 压缩与指令微调</p></div></li></ol></div><div class="topic-group"><h3>图像推理：从感知到基于证据的回答</h3><ol><li><i>04</i><div><b>视觉问答与定位</b><p>重点 · VQA、指代表达、区域定位与物体幻觉</p></div></li><li><i>05</i><div><b>文档与图表推理</b><p>重点 · 跨页证据关联、表格计算、图表比较与引用定位</p></div></li><li><i>06</i><div><b>空间关系推理</b><p>重点 · 相对位置、视角变化与多视图一致性</p></div></li><li><i>07</i><div><b>GUI 理解</b><p>重点 · 屏幕元素识别、指令定位与操作前后状态变化</p></div></li></ol></div><div class="topic-group"><h3>时间维度：语音、视频与实时交互</h3><ol><li><i>08</i><div><b>语音输入与输出</b><p>速览 · ASR、Whisper、神经音频编码与 TTS</p></div></li><li><i>09</i><div><b>长视频理解</b><p>重点 · 关键帧采样、时序定位、跨片段问答与记忆</p></div></li><li><i>10</i><div><b>视听融合</b><p>重点 · 音画同步、说话人定位与冲突线索评测</p></div></li></ol></div><div class="topic-group"><h3>前沿：原生多模态与统一生成</h3><ol><li><i>11</i><div><b>统一理解与生成</b><p>重点 · 共享词元与分离编码器如何影响感知精度、生成质量及训练成本？</p></div></li><li><i>12</i><div><b>实时全模态交互</b><p>重点 · 流式输入、语音打断和轮次判断如何影响端到端延迟？</p></div></li></ol></div></details>
-<details id="m09"><summary><i>09</i><strong>RAG与知识系统</strong><small>17 个专题</small></summary><div class="topic-group"><h3>知识入库：从文档到向量</h3><ol><li><i>01</i><div><b>文档解析与切分</b><p>重点 · OCR、结构化切分、滑动窗口、父子块与来源定位</p></div></li><li><i>02</i><div><b>Embedding 模型</b><p>重点 · 双塔、DPR、BGE、E5、难负样本与领域适配</p></div></li><li><i>03</i><div><b>知识更新</b><p>重点 · 去重、增量写入、版本管理与向量模型迁移</p></div></li></ol></div><div class="topic-group"><h3>检索算法：从精确搜索到近似搜索</h3><ol><li><i>04</i><div><b>稀疏检索</b><p>速览 · 倒排索引、TF-IDF、BM25 与学习式稀疏检索 SPLADE</p></div></li><li><i>05</i><div><b>向量相似度与精确检索</b><p>重点 · 余弦、内积、欧氏距离、归一化与 Flat 基线</p></div></li><li><i>06</i><div><b>聚类索引与压缩</b><p>重点 · IVF、PQ、IVF-PQ；探测分区数对召回率的影响</p></div></li><li><i>07</i><div><b>图索引与磁盘检索</b><p>重点 · HNSW、DiskANN、构建开销与查询延迟</p></div></li></ol></div><div class="topic-group"><h3>存储选型：算法库、向量数据库与扩展</h3><ol><li><i>08</i><div><b>向量检索库</b><p>重点 · FAISS、hnswlib；单机建索引、持久化与内存预算</p></div></li><li><i>09</i><div><b>向量数据库</b><p>重点 · Milvus、Qdrant、Weaviate、Chroma；过滤、分片与更新</p></div></li><li><i>10</i><div><b>现有数据库与搜索引擎</b><p>重点 · PostgreSQL + pgvector、Elasticsearch、OpenSearch 的混合查询</p></div></li></ol></div><div class="topic-group"><h3>在线链路：召回、排序与生成</h3><ol><li><i>11</i><div><b>查询优化</b><p>重点 · Query Rewrite、多查询扩展、问题分解与 HyDE</p></div></li><li><i>12</i><div><b>混合召回与融合</b><p>重点 · 稀疏与稠密双路召回、RRF、分数归一化与加权</p></div></li><li><i>13</i><div><b>重排与去冗余</b><p>重点 · Cross-Encoder、ColBERT 后期交互与 MMR</p></div></li><li><i>14</i><div><b>证据组织与引用</b><p>重点 · 上下文压缩、冲突证据、引用溯源与拒答</p></div></li><li><i>15</i><div><b>复杂知识检索</b><p>重点 · GraphRAG、Agentic RAG 与多模态检索</p></div></li><li><i>16</i><div><b>分层评测</b><p>重点 · ANN 召回率与 P95 延迟、业务 Recall@K 与 nDCG、回答忠实度</p></div></li></ol></div><div class="topic-group"><h3>综合实践</h3><ol><li><i>17</i><div><b>实践七：给 Know 做检索问答</b><p>重点 · 为笔记准备可回答与不可回答的问题，分别检查检索命中、引用准确性与拒答表现</p></div></li></ol></div></details>
-<details id="m10"><summary><i>10</i><strong>智能体</strong><small>18 个专题</small></summary><div class="topic-group"><h3>技术演进：从一次提示到多步执行</h3><ol><li><i>01</i><div><b>提示词工程</b><p>速览 · Prompt Engineering、角色与约束、Few-shot、结构化输出与评测</p></div></li><li><i>02</i><div><b>推理与任务拆解</b><p>速览 · CoT、Self-Consistency、提示链与子任务分解</p></div></li><li><i>03</i><div><b>工具调用</b><p>重点 · Function Calling、参数约束、工具选择与结果回传</p></div></li><li><i>04</i><div><b>智能体循环</b><p>重点 · ReAct、Plan-and-Execute、环境反馈、重试与停止条件</p></div></li><li><i>05</i><div><b>工作流与自主规划</b><p>重点 · 固定流程、状态图、LangGraph、检查点与人工确认</p></div></li></ol></div><div class="topic-group"><h3>能力复用：工具接入与技能封装</h3><ol><li><i>06</i><div><b>MCP 工具接入协议</b><p>重点 · Host、Client、Server；工具发现、资源、提示模板与授权边界</p></div></li><li><i>07</i><div><b>Agent Skills 技能封装</b><p>重点 · SKILL.md、渐进式加载、脚本与参考资料；技能如何组合 MCP 工具</p></div></li></ol></div><div class="topic-group"><h3>运行机制：状态、记忆与协作</h3><ol><li><i>08</i><div><b>上下文工程</b><p>重点 · 系统指令、工具描述、历史压缩与上下文预算</p></div></li><li><i>09</i><div><b>记忆机制</b><p>重点 · 工作记忆、长期记忆、经验检索与失效处理</p></div></li><li><i>10</i><div><b>智能体运行环境</b><p>重点 · Agent Harness、执行隔离、状态持久化与失败恢复</p></div></li><li><i>11</i><div><b>多智能体协作</b><p>重点 · 子智能体、调度、A2A、交接与成本对照</p></div></li></ol></div><div class="topic-group"><h3>实际系统：任务执行与效果评测</h3><ol><li><i>12</i><div><b>OpenClaw 系统拆解</b><p>重点 · 跟踪一条聊天消息如何经过 Gateway、渠道路由、会话、技能与工具返回结果</p></div></li><li><i>13</i><div><b>编程智能体 Coding Agent</b><p>重点 · 从需求定位到修改与测试，用回归测试验证任务结果</p></div></li><li><i>14</i><div><b>计算机操作 Computer Use</b><p>重点 · 从屏幕观察到点击、输入与纠错，用应用最终状态判分</p></div></li><li><i>15</i><div><b>深度研究 Deep Research</b><p>重点 · 拆分研究问题、检索和交叉验证，衡量证据覆盖、引用准确率与成本</p></div></li></ol></div><div class="topic-group"><h3>前沿：智能体如何从执行中学习</h3><ol><li><i>16</i><div><b>Agentic RL</b><p>重点 · 长程任务如何分配奖励，如何用可验证环境反馈改善决策？</p></div></li><li><i>17</i><div><b>经验与技能演化</b><p>重点 · 失败轨迹能否转成可复用技能？如何验证跨任务迁移？</p></div></li></ol></div><div class="topic-group"><h3>综合实践</h3><ol><li><i>18</i><div><b>实践八：学习助手</b><p>重点 · 让模型调用搜索和读取工具生成复习题，用无结果、工具超时和重复调用测试停止条件</p></div></li></ol></div></details>
+<details id="m09"><summary><i>09</i><strong>RAG与知识系统</strong><small>16 个专题</small></summary><div class="topic-group"><h3>知识入库：从文档到向量</h3><ol><li><i>01</i><div><b>文档解析与切分</b><p>重点 · OCR、结构化切分、滑动窗口、父子块与来源定位</p></div></li><li><i>02</i><div><b>Embedding 模型</b><p>重点 · 双塔、DPR、BGE、E5、难负样本与领域适配</p></div></li><li><i>03</i><div><b>知识更新</b><p>重点 · 去重、增量写入、版本管理与向量模型迁移</p></div></li></ol></div><div class="topic-group"><h3>检索算法：从精确搜索到近似搜索</h3><ol><li><i>04</i><div><b>稀疏检索</b><p>速览 · 倒排索引、TF-IDF、BM25 与学习式稀疏检索 SPLADE</p></div></li><li><i>05</i><div><b>向量相似度与精确检索</b><p>重点 · 余弦、内积、欧氏距离、归一化与 Flat 基线</p></div></li><li><i>06</i><div><b>聚类索引与压缩</b><p>重点 · IVF、PQ、IVF-PQ；探测分区数对召回率的影响</p></div></li><li><i>07</i><div><b>图索引与磁盘检索</b><p>重点 · HNSW、DiskANN、构建开销与查询延迟</p></div></li></ol></div><div class="topic-group"><h3>存储选型：算法库、向量数据库与扩展</h3><ol><li><i>08</i><div><b>向量检索库</b><p>重点 · FAISS、hnswlib；单机建索引、持久化与内存预算</p></div></li><li><i>09</i><div><b>向量数据库</b><p>重点 · Milvus、Qdrant、Weaviate、Chroma；过滤、分片与更新</p></div></li><li><i>10</i><div><b>现有数据库与搜索引擎</b><p>重点 · PostgreSQL + pgvector、Elasticsearch、OpenSearch 的混合查询</p></div></li></ol></div><div class="topic-group"><h3>在线链路：召回、排序与生成</h3><ol><li><i>11</i><div><b>查询优化</b><p>重点 · Query Rewrite、多查询扩展、问题分解与 HyDE</p></div></li><li><i>12</i><div><b>混合召回与融合</b><p>重点 · 稀疏与稠密双路召回、RRF、分数归一化与加权</p></div></li><li><i>13</i><div><b>重排与去冗余</b><p>重点 · Cross-Encoder、ColBERT 后期交互与 MMR</p></div></li><li><i>14</i><div><b>证据组织与引用</b><p>重点 · 上下文压缩、冲突证据、引用溯源与拒答</p></div></li><li><i>15</i><div><b>复杂知识检索</b><p>重点 · GraphRAG、Agentic RAG 与多模态检索</p></div></li><li><i>16</i><div><b>分层评测</b><p>重点 · ANN 召回率与 P95 延迟、业务 Recall@K 与 nDCG、回答忠实度</p></div></li></ol></div></details>
+<details id="m10"><summary><i>10</i><strong>智能体</strong><small>17 个专题</small></summary><div class="topic-group"><h3>技术演进：从一次提示到多步执行</h3><ol><li><i>01</i><div><b>提示词工程</b><p>速览 · Prompt Engineering、角色与约束、Few-shot、结构化输出与评测</p></div></li><li><i>02</i><div><b>推理与任务拆解</b><p>速览 · CoT、Self-Consistency、提示链与子任务分解</p></div></li><li><i>03</i><div><b>工具调用</b><p>重点 · Function Calling、参数约束、工具选择与结果回传</p></div></li><li><i>04</i><div><b>智能体循环</b><p>重点 · ReAct、Plan-and-Execute、环境反馈、重试与停止条件</p></div></li><li><i>05</i><div><b>工作流与自主规划</b><p>重点 · 固定流程、状态图、LangGraph、检查点与人工确认</p></div></li></ol></div><div class="topic-group"><h3>能力复用：工具接入与技能封装</h3><ol><li><i>06</i><div><b>MCP 工具接入协议</b><p>重点 · Host、Client、Server；工具发现、资源、提示模板与授权边界</p></div></li><li><i>07</i><div><b>Agent Skills 技能封装</b><p>重点 · SKILL.md、渐进式加载、脚本与参考资料；技能如何组合 MCP 工具</p></div></li></ol></div><div class="topic-group"><h3>运行机制：状态、记忆与协作</h3><ol><li><i>08</i><div><b>上下文工程</b><p>重点 · 系统指令、工具描述、历史压缩与上下文预算</p></div></li><li><i>09</i><div><b>记忆机制</b><p>重点 · 工作记忆、长期记忆、经验检索与失效处理</p></div></li><li><i>10</i><div><b>智能体运行环境</b><p>重点 · Agent Harness、执行隔离、状态持久化与失败恢复</p></div></li><li><i>11</i><div><b>多智能体协作</b><p>重点 · 子智能体、调度、A2A、交接与成本对照</p></div></li></ol></div><div class="topic-group"><h3>实际系统：任务执行与效果评测</h3><ol><li><i>12</i><div><b>OpenClaw 系统拆解</b><p>重点 · 跟踪一条聊天消息如何经过 Gateway、渠道路由、会话、技能与工具返回结果</p></div></li><li><i>13</i><div><b>编程智能体 Coding Agent</b><p>重点 · 从需求定位到修改与测试，用回归测试验证任务结果</p></div></li><li><i>14</i><div><b>计算机操作 Computer Use</b><p>重点 · 从屏幕观察到点击、输入与纠错，用应用最终状态判分</p></div></li><li><i>15</i><div><b>深度研究 Deep Research</b><p>重点 · 拆分研究问题、检索和交叉验证，衡量证据覆盖、引用准确率与成本</p></div></li></ol></div><div class="topic-group"><h3>前沿：智能体如何从执行中学习</h3><ol><li><i>16</i><div><b>Agentic RL</b><p>重点 · 长程任务如何分配奖励，如何用可验证环境反馈改善决策？</p></div></li><li><i>17</i><div><b>经验与技能演化</b><p>重点 · 失败轨迹能否转成可复用技能？如何验证跨任务迁移？</p></div></li></ol></div></details>
 <details id="m11"><summary><i>11</i><strong>具身智能</strong><small>17 个专题</small></summary><div class="topic-group"><h3>移动与导航：如何到达目标</h3><ol><li><i>01</i><div><b>运动控制 Locomotion</b><p>重点 · 双足或四足行走、上下台阶、抗扰恢复；比较跌倒率与能耗</p></div></li><li><i>02</i><div><b>目标点导航 PointNav</b><p>速览 · 给定坐标到达目标，比较路径效率与成功率 SPL</p></div></li><li><i>03</i><div><b>目标物体导航 ObjectNav</b><p>重点 · 在陌生室内寻找指定类别物体，比较探索成本</p></div></li><li><i>04</i><div><b>视觉语言导航 VLN</b><p>重点 · 按自然语言路线穿越多个房间，评估指令遵循与到达率</p></div></li></ol></div><div class="topic-group"><h3>基础操作：抓取、移动与改变物体状态</h3><ol><li><i>05</i><div><b>抓取与放置</b><p>重点 · 杂乱场景选物、抓取、定点摆放；比较 ACT 与 Diffusion Policy</p></div></li><li><i>06</i><div><b>关节物体操作</b><p>重点 · 开门、拉抽屉、转旋钮；判断目标状态与接触约束</p></div></li></ol></div><div class="topic-group"><h3>复杂操作：精细接触与多点协同</h3><ol><li><i>07</i><div><b>灵巧操作</b><p>重点 · 手内旋转、换指与精细调整；视觉触觉融合与姿态误差</p></div></li><li><i>08</i><div><b>双臂协作</b><p>重点 · 递交物品、协同搬运与双臂同步</p></div></li><li><i>09</i><div><b>柔性物体操作</b><p>重点 · 叠衣、布料展开、理线与形变评估</p></div></li><li><i>10</i><div><b>工具使用与装配</b><p>重点 · 插接、拧紧、工具操作与力控精度</p></div></li></ol></div><div class="topic-group"><h3>综合任务：跨场景执行与人机协作</h3><ol><li><i>11</i><div><b>移动操作 Mobile Manipulation</b><p>重点 · 跨房间取物并递送，定位导航与抓取之间的失败环节</p></div></li><li><i>12</i><div><b>长程家务与场景重排</b><p>重点 · 整理厨房、恢复指定布局；子目标完成率与失败重规划</p></div></li><li><i>13</i><div><b>人机协作</b><p>重点 · 共同搬运、按需交接与意图澄清，评估等待时间与协作成功率</p></div></li></ol></div><div class="topic-group"><h3>主动感知：通过行动获取信息</h3><ol><li><i>14</i><div><b>主动探索与建图</b><p>重点 · 在未知房间选择下一观察位置，比较地图覆盖率与移动成本</p></div></li><li><i>15</i><div><b>具身问答 EQA</b><p>速览 · 主动移动采集证据，回答遮挡物体与空间关系问题</p></div></li></ol></div><div class="topic-group"><h3>前沿任务：未见环境中的迁移与规划</h3><ol><li><i>16</i><div><b>跨本体操作迁移</b><p>重点 · 同一指令换一台机器人还能执行吗？对照 RT-2、OpenVLA、π0 系列等 VLA 的数据与动作表示</p></div></li><li><i>17</i><div><b>基于世界模型的规划</b><p>重点 · 在遮挡推物任务中比较不同动作的预测结果，检验闭环成功率与 Sim2Real 差距</p></div></li></ol></div></details>
 </section></main>
 <article id="read-00-01" hidden><a href="#m00">← 00 技术发展全景</a><h1>人工智能发展时间线</h1>
@@ -226,49 +226,57 @@ article footer a:last-child{text-align:right}
 <p>Transformer 能并行训练，为什么聊天时还逐步输出？训练时正确前缀已知，因果掩码阻止偷看后文；自回归生成时下一步的输入依赖刚采样的结果。</p>
 </blockquote><footer><a href="#top">← 学习地图</a><a href="#read-00-02">核心技术演进关系 →</a></footer></article>
 <article id="read-00-02" hidden><a href="#m00">← 00 技术发展全景</a><h1>核心技术演进关系</h1>
-<p>面对同一张桌面照片和同一句“拿起左边的红杯子”，不同模型能做什么，取决于<strong>训练目标、输出形式和环境反馈</strong>。</p>
-<h2>一条指令，四种能力</h2>
+<p><strong>Transformer、GPT 和 ChatGPT 分别在哪一层改变了语言模型？</strong> Transformer 改变了序列中信息的传递方式，GPT 用其中的解码器结构做大规模语言预训练，ChatGPT 又通过指令示范和人类反馈调整模型的回答方式。</p>
+<h2>从人工特征到预训练：哪些东西可以复用？</h2>
+<p>早期图像分类常用 HOG 提取边缘方向，再训练分类器。分类出错时，训练只能调整分类器，无法改变 HOG 的提取规则。卷积网络把特征提取也纳入训练，分类损失可以通过反向传播更新卷积核。</p>
+<p>这带来了迁移学习的机会。在大规模分类数据上训练好的视觉骨干，去掉分类头后，仍能给检测器和分割模型提供特征。<strong>预训练让多个下游任务共享学习特征的成本。</strong></p>
+<p>语言模型进一步降低了对人工标注的依赖。把一段文本错开一个位置，前面的词元就是输入，下一个词元就是训练目标。海量原始文本因此可以直接用于训练。</p>
+<h2>从 RNN 到 Transformer：信息怎样跨位置传递？</h2>
+<p>RNN 逐步更新隐藏状态。第 100 个位置要利用第 1 个位置的信息，需要经过 99 次状态传递。早期翻译模型引入注意力，让解码器在生成每个词时，直接读取相关的编码器状态，但编码器本身仍要按顺序计算。</p>
+<p>Transformer 把注意力也用于序列内部。一次全局自注意力就能让第 100 个位置读取第 1 个位置。训练时，已知序列中的各位置可以并行计算。代价是序列长度翻倍时，全局注意力要计算的成对分数约增至四倍。</p>
+<p><strong>训练并行和生成并行是两回事。</strong> GPT 训练时用因果掩码挡住未来词元，生成时仍要先得到当前词元，才能将它作为下一步的输入。</p>
+<h2>同一种结构，为什么能长出不同能力？</h2>
 <table class="table-3">
 <thead>
 <tr>
-<th>问题</th>
-<th>训练信号与方法</th>
-<th>评测</th>
+<th>模型</th>
+<th>训练时能看到什么</th>
+<th>学习目标</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>哪张图最符合描述？</td>
-<td>CLIP 拉近配对图文，拉远不匹配图文</td>
-<td>Recall@K</td>
+<td>BERT</td>
+<td>被遮盖位置两侧的上下文</td>
+<td>恢复被遮盖的词元</td>
 </tr>
 <tr>
-<td>杯子在哪里？</td>
-<td>Grounding DINO 学习短语与图像区域的对应关系</td>
-<td>框的 IoU、检测 AP</td>
+<td>GPT</td>
+<td>当前位置及之前的词元</td>
+<td>预测下一个词元</td>
 </tr>
 <tr>
-<td>杯子前有什么障碍？</td>
-<td>LLaVA 类 VLM 根据视觉特征和指令生成文字</td>
-<td>回答是否有可见证据</td>
+<td>ViT（监督分类）</td>
+<td>整张图像切成的图块</td>
+<td>预测图像类别</td>
 </tr>
 <tr>
-<td>机械臂怎样动？</td>
-<td>VLA 利用视觉、指令和示范预测动作</td>
-<td>闭环抓取成功率、碰撞率</td>
+<td>CLIP</td>
+<td>一批配对的图像与文本</td>
+<td>从候选项中找出正确的图文配对</td>
 </tr>
 </tbody>
 </table>
-<p>这四项是能力对照，不是必经流水线。端到端策略可以直接输出动作。能说出“绕开障碍物”也不代表能算出安全轨迹。</p>
-<h2>三条技术迁移路径</h2>
-<p><strong>语言 → 视觉：复用序列建模。</strong> ViT 把 224×224 的图片切成 16×16 的块，得到 196 个视觉 token（不计特殊符号）。图片边长翻倍后变成 784 个，全局注意力的成对分数数量变为 16 倍。高分辨率 OCR 因此常需切图或压缩 token。</p>
-<p><strong>图像生成 → 动作生成：保留多种合理解法。</strong> 杯子前有障碍，示范一半从左绕、一半从右绕。输入相同时，单点均方误差回归的最优解是条件均值，可能正好撞上障碍。Diffusion Policy 学习动作序列的条件分布，可采样出一条连贯路径，但仍需检查碰撞。</p>
-<p><strong>强化学习 → 推理与行动：用结果评价选择。</strong> 模仿学习问“示范者做了什么”，强化学习问“这样做之后累计回报如何”。代码题可用测试反馈，抓取可用物体是否稳定离桌。只奖励夹爪闭合，会把抓空也当成成功。</p>
-<h2>如何定位一次失败</h2>
-<p>对模块化抓取系统固定一批场景，每次只替换一个输入：无歧义指令、人工标注目标框、正确三维位姿。分别与原始系统比较成功率。</p>
-<blockquote>
-<p>正确目标框带来明显改善，先查定位；给定正确位姿仍频繁滑落，就查抓取姿态、接触力和控制延迟。单看最终成功率无法区分两者。</p>
-</blockquote><footer><a href="#read-00-01">← 人工智能发展时间线</a><a href="#read-01-01">网络如何学习 →</a></footer></article>
+<p>ViT 解决了图像如何进入 Transformer 的问题。CLIP 解决了图像和文字如何比较的问题。两者可以组合，CLIP 的图像编码器就可以采用 ViT。</p>
+<p>要让模型看图回答问题，还要把视觉特征接入语言模型。以 LLaVA 为例，连接层把视觉特征映射到语言模型的输入空间，模型再根据图像和问题逐词生成回答。<strong>图文匹配提供相似度，图文生成还需要学习在视觉条件下预测文本。</strong></p>
+<h2>从续写到指令跟随：训练信号发生了什么变化？</h2>
+<ul>
+<li><strong>预训练</strong>用原文中的下一个词元做监督，学习语言、知识和常见推理模式。</li>
+<li><strong>监督微调（SFT）</strong>用筛选过的指令和回答训练。仍然预测下一个词元，但重点学习给定请求后应该怎样回答。</li>
+<li><strong>偏好优化</strong>利用同一请求下回答的优劣关系。可以先训练奖励模型再用强化学习优化，也可以用 DPO 直接学习偏好。</li>
+<li><strong>可验证奖励</strong>用测试结果或答案校验评价生成结果，适合有明确判定标准的任务。奖励能引导模型提高通过率，效果取决于判定标准能否覆盖真实目标。</li>
+</ul>
+<p>读一个新模型时，先看三个问题。<strong>它改变了信息传递方式吗？训练目标来自哪里？它复用了哪些已经学好的能力？</strong></p><footer><a href="#read-00-01">← 人工智能发展时间线</a><a href="#read-01-01">网络如何学习 →</a></footer></article>
 <article id="read-01-01" hidden><a href="#m01">← 01 深度学习基础</a><h1>网络如何学习</h1>
 <p><strong>前向传播算预测，损失函数定义误差，反向传播算梯度，优化器更新参数。</strong> 调用 <code>loss.backward()</code> 不会让权重自动改变。</p>
 <h2>从固定特征到端到端学习</h2>
@@ -332,7 +340,47 @@ print(before.item(), loss().item())
 </code></pre>
 <blockquote>
 <p><code>BCEWithLogitsLoss</code> 直接接收原始分数，内部已合并 sigmoid 和交叉熵。提前再做一次 sigmoid 会改变目标。多类单标签任务用 <code>CrossEntropyLoss</code> 时也不要先做 softmax。</p>
-</blockquote><footer><a href="#read-00-02">← 核心技术演进关系</a><a href="#read-01-03">优化与泛化 →</a></footer></article>
+</blockquote><footer><a href="#read-00-02">← 核心技术演进关系</a><a href="#read-01-02">现代网络结构 →</a></footer></article>
+<article id="read-01-02" hidden><a href="#m01">← 01 深度学习基础</a><h1>现代网络结构</h1>
+<p>读现代 Transformer，先分清三个维度：<strong>注意力在位置之间交换信息，前馈网络在通道之间变换特征，残差连接让信息跨层传递。</strong></p>
+<h2>一个常见的 Pre-Norm 解码器块</h2>
+<pre><code class="language-text">x : [B, T, d]   批量 × 序列长度 × 隐藏维度
+h = x + CausalAttention(RMSNorm₁(x))
+y = h + SwiGLU_FFN(RMSNorm₂(h))
+</code></pre>
+<p>两条分支的输出都要恢复成 <code>[B, T, d]</code> 才能相加。注意力允许当前位置读取前文；FFN 对每个位置独立使用同一套参数，不会把后文传给前文。</p>
+<h2>残差与归一化解决不同问题</h2>
+<p>残差块 <code>y = x + F(x)</code> 的雅可比是 <code>I + J_F</code>。反传时有一条不经过 F 的直接路径；这有助于训练深层网络，但不能保证梯度永远稳定。</p>
+<table class="table-3">
+<thead>
+<tr>
+<th>布局</th>
+<th>子层公式</th>
+<th>反传差异</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Post-Norm</td>
+<td><code>Norm(x + F(x))</code></td>
+<td>直连分支也要经过归一化的导数</td>
+</tr>
+<tr>
+<td>Pre-Norm</td>
+<td><code>x + F(Norm(x))</code></td>
+<td>残差主路径保留恒等项，深层训练通常更容易启动</td>
+</tr>
+</tbody>
+</table>
+<p>LayerNorm 对每个 token 的 d 个通道减均值、除以标准差；RMSNorm 不减均值，计算 <code>γ ⊙ x / √(mean(x²) + ε)</code>。两者都不依赖批次统计量。</p>
+<p>例如 <code>x = [3, 4]</code>，忽略 ε 和仿射参数。LayerNorm 得 <code>[-1, 1]</code>，RMSNorm 得 <code>[0.849, 1.131]</code>。后者控制幅度，不把共同偏移消掉。<strong>Pre-Norm 决定放哪，RMSNorm 决定怎么算。</strong></p>
+<h2>SwiGLU 为什么常配更窄的中间层？</h2>
+<p>不加非线性时，两次线性投影仍可合并成一次。ReLU 截断负值；SiLU 用 <code>x × sigmoid(x)</code> 平滑调节。SwiGLU 再用一条独立投影提供被调节的内容。</p>
+<pre><code class="language-text">gate = SiLU(x Wg)       [B, T, m]
+up   = x Wu             [B, T, m]
+out  = (gate ⊙ up) Wd   [B, T, d]
+</code></pre>
+<p>忽略偏置，普通 FFN 的 <code>d → 4d → d</code> 有 <code>8d²</code> 个参数。SwiGLU 有三块矩阵，共 <code>3dm</code> 个参数。为对齐参数预算，令 <code>3dm = 8d²</code>，得到 <code>m = 8d/3</code>。例如 <code>d = 3072</code> 时取 <code>m = 8192</code>。实际模型还会按硬件和容量调整。</p><footer><a href="#read-01-01">← 网络如何学习</a><a href="#read-01-03">优化与泛化 →</a></footer></article>
 <article id="read-01-03" hidden><a href="#m01">← 01 深度学习基础</a><h1>优化与泛化</h1>
 <p>先分清两个问题：<strong>训练集拟合不好，查优化和数据管线；训练集持续变好、验证集变差，查泛化和分布差异。</strong></p>
 <h2>优化器究竟改了什么</h2>
@@ -398,47 +446,7 @@ print(before.item(), loss().item())
 </table>
 <blockquote>
 <p>比较 AdamW 和 Muon 时，用相同数据、模型、训练预算，分别调学习率。既看达到相同验证损失需要的 token 数，也看实际耗时；步数少未必更快。</p>
-</blockquote><footer><a href="#read-01-01">← 网络如何学习</a><a href="#read-01-02">现代网络结构 →</a></footer></article>
-<article id="read-01-02" hidden><a href="#m01">← 01 深度学习基础</a><h1>现代网络结构</h1>
-<p>读现代 Transformer，先分清三个维度：<strong>注意力在位置之间交换信息，前馈网络在通道之间变换特征，残差连接让信息跨层传递。</strong></p>
-<h2>一个常见的 Pre-Norm 解码器块</h2>
-<pre><code class="language-text">x : [B, T, d]   批量 × 序列长度 × 隐藏维度
-h = x + CausalAttention(RMSNorm₁(x))
-y = h + SwiGLU_FFN(RMSNorm₂(h))
-</code></pre>
-<p>两条分支的输出都要恢复成 <code>[B, T, d]</code> 才能相加。注意力允许当前位置读取前文；FFN 对每个位置独立使用同一套参数，不会把后文传给前文。</p>
-<h2>残差与归一化解决不同问题</h2>
-<p>残差块 <code>y = x + F(x)</code> 的雅可比是 <code>I + J_F</code>。反传时有一条不经过 F 的直接路径；这有助于训练深层网络，但不能保证梯度永远稳定。</p>
-<table class="table-3">
-<thead>
-<tr>
-<th>布局</th>
-<th>子层公式</th>
-<th>反传差异</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Post-Norm</td>
-<td><code>Norm(x + F(x))</code></td>
-<td>直连分支也要经过归一化的导数</td>
-</tr>
-<tr>
-<td>Pre-Norm</td>
-<td><code>x + F(Norm(x))</code></td>
-<td>残差主路径保留恒等项，深层训练通常更容易启动</td>
-</tr>
-</tbody>
-</table>
-<p>LayerNorm 对每个 token 的 d 个通道减均值、除以标准差；RMSNorm 不减均值，计算 <code>γ ⊙ x / √(mean(x²) + ε)</code>。两者都不依赖批次统计量。</p>
-<p>例如 <code>x = [3, 4]</code>，忽略 ε 和仿射参数。LayerNorm 得 <code>[-1, 1]</code>，RMSNorm 得 <code>[0.849, 1.131]</code>。后者控制幅度，不把共同偏移消掉。<strong>Pre-Norm 决定放哪，RMSNorm 决定怎么算。</strong></p>
-<h2>SwiGLU 为什么常配更窄的中间层？</h2>
-<p>不加非线性时，两次线性投影仍可合并成一次。ReLU 截断负值；SiLU 用 <code>x × sigmoid(x)</code> 平滑调节。SwiGLU 再用一条独立投影提供被调节的内容。</p>
-<pre><code class="language-text">gate = SiLU(x Wg)       [B, T, m]
-up   = x Wu             [B, T, m]
-out  = (gate ⊙ up) Wd   [B, T, d]
-</code></pre>
-<p>忽略偏置，普通 FFN 的 <code>d → 4d → d</code> 有 <code>8d²</code> 个参数。SwiGLU 有三块矩阵，共 <code>3dm</code> 个参数。为对齐参数预算，令 <code>3dm = 8d²</code>，得到 <code>m = 8d/3</code>。例如 <code>d = 3072</code> 时取 <code>m = 8192</code>。实际模型还会按硬件和容量调整。</p><footer><a href="#read-01-03">← 优化与泛化</a><a href="#m01">返回目录 ↑</a></footer></article>
+</blockquote><footer><a href="#read-01-02">← 现代网络结构</a><a href="#m01">返回目录 ↑</a></footer></article>
 <script>
 const $=s=>document.querySelector(s)
 const groups=[...document.querySelectorAll('details')]
