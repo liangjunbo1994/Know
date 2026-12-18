@@ -33,11 +33,7 @@ for i, part in enumerate(parts):
         assert level in ("重点", "速览", "查阅")
         if "--scaffold" in sys.argv:
             assert re.fullmatch(r"[\w-]+", title)
-            if title == "计算机视觉":
-                assert re.fullmatch(r"[\w -]+", name)
             folder.mkdir(exist_ok=True)
-            if title == "计算机视觉":
-                (folder / f"{j:02d}-{name}").mkdir(exist_ok=True)
         count += 1
         topic = escape(name)
         # Existing file numbers are permanent article IDs, independent of syllabus order.
@@ -81,7 +77,7 @@ for k, (key, topic, num, module, body) in enumerate(lessons):
     prev = (f'<a href="#{lessons[k-1][0]}">← {lessons[k-1][1]}</a>'
             if k else '<a href="#top">← 学习地图</a>')
     nxt = (f'<a href="#{lessons[k+1][0]}">{lessons[k+1][1]} →</a>'
-           if k+1 < len(lessons) else '<a href="#m01">返回目录 ↑</a>')
+           if k+1 < len(lessons) else f'<a href="#m{num}">返回目录 ↑</a>')
     articles.append(f'<article id="{key}" hidden><a href="#m{num}">← {num} {module}</a>'
                     f'{body}'
                     f'<footer>{prev}{nxt}</footer></article>')

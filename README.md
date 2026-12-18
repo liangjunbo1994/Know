@@ -2,7 +2,9 @@
 
 [在线阅读](https://liangjunbo1994.github.io/Know/) · [Markdown 总纲](深度学习与智能系统学习地图.md)
 
-00、01 共 5 篇正文，带链接的专题可阅读，从[第一篇](https://liangjunbo1994.github.io/Know/#read-00-01)开始。其余专题为学习大纲。
+00–02 共 18 篇正文，带链接的专题可阅读，从[第一篇](https://liangjunbo1994.github.io/Know/#read-00-01)开始。其余专题为学习大纲。
+
+[计算机视觉](https://liangjunbo1994.github.io/Know/#m02) 收录 13 个任务，每篇选 3–4 个代表模型。成绩引用原论文的评测设置，反映发表时的水平。
 
 主线按 00 → 01 → 03 → 07 学习。深度学习基础只保留网络如何学习、现代网络结构、优化与泛化。
 
