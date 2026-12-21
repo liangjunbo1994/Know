@@ -86,6 +86,9 @@ article th,article td{text-align:left;padding:12px;border-bottom:1px solid var(-
 article table.table-2{table-layout:fixed}
 article table.table-2 th:first-child,article table.table-2 td:first-child{width:27%}
 article table.table-2 th:last-child,article table.table-2 td:last-child{width:73%}
+#read-00-01 table.table-2 :is(th,td):first-child{width:108px;min-width:0;padding:12px 5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#read-00-01 table.table-2 :is(th,td):last-child{width:auto}
+#read-00-01 td strong{display:block;margin-bottom:3px}
 #read-01-02 table.table-2:first-of-type :is(th,td){width:50%}
 article table.table-3{table-layout:fixed}
 article table.table-3 th:first-child,article table.table-3 td:first-child{width:17%}
@@ -121,7 +124,7 @@ article footer a:last-child{text-align:right}
 </div>
 <p id="route" hidden>建议路线：00 全景 → 01 基础 → 03 语言建模 → 07 大语言模型。应用方向选 09 检索 → 10 智能体；视觉方向选 02 视觉与 OCR → 04 表示学习 → 08 多模态 → 11 具身智能。05 生成与 06 强化学习按需穿插。搜索「前沿」查看跨章研究问题。</p>
 <p id="empty" role="status" hidden>没有匹配的专题。请更换关键词或切回全部大纲。</p>
-<details id="m00" open><summary><i>00</i><strong>技术发展全景</strong><small>2 个专题</small></summary><div class="topic-group"><ol><li><i>01</i><div><b><a class="read" href="#read-00-01">人工智能发展时间线</a></b><p>速览 · 从 AlexNet、Transformer 到推理模型与 VLA</p></div></li><li><i>02</i><div><b><a class="read" href="#read-00-02">核心技术演进关系</a></b><p>重点 · 从特征学习到预训练，理解 Transformer、多模态与后训练的关系</p></div></li></ol></div></details>
+<details id="m00" open><summary><i>00</i><strong>技术发展全景</strong><small>2 个专题</small></summary><div class="topic-group"><ol><li data-article="read-00-01"><i>01</i><div><b><a class="read" href="#read-00-01">人工智能发展时间线</a></b><p>速览 · 1943–2026，按年代追踪神经网络、生成模型、大语言模型与智能体，2023 年起逐年展开</p></div></li><li><i>02</i><div><b><a class="read" href="#read-00-02">核心技术演进关系</a></b><p>重点 · 从特征学习到预训练，理解 Transformer、多模态与后训练的关系</p></div></li></ol></div></details>
 <details id="m01" open><summary><i>01</i><strong>深度学习基础</strong><small>4 个专题</small></summary><div class="topic-group"><ol><li data-article="read-01-01"><i>01</i><div><b><a class="read" href="#read-01-01">神经网络如何学习</a></b><p>重点 · 神经元与全连接层、激活函数速查、输出与损失函数选型、反向传播和梯度下降</p></div></li><li data-article="read-01-08"><i>02</i><div><b><a class="read" href="#read-01-08">网络结构与信息传递</a></b><p>重点 · MLP、卷积与池化、循环网络和注意力，初始化、残差与归一化</p></div></li><li data-article="read-01-02"><i>03</i><div><b><a class="read" href="#read-01-02">Transformer 的完整计算过程</a></b><p>重点 · 从翻译读懂编码器与解码器，手算注意力，对比 BERT、GPT、T5，推导参数量与 KV 缓存</p></div></li><li data-article="read-01-03"><i>04</i><div><b><a class="read" href="#read-01-03">训练优化与泛化诊断</a></b><p>重点 · 数据划分、批量与训练轮次、优化器与学习率、正则化、评估指标及故障诊断</p></div></li></ol></div></details>
 <details id="m02"><summary><i>02</i><strong>计算机视觉</strong><small>13 个专题</small></summary><div class="topic-group"><h3>图像识别：判断类别与匹配对象</h3><ol><li data-article="read-02-01"><i>01</i><div><b><a class="read" href="#read-02-01">图像分类</a></b><p>重点 · ResNet、ViT、ConvNeXt 与 DINOv3 的关系，CIFAR、ImageNet、CUB 和 Places365 的评测差异</p></div></li><li><i>02</i><div><b><a class="read" href="#read-02-02">图像检索与重识别</a></b><p>速览 · FaceNet、ArcFace、OSNet、TransReID · 人脸验证、行人检索与角度间隔</p></div></li></ol></div><div class="topic-group"><h3>目标定位：从边界框到像素掩码</h3><ol><li><i>03</i><div><b><a class="read" href="#read-02-03">目标检测</a></b><p>重点 · YOLO v1、DETR、DINO、Grounding DINO · 从候选框去重到开放词汇定位</p></div></li><li><i>04</i><div><b><a class="read" href="#read-02-04">图像分割</a></b><p>重点 · U-Net、Mask2Former、SAM 2、SAM 3 · 从像素分类到概念提示分割</p></div></li></ol></div><div class="topic-group"><h3>OCR 与文档智能：从文字定位到结构还原</h3><ol><li><i>05</i><div><b><a class="read" href="#read-02-05">OCR 文字检测</a></b><p>重点 · EAST、DBNet、PAN、DPText-DETR · 倾斜与弯曲文字的边界建模</p></div></li><li><i>06</i><div><b><a class="read" href="#read-02-06">OCR 文字识别</a></b><p>重点 · CRNN、SVTR、PARSeq、SVTRv2 · CTC 对齐与上下文解码</p></div></li><li><i>07</i><div><b><a class="read" href="#read-02-07">OCR 端到端系统</a></b><p>重点 · ABCNet v2、DeepSolo++、PP-OCRv5、PaddleOCR-VL-1.5 · 检测和识别如何共享信息</p></div></li><li><i>08</i><div><b><a class="read" href="#read-02-08">OCR 文档解析</a></b><p>重点 · Donut、Docling、MinerU2.5、PaddleOCR-VL-1.5 · 版面、阅读顺序与结构还原</p></div></li></ol></div><div class="topic-group"><h3>运动分析：从单帧姿态到视频事件</h3><ol><li><i>09</i><div><b><a class="read" href="#read-02-09">关键点与姿态估计</a></b><p>速览 · OpenPose、HRNet、ViTPose、HaMeR · 多人关节关联与三维手部重建</p></div></li><li><i>10</i><div><b><a class="read" href="#read-02-10">目标跟踪</a></b><p>速览 · ByteTrack、OSTrack、OC-SORT · 单目标匹配、遮挡与身份保持</p></div></li><li><i>11</i><div><b><a class="read" href="#read-02-11">视频理解</a></b><p>重点 · SlowFast、VideoMAE、ActionFormer、InternVideo2 · 动作识别、时序定位与视频问答</p></div></li></ol></div><div class="topic-group"><h3>视觉重建：恢复场景几何与图像细节</h3><ol><li><i>12</i><div><b><a class="read" href="#read-02-12">三维视觉</a></b><p>重点 · NeRF、3D Gaussian Splatting、Depth Anything V2、VGGT · 单目深度、多视图几何与新视角合成</p></div></li><li><i>13</i><div><b><a class="read" href="#read-02-13">图像复原</a></b><p>速览 · SwinIR、Restormer、Real-ESRGAN、SUPIR · 去噪、去模糊与超分辨率</p></div></li></ol></div></details>
 <details id="m03"><summary><i>03</i><strong>自然语言处理</strong><small>17 个专题</small></summary><div class="topic-group"><h3>技术演进：语言如何表示与建模</h3><ol><li><i>01</i><div><b>统计语言建模</b><p>速览 · 分词、N-gram、平滑与稀疏表示</p></div></li><li><i>02</i><div><b>分布式词表示</b><p>速览 · Word2Vec、GloVe、FastText 与静态词向量的局限</p></div></li><li><i>03</i><div><b>循环序列建模</b><p>速览 · 从 BiLSTM-CRF 实体识别到 Seq2Seq 翻译，理解序列表示的瓶颈</p></div></li><li><i>04</i><div><b>从注意力到 Transformer</b><p>重点 · 交叉注意力、自注意力、QKV、位置编码与掩码</p></div></li><li><i>05</i><div><b>预训练语言模型</b><p>重点 · 从 ELMo 到 BERT、T5 与 GPT，用分类、问答和摘要对比训练目标</p></div></li></ol></div><div class="topic-group"><h3>经典任务：词句分析与信息抽取</h3><ol><li><i>06</i><div><b>中文分词与词性标注</b><p>速览 · 词边界、未登录词、HMM 与 CRF</p></div></li><li><i>07</i><div><b>句法分析</b><p>速览 · 成分句法、依存关系与歧义消解</p></div></li><li><i>08</i><div><b>命名实体识别</b><p>速览 · BIO 标注、嵌套实体、BiLSTM-CRF 与实体级 F1</p></div></li><li><i>09</i><div><b>关系与事件抽取</b><p>重点 · 实体对、触发词、论元与结构化生成</p></div></li><li><i>10</i><div><b>指代消解与实体链接</b><p>速览 · 跨句共指、实体消歧与知识库对齐</p></div></li></ol></div><div class="topic-group"><h3>经典任务：语义理解与文本生成</h3><ol><li><i>11</i><div><b>文本分类与情感分析</b><p>速览 · 主题、意图、多标签与细粒度情感</p></div></li><li><i>12</i><div><b>语义匹配与自然语言推断</b><p>重点 · 相似度、复述识别、蕴含与矛盾</p></div></li><li><i>13</i><div><b>阅读理解与问答</b><p>重点 · 抽取式、生成式、多跳推理与不可回答问题</p></div></li><li><i>14</i><div><b>机器翻译</b><p>速览 · 统计翻译、神经翻译、低资源语言与 BLEU</p></div></li><li><i>15</i><div><b>自动摘要</b><p>速览 · 抽取与生成、多文档归纳、ROUGE 与事实一致性</p></div></li><li><i>16</i><div><b>对话系统</b><p>速览 · 意图识别、槽位填充、状态跟踪与多轮响应</p></div></li><li><i>17</i><div><b>文本纠错与改写</b><p>速览 · 拼写、语法、风格迁移与语义保持</p></div></li></ol></div></details>
@@ -134,101 +137,571 @@ article footer a:last-child{text-align:right}
 <details id="m10"><summary><i>10</i><strong>智能体</strong><small>17 个专题</small></summary><div class="topic-group"><h3>技术演进：从一次提示到多步执行</h3><ol><li><i>01</i><div><b>提示词工程</b><p>速览 · Prompt Engineering、角色与约束、Few-shot、结构化输出与评测</p></div></li><li><i>02</i><div><b>推理与任务拆解</b><p>速览 · CoT、Self-Consistency、提示链与子任务分解</p></div></li><li><i>03</i><div><b>工具调用</b><p>重点 · Function Calling、参数约束、工具选择与结果回传</p></div></li><li><i>04</i><div><b>智能体循环</b><p>重点 · ReAct、Plan-and-Execute、环境反馈、重试与停止条件</p></div></li><li><i>05</i><div><b>工作流与自主规划</b><p>重点 · 固定流程、状态图、LangGraph、检查点与人工确认</p></div></li></ol></div><div class="topic-group"><h3>能力复用：工具接入与技能封装</h3><ol><li><i>06</i><div><b>MCP 工具接入协议</b><p>重点 · Host、Client、Server；工具发现、资源、提示模板与授权边界</p></div></li><li><i>07</i><div><b>Agent Skills 技能封装</b><p>重点 · SKILL.md、渐进式加载、脚本与参考资料；技能如何组合 MCP 工具</p></div></li></ol></div><div class="topic-group"><h3>运行机制：状态、记忆与协作</h3><ol><li><i>08</i><div><b>上下文工程</b><p>重点 · 系统指令、工具描述、历史压缩与上下文预算</p></div></li><li><i>09</i><div><b>记忆机制</b><p>重点 · 工作记忆、长期记忆、经验检索与失效处理</p></div></li><li><i>10</i><div><b>智能体运行环境</b><p>重点 · Agent Harness、执行隔离、状态持久化与失败恢复</p></div></li><li><i>11</i><div><b>多智能体协作</b><p>重点 · 子智能体、调度、A2A、交接与成本对照</p></div></li></ol></div><div class="topic-group"><h3>实际系统：任务执行与效果评测</h3><ol><li><i>12</i><div><b>OpenClaw 系统拆解</b><p>重点 · 跟踪一条聊天消息如何经过 Gateway、渠道路由、会话、技能与工具返回结果</p></div></li><li><i>13</i><div><b>编程智能体 Coding Agent</b><p>重点 · 从需求定位到修改与测试，用回归测试验证任务结果</p></div></li><li><i>14</i><div><b>计算机操作 Computer Use</b><p>重点 · 从屏幕观察到点击、输入与纠错，用应用最终状态判分</p></div></li><li><i>15</i><div><b>深度研究 Deep Research</b><p>重点 · 拆分研究问题、检索和交叉验证，衡量证据覆盖、引用准确率与成本</p></div></li></ol></div><div class="topic-group"><h3>前沿：智能体如何从执行中学习</h3><ol><li><i>16</i><div><b>Agentic RL</b><p>重点 · 长程任务如何分配奖励，如何用可验证环境反馈改善决策？</p></div></li><li><i>17</i><div><b>经验与技能演化</b><p>重点 · 失败轨迹能否转成可复用技能？如何验证跨任务迁移？</p></div></li></ol></div></details>
 <details id="m11"><summary><i>11</i><strong>具身智能</strong><small>17 个专题</small></summary><div class="topic-group"><h3>移动与导航：如何到达目标</h3><ol><li><i>01</i><div><b>运动控制 Locomotion</b><p>重点 · 双足或四足行走、上下台阶、抗扰恢复；比较跌倒率与能耗</p></div></li><li><i>02</i><div><b>目标点导航 PointNav</b><p>速览 · 给定坐标到达目标，比较路径效率与成功率 SPL</p></div></li><li><i>03</i><div><b>目标物体导航 ObjectNav</b><p>重点 · 在陌生室内寻找指定类别物体，比较探索成本</p></div></li><li><i>04</i><div><b>视觉语言导航 VLN</b><p>重点 · 按自然语言路线穿越多个房间，评估指令遵循与到达率</p></div></li></ol></div><div class="topic-group"><h3>基础操作：抓取、移动与改变物体状态</h3><ol><li><i>05</i><div><b>抓取与放置</b><p>重点 · 杂乱场景选物、抓取、定点摆放；比较 ACT 与 Diffusion Policy</p></div></li><li><i>06</i><div><b>关节物体操作</b><p>重点 · 开门、拉抽屉、转旋钮；判断目标状态与接触约束</p></div></li></ol></div><div class="topic-group"><h3>复杂操作：精细接触与多点协同</h3><ol><li><i>07</i><div><b>灵巧操作</b><p>重点 · 手内旋转、换指与精细调整；视觉触觉融合与姿态误差</p></div></li><li><i>08</i><div><b>双臂协作</b><p>重点 · 递交物品、协同搬运与双臂同步</p></div></li><li><i>09</i><div><b>柔性物体操作</b><p>重点 · 叠衣、布料展开、理线与形变评估</p></div></li><li><i>10</i><div><b>工具使用与装配</b><p>重点 · 插接、拧紧、工具操作与力控精度</p></div></li></ol></div><div class="topic-group"><h3>综合任务：跨场景执行与人机协作</h3><ol><li><i>11</i><div><b>移动操作 Mobile Manipulation</b><p>重点 · 跨房间取物并递送，定位导航与抓取之间的失败环节</p></div></li><li><i>12</i><div><b>长程家务与场景重排</b><p>重点 · 整理厨房、恢复指定布局；子目标完成率与失败重规划</p></div></li><li><i>13</i><div><b>人机协作</b><p>重点 · 共同搬运、按需交接与意图澄清，评估等待时间与协作成功率</p></div></li></ol></div><div class="topic-group"><h3>主动感知：通过行动获取信息</h3><ol><li><i>14</i><div><b>主动探索与建图</b><p>重点 · 在未知房间选择下一观察位置，比较地图覆盖率与移动成本</p></div></li><li><i>15</i><div><b>具身问答 EQA</b><p>速览 · 主动移动采集证据，回答遮挡物体与空间关系问题</p></div></li></ol></div><div class="topic-group"><h3>前沿任务：未见环境中的迁移与规划</h3><ol><li><i>16</i><div><b>跨本体操作迁移</b><p>重点 · 同一指令换一台机器人还能执行吗？对照 RT-2、OpenVLA、π0 系列等 VLA 的数据与动作表示</p></div></li><li><i>17</i><div><b>基于世界模型的规划</b><p>重点 · 在遮挡推物任务中比较不同动作的预测结果，检验闭环成功率与 Sim2Real 差距</p></div></li></ol></div></details>
 </section></main>
-<article id="read-00-01" hidden><a href="#m00">← 00 技术发展全景</a><h1>人工智能发展时间线</h1>
-<p>读技术史抓三个变量：<strong>训练信号从哪来、哪些能力可以复用、模型最终输出什么。</strong></p>
-<h2>1943–2016：从神经元模型到深度视觉系统</h2>
+<article id="read-00-01" hidden><a href="#m00">← 00 技术发展全景</a><h1>人工智能发展时间线</h1><div class="contents"><a href="#read-00-01-1943">1943–1979 年 · 从逻辑神经元到可学习的模型</a><a href="#read-00-01-1980">1980–2005 年 · 反向传播、卷积网络与序列记忆</a><a href="#read-00-01-2006">2006–2012 年 · 深层训练与大规模视觉数据</a><a href="#read-00-01-2013">2013–2016 年 · 表示学习、生成模型与深度强化学习</a><a href="#read-00-01-2017">2017–2019 年 · Transformer 与预训练范式</a><a href="#read-00-01-2020">2020–2022 年 · 规模、跨模态与指令对齐</a><a href="#read-00-01-2023">2023 年 · 开放权重、多模态与工具调用</a><a href="#read-00-01-2024">2024 年 · 长上下文、实时交互与推理时计算</a><a href="#read-00-01-2025">2025 年 · 可验证奖励与多步智能体</a><a href="#read-00-01-2026">2026 年 · 计算机操作、端侧控制与实时交互</a></div>
+<p>时间线按公开事件排序，更新至 <strong>2026 年 12 月 18 日</strong>。研究成果优先标注预印本或论文首次公开的时间，产品、模型权重与协议按发布或预览时间记录。同一思想可能经过多年积累，表中日期对应具体成果。</p>
+<p>读大模型史可以先抓住三个问题。<strong>模型从哪里学知识？怎样让它遵循指令？怎样判断它把事情做对了？</strong> 词向量和预训练回答第一个问题，示范与偏好学习回答第二个，搜索、工具反馈与可验证奖励把第三个问题带进训练和推理。</p>
+<h2 id="read-00-01-1943">1943–1979 年 · 从逻辑神经元到可学习的模型</h2>
 <table class="table-2">
 <thead>
 <tr>
-<th>节点</th>
-<th>解决了什么问题</th>
+<th>时间</th>
+<th>模型、方法与影响</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>1943 · McCulloch–Pitts 神经元</td>
-<td>用阈值逻辑模型抽象神经元，给出人工神经网络的早期数学形式。它不是今天通过数据训练的深度网络。</td>
+<td>1943</td>
+<td><strong>McCulloch–Pitts 神经元</strong> 用加权输入与阈值描述神经元的开关行为，展示简单单元如何组合出逻辑运算。权重仍需人为设定。</td>
 </tr>
 <tr>
-<td>1957–1958 · 感知机</td>
-<td>Rosenblatt 在 1957 年报告并于 1958 年发表感知机，提出可从样例调整权重的学习系统。</td>
+<td>1950</td>
+<td><strong>图灵的模仿游戏</strong> 把“机器能思考吗”改写成可观察的对话辨别问题，开启了对机器能力如何评测的讨论。</td>
 </tr>
 <tr>
-<td>1980 · Neocognitron</td>
-<td>Fukushima 提出受视觉皮层启发的层级网络，包含局部感受野与逐层特征抽取，是卷积网络的重要先驱。</td>
+<td>1955</td>
+<td><strong>达特茅斯研究计划书</strong> McCarthy 等人在提案中使用 Artificial Intelligence 一词，把学习、语言和推理列为共同研究问题。</td>
 </tr>
 <tr>
-<td>1989 · 卷积网络反向传播</td>
-<td>LeCun 等人展示用反向传播训练多层卷积网络识别手写邮政编码。卷积结构在此之前已出现。</td>
+<td>1956 夏</td>
+<td><strong>达特茅斯研讨会</strong> 研究者围绕人工智能这一名称展开合作，成为该领域形成的重要标志。</td>
 </tr>
 <tr>
-<td>1998 · LeNet-5</td>
-<td>将卷积、下采样和梯度学习用于文档识别。1998 是这一代表性系统的发表年份，不是卷积或卷积神经网络的起点。</td>
+<td>1957–1958</td>
+<td><strong>感知机</strong> Rosenblatt 于 1957 年提交报告，1958 年发表论文。分类出错后可以根据样本调整权重，学习规则成为模型的一部分。</td>
 </tr>
 <tr>
-<td>2012 · AlexNet</td>
-<td>ImageNet、GPU、ReLU 让大规模卷积训练奏效。比赛提交的 Top-5 错误率为 15.3%，第二名为 26.2%；前者是集成成绩。</td>
+<td>1966</td>
+<td><strong>ELIZA</strong> 用关键词和匹配规则生成对话，展示了流畅回应与理解语义之间的距离。</td>
 </tr>
 <tr>
-<td>2014 · Seq2Seq</td>
-<td>编码器把源句压成向量，解码器逐词翻译。注意力机制让解码器能按需读取源句各位置，缓解单向量瓶颈。</td>
+<td>1969</td>
+<td><strong>单层感知机的局限</strong> Minsky 与 Papert 系统研究感知机的表达限制。异或这样的模式无法用一条直线分开，说明为什么需要非线性特征变换。</td>
 </tr>
 <tr>
-<td>2015 · ResNet</td>
-<td>残差分支学习增量，缓解深层普通网络连训练误差都更高的退化问题。</td>
-</tr>
-<tr>
-<td>2016 · AlphaGo</td>
-<td>策略网络缩小候选范围，价值网络估计局面，树搜索把额外计算用在决策时。</td>
+<td>1970</td>
+<td><strong>反向模式自动微分</strong> Linnainmaa 描述了沿计算步骤逆序累积导数的方法。后来训练深层网络所用的反向传播可以从这个角度理解。</td>
 </tr>
 </tbody>
 </table>
-<h2>生成建模与基础模型：从学习分布到通用对话</h2>
+<h2 id="read-00-01-1980">1980–2005 年 · 反向传播、卷积网络与序列记忆</h2>
 <table class="table-2">
 <thead>
 <tr>
-<th>节点</th>
-<th>改变了什么</th>
+<th>时间</th>
+<th>模型、方法与影响</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>1985 · Boltzmann Machine</td>
-<td>Ackley、Hinton 与 Sejnowski 提出可学习数据分布的随机神经网络。神经生成建模早于近年的生成式 AI 热潮；生成模型本身的历史还要更早。</td>
+<td>1980</td>
+<td><strong>Neocognitron</strong> Fukushima 用局部感受野和分层特征识别视觉模式，为卷积网络提供结构先例。</td>
 </tr>
 <tr>
-<td>2013–2015 · VAE、GAN 与扩散</td>
-<td>VAE 用概率潜变量生成样本，GAN 通过生成器与判别器对抗训练，扩散模型学习逐步加噪过程的逆过程。它们是深度生成模型的重要代表路线，不是生成模型的起点。</td>
+<td>1985</td>
+<td><strong>玻尔兹曼机学习算法</strong> 通过比较数据约束下和自由运行时的统计量来学习概率分布。神经网络也可以学习如何生成样本。</td>
 </tr>
 <tr>
-<td>2017 · Transformer</td>
-<td>自注意力让不同位置直接交换信息，训练时可并行处理整段已知序列。</td>
+<td>1986.10</td>
+<td><strong>反向传播的推广</strong> Rumelhart、Hinton、Williams 展示如何把输出误差逐层传回隐藏层，让网络自行学习内部表示。反向求导思想在此之前已有研究。</td>
 </tr>
 <tr>
-<td>2018–2020 · GPT 与大规模语言模型</td>
-<td>GPT（2018）展示生成式预训练路线；GPT-3（2020）以 1750 亿参数展示规模扩大后的少样本能力。BERT（2018）通过遮住词再预测学习双向表示，常接任务头微调。“大模型”没有统一的参数门槛或单一诞生年份，这里按现代大语言模型的代表性发展来标记。</td>
+<td>1989</td>
+<td><strong>Q-learning</strong> Watkins 提出从奖励与下一状态的估计中更新动作价值，智能体无需预先知道环境的完整转移规律。</td>
 </tr>
 <tr>
-<td>2020–2021 · ViT 与 CLIP</td>
-<td>ViT 把图像块变成序列；CLIP 用图文配对学习相似度。前者改输入表示，后者改监督来源。</td>
+<td>1989</td>
+<td><strong>卷积网络识别邮编</strong> LeCun 等将局部连接、权重共享和反向传播结合，用同一训练目标学习图像特征与类别。</td>
 </tr>
 <tr>
-<td>2020–2022 · 扩散模型</td>
-<td>DDPM 学习逐步去噪；潜空间扩散在压缩表示上去噪，降低高分辨率生成的计算量。</td>
+<td>1995</td>
+<td><strong>软间隔支持向量机</strong> 将分类间隔与误分类代价放进同一优化目标。核方法能在隐式特征空间中处理非线性边界。</td>
 </tr>
 <tr>
-<td>2022 · InstructGPT 与 ChatGPT</td>
-<td>InstructGPT 用示范和人类偏好调整输出行为；ChatGPT 于 2022 年 11 月发布，让对话式大语言模型进入大众视野。预测网页文本与遵循用户指令需要分开评估。</td>
+<td>1997</td>
+<td><strong>LSTM</strong> 用可控的记忆单元为长期信息提供传播路径，缓解普通循环网络难以学习远距离依赖的问题。</td>
+</tr>
+<tr>
+<td>1998</td>
+<td><strong>LeNet-5</strong> 把卷积、下采样和分类层组成可训练的文档识别系统，展示卷积网络如何落地。</td>
+</tr>
+<tr>
+<td>2001</td>
+<td><strong>随机森林</strong> 组合多棵在不同样本和特征子集上训练的树，降低单棵树的预测波动，成为表格数据的重要基线。</td>
+</tr>
+<tr>
+<td>2003</td>
+<td><strong>神经概率语言模型</strong> Bengio 等联合学习词向量与下一词概率，让上下文相近的词能共享统计信息，为神经语言建模奠基。</td>
 </tr>
 </tbody>
 </table>
-<h2>2023 以来：从生成答案到验证与行动</h2>
-<p><strong>智能体接工具。</strong> ReAct 让模型根据工具返回的观察决定下一步。评价对象从“一段话是否合理”扩展到“环境中的任务是否完成”。</p>
-<p><strong>视觉语言模型接动作。</strong> RT-2 把机器人动作编码为 token，π0 用流匹配生成连续动作块。比较时要控制机器人本体、训练数据和控制频率。</p>
-<p><strong>推理训练接验证器。</strong> DeepSeek-R1（2025）展示了用可核验奖励训练推理策略的路线。训练时改参数，推理时增加采样或搜索预算；读结果表时要分清收益来自哪一项。</p>
-<blockquote>
-<p>Transformer 能并行训练，为什么聊天时还逐步输出？训练时正确前缀已知，因果掩码阻止偷看后文；自回归生成时下一步的输入依赖刚采样的结果。</p>
-</blockquote><footer><a href="#top">← 学习地图</a><a href="#read-00-02">核心技术演进关系 →</a></footer></article>
+<h2 id="read-00-01-2006">2006–2012 年 · 深层训练与大规模视觉数据</h2>
+<table class="table-2">
+<thead>
+<tr>
+<th>时间</th>
+<th>模型、方法与影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2006</td>
+<td><strong>深度信念网络</strong> 逐层无监督预训练为深层网络提供更好的初始化，在当时的训练条件下缓解直接优化深层模型的困难。</td>
+</tr>
+<tr>
+<td>2009</td>
+<td><strong>ImageNet</strong> 按语义层级组织大规模标注图像，为研究模型容量与数据规模的关系提供基础。</td>
+</tr>
+<tr>
+<td>2010</td>
+<td><strong>ILSVRC 与 ReLU</strong> ImageNet 大规模视觉识别挑战赛建立可比评测。同年，整流单元在深度学习中的研究推动了非饱和激活的使用。</td>
+</tr>
+<tr>
+<td>2012</td>
+<td><strong>AlexNet 竞赛突破</strong> 深层卷积、GPU 训练、ReLU 和数据增强结合。ILSVRC 分类赛中，集成模型 Top-5 错误率为 15.3%，第二名为 26.2%。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="read-00-01-2013">2013–2016 年 · 表示学习、生成模型与深度强化学习</h2>
+<table class="table-2">
+<thead>
+<tr>
+<th>时间</th>
+<th>模型、方法与影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2013.01</td>
+<td><strong>Word2Vec</strong> CBOW 和 Skip-gram 用上下文训练词向量，以较低成本从大规模文本学习可复用的语义表示。</td>
+</tr>
+<tr>
+<td>2013.12</td>
+<td><strong>VAE</strong> 用编码器近似潜变量后验，通过重参数化让随机采样参与梯度训练。生成时可从潜空间采样再解码。</td>
+</tr>
+<tr>
+<td>2013.12</td>
+<td><strong>DQN</strong> 用卷积网络从游戏画面估计动作价值，把深度表示学习与 Q-learning 结合。更完整的结果于 2015 年发表。</td>
+</tr>
+<tr>
+<td>2014.06</td>
+<td><strong>GAN</strong> 生成器尝试合成样本，判别器学习区分真伪。生成模型的训练信号可以来自另一个学习中的网络。</td>
+</tr>
+<tr>
+<td>2014.09</td>
+<td><strong>VGG 与 GoogLeNet</strong> VGG 用小卷积核反复堆叠，Inception 模块用并行分支处理多种尺度。两条路线分别探索深度与计算分配。</td>
+</tr>
+<tr>
+<td>2014.09</td>
+<td><strong>神经机器翻译注意力</strong> Bahdanau 等让解码器在生成每个词时重新加权源句各位置，缓解把整句压入单个向量的瓶颈。</td>
+</tr>
+<tr>
+<td>2014.09</td>
+<td><strong>Seq2Seq</strong> Sutskever 等用两组 LSTM 把变长输入映射为变长输出。与同期注意力工作对照，可看出编码器如何把信息交给解码器。</td>
+</tr>
+<tr>
+<td>2014.12</td>
+<td><strong>Adam</strong> 把梯度方向的移动平均和逐参数步幅调整结合，后来发展出解耦权重衰减的 AdamW。</td>
+</tr>
+<tr>
+<td>2015.02</td>
+<td><strong>BatchNorm</strong> 在训练中按批次统计量归一化中间激活，使许多深层卷积网络可以使用更大学习率。</td>
+</tr>
+<tr>
+<td>2015.03</td>
+<td><strong>深度扩散生成模型</strong> 逐步给数据加噪，再学习逆向恢复过程。五年后的 DDPM 改善了这条路线的图像生成效果。</td>
+</tr>
+<tr>
+<td>2015.05</td>
+<td><strong>U-Net</strong> 把编码器的高分辨率特征直接传给解码器，兼顾语义与定位，后来也被用于扩散模型的去噪网络。</td>
+</tr>
+<tr>
+<td>2015.06</td>
+<td><strong>Faster R-CNN 与 YOLO</strong> 前者把候选区域生成纳入网络，后者一次前向直接预测框与类别，形成两阶段与单阶段检测的代表路线。</td>
+</tr>
+<tr>
+<td>2015.12</td>
+<td><strong>ResNet</strong> 让网络学习残差增量，给信号和梯度保留直接路径。残差连接后来也成为 Transformer 的基本部件。</td>
+</tr>
+<tr>
+<td>2016.01</td>
+<td><strong>AlphaGo 论文</strong> 策略网络提出候选动作，价值网络评价局面，蒙特卡洛树搜索分配推理时计算。3 月以 4∶1 战胜李世石。</td>
+</tr>
+<tr>
+<td>2016.07</td>
+<td><strong>LayerNorm</strong> 沿单个样本的特征维度做归一化，避免依赖同批其他样本，为序列模型提供稳定的归一化方式。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="read-00-01-2017">2017–2019 年 · Transformer 与预训练范式</h2>
+<table class="table-2">
+<thead>
+<tr>
+<th>时间</th>
+<th>模型、方法与影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2017.06</td>
+<td><strong>Transformer</strong> 以自注意力建立位置间的直接联系，训练时同一层可并行处理已知序列。原始模型包含编码器和解码器。</td>
+</tr>
+<tr>
+<td>2017.07</td>
+<td><strong>PPO</strong> 常用的裁剪目标限制单次策略更新带来的剧烈变化，后来成为语言模型人类反馈强化学习的常见优化方法。</td>
+</tr>
+<tr>
+<td>2017.10</td>
+<td><strong>AlphaGo Zero</strong> 从规则与自我对弈出发，用搜索结果和胜负训练网络，摆脱对人类棋谱示范的依赖。</td>
+</tr>
+<tr>
+<td>2017.11</td>
+<td><strong>AdamW</strong> 将权重衰减从 Adam 的自适应梯度更新中分离，使参数收缩的含义更清晰。</td>
+</tr>
+<tr>
+<td>2018.02</td>
+<td><strong>ELMo</strong> 用双向语言模型生成依赖上下文的词表示，同一个词在不同句子中可以拥有不同向量。</td>
+</tr>
+<tr>
+<td>2018.06</td>
+<td><strong>GPT</strong> 先用因果语言建模进行预训练，再针对下游任务微调，展示生成式预训练可以迁移到多种语言任务。</td>
+</tr>
+<tr>
+<td>2018.10</td>
+<td><strong>BERT</strong> 遮盖部分词元并利用左右文恢复它们。双向编码器配合小型任务头，推动分类、抽取等任务共享骨干。</td>
+</tr>
+<tr>
+<td>2019.02</td>
+<td><strong>GPT-2</strong> 用不同文本前缀引导同一个语言模型进行多种任务，展示只靠上下文指定任务的潜力。</td>
+</tr>
+<tr>
+<td>2019.10</td>
+<td><strong>T5</strong> 把分类、翻译、摘要统一写成文本到文本任务，让编码器与解码器共享一套任务接口。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="read-00-01-2020">2020–2022 年 · 规模、跨模态与指令对齐</h2>
+<table class="table-2">
+<thead>
+<tr>
+<th>时间</th>
+<th>模型、方法与影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2020.01</td>
+<td><strong>语言模型缩放定律</strong> 量化模型参数、训练数据、计算量与语言模型损失的经验关系，为分配训练预算提供依据。</td>
+</tr>
+<tr>
+<td>2020.05</td>
+<td><strong>RAG</strong> 把外部文档检索与生成模型结合。知识可以随索引更新，回答质量也开始取决于检索是否命中。</td>
+</tr>
+<tr>
+<td>2020.05</td>
+<td><strong>GPT-3</strong> 1750 亿参数模型展示上下文学习。提示里给出少量示例，就能改变任务表现，推理时无需更新权重。</td>
+</tr>
+<tr>
+<td>2020.06</td>
+<td><strong>DDPM</strong> 用随机时间步上的噪声预测训练扩散模型，生成时逐步去噪，推动高质量图像合成。</td>
+</tr>
+<tr>
+<td>2020.10</td>
+<td><strong>ViT</strong> 把图像切成图块序列，复用 Transformer 编码器。序列建模架构由语言进入主流视觉分类。</td>
+</tr>
+<tr>
+<td>2020.11</td>
+<td><strong>AlphaFold 2</strong> 在 CASP14 评测中显著推进蛋白质结构预测。完整方法于 2021 年 7 月发表。</td>
+</tr>
+<tr>
+<td>2021.01</td>
+<td><strong>CLIP</strong> 用图文配对进行对比学习，让类别文字直接参与图像分类，支持开放词汇迁移。</td>
+</tr>
+<tr>
+<td>2021.01</td>
+<td><strong>Switch Transformer</strong> 用路由器为每个词元选择专家，扩大总参数量的同时约束每个词元参与计算的参数量。</td>
+</tr>
+<tr>
+<td>2021.04</td>
+<td><strong>RoPE</strong> 在查询与键的通道对上施加位置旋转，使相对位移进入注意力分数。</td>
+</tr>
+<tr>
+<td>2021.06</td>
+<td><strong>LoRA</strong> 冻结基础权重，只学习低秩增量，降低针对不同任务保存和训练适配参数的成本。</td>
+</tr>
+<tr>
+<td>2021.12</td>
+<td><strong>潜空间扩散 LDM</strong> 先压缩图像，再在潜空间中去噪，减少高分辨率生成的计算量。</td>
+</tr>
+<tr>
+<td>2022.01</td>
+<td><strong>InstructGPT</strong> 公开以示范微调、人类偏好排序和强化学习改善指令遵循的路线。论文于 3 月公开。</td>
+</tr>
+<tr>
+<td>2022.01</td>
+<td><strong>思维链提示 CoT</strong> 在少样本示例中加入中间解题步骤，改善部分多步推理任务的表现。</td>
+</tr>
+<tr>
+<td>2022.03</td>
+<td><strong>Chinchilla</strong> 重新估算固定算力下参数量与数据量的配比，指出许多大模型相对于规模训练的数据不足。</td>
+</tr>
+<tr>
+<td>2022.05</td>
+<td><strong>FlashAttention</strong> 分块计算精确注意力，减少显存与片上存储间的数据搬运，降低长序列训练的内存压力。</td>
+</tr>
+<tr>
+<td>2022.08</td>
+<td><strong>Stable Diffusion</strong> 公开可下载的潜空间扩散模型权重，让更多开发者能在本地生成图像并进行适配。</td>
+</tr>
+<tr>
+<td>2022.10</td>
+<td><strong>ReAct</strong> 让语言模型交替产生行动和利用工具返回的观察，后续决策可以依据环境结果调整。</td>
+</tr>
+<tr>
+<td>2022.11.30</td>
+<td><strong>ChatGPT</strong> 以多轮对话产品形式向公众开放，指令遵循、追问纠错与交互体验成为影响模型可用性的关键因素。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="read-00-01-2023">2023 年 · 开放权重、多模态与工具调用</h2>
+<table class="table-2">
+<thead>
+<tr>
+<th>时间</th>
+<th>模型、方法与影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2023.02</td>
+<td><strong>LLaMA</strong> Meta 发布 7B 到 65B 的模型系列，向获准的研究者提供权重，带动本地微调和模型压缩研究。</td>
+</tr>
+<tr>
+<td>2023.03.14</td>
+<td><strong>GPT-4</strong> 公布图像与文本输入、文本输出的能力。图像输入最初仅限部分合作与研究场景，发布日与全面开放日不同。</td>
+</tr>
+<tr>
+<td>2023.04</td>
+<td><strong>SAM</strong> 把点、框等提示作为分割条件，使同一模型可以根据用户指定的区域生成掩码。</td>
+</tr>
+<tr>
+<td>2023.04</td>
+<td><strong>LLaVA</strong> 连接视觉编码器与语言模型，用视觉指令数据训练，让模型围绕图像进行多轮问答。</td>
+</tr>
+<tr>
+<td>2023.05</td>
+<td><strong>QLoRA</strong> 在冻结的量化骨干上训练低秩适配器，降低显存需求。</td>
+</tr>
+<tr>
+<td>2023.05</td>
+<td><strong>DPO</strong> 从偏好对直接优化策略，简化了偏好训练流程。</td>
+</tr>
+<tr>
+<td>2023.06</td>
+<td><strong>函数调用</strong> OpenAI API 引入函数调用。模型根据函数描述生成结构化参数，应用程序执行操作，再把结果交回模型。</td>
+</tr>
+<tr>
+<td>2023.07</td>
+<td><strong>Llama 2</strong> 在许可条件下扩大权重的商业可用范围。</td>
+</tr>
+<tr>
+<td>2023.07</td>
+<td><strong>RT-2</strong> 把机器人动作编码为词元，让视觉语言模型学习输出控制指令。</td>
+</tr>
+<tr>
+<td>2023.08</td>
+<td><strong>Qwen-7B</strong> 通义千问团队开放中英文基础与对话模型权重，为中文任务微调、评测和本地部署提供了新的基础模型。</td>
+</tr>
+<tr>
+<td>2023.09</td>
+<td><strong>vLLM 与 PagedAttention</strong> 论文公开按块管理 KV 缓存的方法。长度不同的请求可以按需分配显存，减少浪费并提升并发能力。</td>
+</tr>
+<tr>
+<td>2023.10</td>
+<td><strong>SWE-bench</strong> 把真实代码仓库中的问题与测试用例组成评测，要求模型在项目上下文里定位问题、修改代码并通过测试。</td>
+</tr>
+<tr>
+<td>2023.12</td>
+<td><strong>Gemini 1.0</strong> 把文本、图像、音视频纳入多模态联合训练，让模型可以跨不同输入形式整合信息。</td>
+</tr>
+<tr>
+<td>2023.12</td>
+<td><strong>Mixtral 8×7B</strong> 开放稀疏专家权重，每个词元在每个专家层选择 8 个专家中的 2 个。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="read-00-01-2024">2024 年 · 长上下文、实时交互与推理时计算</h2>
+<table class="table-2">
+<thead>
+<tr>
+<th>时间</th>
+<th>模型、方法与影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2024.02</td>
+<td><strong>DeepSeekMath 与 GRPO</strong> 用同一问题的一组回答估计相对优势，减少对独立价值模型的依赖，后来用于 DeepSeek-R1 系列推理训练。</td>
+</tr>
+<tr>
+<td>2024.02</td>
+<td><strong>Gemini 1.5 Pro</strong> 在限定预览中展示百万词元上下文，让整本书或长视频可以作为一次请求的输入。</td>
+</tr>
+<tr>
+<td>2024.02</td>
+<td><strong>Sora</strong> 研究预览把扩散 Transformer 用于时空图块，探索长视频生成。</td>
+</tr>
+<tr>
+<td>2024.03</td>
+<td><strong>Claude 3</strong> 发布不同计算预算的多模态模型，把文档、图表和图像理解纳入通用对话系统。</td>
+</tr>
+<tr>
+<td>2024.05</td>
+<td><strong>DeepSeek-V2</strong> 多头潜在注意力 MLA 缓存压缩后的潜在表示，配合稀疏专家结构，分别降低推理缓存与激活计算成本。</td>
+</tr>
+<tr>
+<td>2024.05.13</td>
+<td><strong>GPT-4o</strong> 展示端到端处理语音、图像与文本的统一模型。语音交互可以保留语调等信息，减少分阶段转写造成的损失。</td>
+</tr>
+<tr>
+<td>2024.06</td>
+<td><strong>OpenVLA</strong> 开放视觉—语言—动作模型，利用跨机器人示范数据学习从图像与指令到动作的映射。</td>
+</tr>
+<tr>
+<td>2024.07</td>
+<td><strong>SAM 2</strong> 加入跨帧记忆，把可提示分割从单张图片扩展到视频，允许用户在后续帧纠正目标。</td>
+</tr>
+<tr>
+<td>2024.09.12</td>
+<td><strong>OpenAI o1-preview</strong> 公开面向复杂推理的模型预览。除了训练用多少计算，还要考察回答前允许模型花多少计算。</td>
+</tr>
+<tr>
+<td>2024.10</td>
+<td><strong>Claude Computer Use</strong> 通过截图观察界面，用鼠标和键盘执行操作，再根据新的截图判断下一步。</td>
+</tr>
+<tr>
+<td>2024.10</td>
+<td><strong>π0</strong> 用流匹配生成连续机器人动作块，把视觉语言模型的语义理解接到高频控制上。</td>
+</tr>
+<tr>
+<td>2024.11.25</td>
+<td><strong>MCP</strong> Anthropic 公布模型上下文协议，统一应用发现工具、读取资源和调用外部服务的接口。</td>
+</tr>
+<tr>
+<td>2024.12</td>
+<td><strong>DeepSeek-V3</strong> 技术报告披露 FP8 混合精度训练、多词元预测和专家负载均衡设计，展示稀疏模型的大规模训练方法。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="read-00-01-2025">2025 年 · 可验证奖励与多步智能体</h2>
+<table class="table-2">
+<thead>
+<tr>
+<th>时间</th>
+<th>模型、方法与影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2025.01.20</td>
+<td><strong>DeepSeek-R1</strong> 公布 R1 与 R1-Zero。后者展示直接强化学习的效果，R1 则加入冷启动数据与多阶段训练，兼顾推理表现和回答可读性。</td>
+</tr>
+<tr>
+<td>2025.02</td>
+<td><strong>Deep research</strong> OpenAI 推出可多轮检索、阅读资料并组织有出处报告的研究工具。评价重点扩展到来源覆盖与证据是否支持结论。</td>
+</tr>
+<tr>
+<td>2025.02</td>
+<td><strong>Claude 3.7 Sonnet</strong> 同一模型支持常规回答与扩展思考，开发者可以为复杂任务配置额外的思考预算。</td>
+</tr>
+<tr>
+<td>2025.03</td>
+<td><strong>Gemini Robotics</strong> 从多模态理解扩展到机器人控制，配套的具身推理模型侧重空间关系与动作规划。</td>
+</tr>
+<tr>
+<td>2025.04.16</td>
+<td><strong>OpenAI o3 与 o4-mini</strong> 把搜索、代码执行和图像分析等工具纳入推理过程，模型可以先获取证据，再据此修改解题路线。</td>
+</tr>
+<tr>
+<td>2025.04.29</td>
+<td><strong>Qwen3</strong> 以同一模型支持思考与非思考模式，并同时发布稠密和稀疏专家版本，便于研究推理预算与部署成本。</td>
+</tr>
+<tr>
+<td>2025.05</td>
+<td><strong>Codex 云端智能体</strong> 在独立环境中读取仓库、改代码、运行测试并报告结果。多个开发任务可以并行执行，再由人审查修改。</td>
+</tr>
+<tr>
+<td>2025.07</td>
+<td><strong>Kimi K2</strong> 开放大规模稀疏专家模型，强调编程与多步工具调用。总参数量、每词元激活量和实际推理成本需要分开比较。</td>
+</tr>
+<tr>
+<td>2025.08.07</td>
+<td><strong>GPT-5</strong> 用路由系统在快速回答与深入推理之间分配请求。系统表现同时取决于模型能力和路由是否选对模式。</td>
+</tr>
+<tr>
+<td>2025.08.14</td>
+<td><strong>DINOv3</strong> 通过 Gram 锚定保留局部特征的空间关系，使同一视觉骨干能兼顾整图分类和像素级任务。</td>
+</tr>
+<tr>
+<td>2025.10</td>
+<td><strong>Agent Skills</strong> Anthropic 将指令、脚本和资源组织成可按需加载的技能。MCP 解决如何接上工具，技能侧重如何按流程使用工具。</td>
+</tr>
+<tr>
+<td>2025.11</td>
+<td><strong>SAM 3</strong> 支持用文字概念或示例图找到所有匹配实例，把目标定位、分割和视频跟踪结合起来。</td>
+</tr>
+<tr>
+<td>2025.12.01</td>
+<td><strong>DeepSeek-V3.2</strong> 把稀疏注意力用于长上下文计算，并强化推理过程中使用工具的能力，延续了计算效率与智能体训练两条路线。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="read-00-01-2026">2026 年 · 计算机操作、端侧控制与实时交互</h2>
+<table class="table-2">
+<thead>
+<tr>
+<th>时间</th>
+<th>模型、方法与影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026.01</td>
+<td><strong>PaddleOCR-VL-1.5</strong> 面向倾斜、弯折、屏摄等真实文档退化改进解析能力。文档模型需要同时恢复文字、版面和结构。</td>
+</tr>
+<tr>
+<td>2026.03.05</td>
+<td><strong>GPT-5.4</strong> OpenAI 在通用模型中加入原生计算机操作能力，模型可结合屏幕观察、界面动作和代码完成工作流程。</td>
+</tr>
+<tr>
+<td>2026.04.24</td>
+<td><strong>DeepSeek-V4</strong> 将压缩与稀疏注意力结合，减少长序列中需要保留和读取的历史信息，继续探索长上下文的推理成本。</td>
+</tr>
+<tr>
+<td>2026.06.09</td>
+<td><strong>Claude Fable 5 与 Mythos 5</strong> Anthropic 公布面向高难度编程和知识工作的模型。长任务评测需要检查跨多步的结果一致性与最终交付质量。</td>
+</tr>
+<tr>
+<td>2026.07.30</td>
+<td><strong>Gemini Robotics On-Device 2</strong> 公开端侧机器人操作模型卡。模型就地处理感知与动作，减少对远程通信的依赖，部署还受设备算力与控制延迟约束。</td>
+</tr>
+<tr>
+<td>2026.09.02</td>
+<td><strong>Gemini 3.8 Flash</strong> 公开模型卡，延续面向高频请求的低延迟路线。比较智能体时还要看完成整个任务的总调用次数和耗时。</td>
+</tr>
+<tr>
+<td>2026.10.07</td>
+<td><strong>GPT-6 与 Intelligent UI</strong> 面向 ChatGPT 用户推广可交互的回答界面。用户可以在生成的界面里进一步操作，模型输出从文本扩展到交互组件。</td>
+</tr>
+<tr>
+<td>2026.11.17</td>
+<td><strong>GPT-6.2 Astra 与 Sol</strong> 在代码、计算机操作与专业任务中提供不同成本档位，比较时可固定成功标准，统计每个完成任务的成本。</td>
+</tr>
+<tr>
+<td>2026.12.18</td>
+<td><strong>GPT-Live-1.2</strong> 发布全双工视频交互能力。模型可在回应的同时持续接收用户语音与共享画面，对话从轮流发言扩展到同步观察和回应。</td>
+</tr>
+</tbody>
+</table><footer><a href="#top">← 学习地图</a><a href="#read-00-02">核心技术演进关系 →</a></footer></article>
 <article id="read-00-02" hidden><a href="#m00">← 00 技术发展全景</a><h1>核心技术演进关系</h1>
 <p><strong>Transformer、GPT 和 ChatGPT 分别在哪一层改变了语言模型？</strong> Transformer 改变了序列中信息的传递方式，GPT 用其中的解码器结构做大规模语言预训练，ChatGPT 又通过指令示范和人类反馈调整模型的回答方式。</p>
 <h2>从人工特征到预训练：哪些东西可以复用？</h2>
