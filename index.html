@@ -86,6 +86,7 @@ article th,article td{text-align:left;padding:12px;border-bottom:1px solid var(-
 article table.table-2{table-layout:fixed}
 article table.table-2 th:first-child,article table.table-2 td:first-child{width:27%}
 article table.table-2 th:last-child,article table.table-2 td:last-child{width:73%}
+#read-01-02 table.table-2:first-of-type :is(th,td){width:50%}
 article table.table-3{table-layout:fixed}
 article table.table-3 th:first-child,article table.table-3 td:first-child{width:17%}
 article table.table-3 th:nth-child(2),article table.table-3 td:nth-child(2){width:29%}
@@ -121,7 +122,7 @@ article footer a:last-child{text-align:right}
 <p id="route" hidden>建议路线：00 全景 → 01 基础 → 03 语言建模 → 07 大语言模型。应用方向选 09 检索 → 10 智能体；视觉方向选 02 视觉与 OCR → 04 表示学习 → 08 多模态 → 11 具身智能。05 生成与 06 强化学习按需穿插。搜索「前沿」查看跨章研究问题。</p>
 <p id="empty" role="status" hidden>没有匹配的专题。请更换关键词或切回全部大纲。</p>
 <details id="m00" open><summary><i>00</i><strong>技术发展全景</strong><small>2 个专题</small></summary><div class="topic-group"><ol><li><i>01</i><div><b><a class="read" href="#read-00-01">人工智能发展时间线</a></b><p>速览 · 从 AlexNet、Transformer 到推理模型与 VLA</p></div></li><li><i>02</i><div><b><a class="read" href="#read-00-02">核心技术演进关系</a></b><p>重点 · 从特征学习到预训练，理解 Transformer、多模态与后训练的关系</p></div></li></ol></div></details>
-<details id="m01" open><summary><i>01</i><strong>深度学习基础</strong><small>4 个专题</small></summary><div class="topic-group"><ol><li data-article="read-01-01"><i>01</i><div><b><a class="read" href="#read-01-01">神经网络如何学习</a></b><p>重点 · 神经元与全连接层、激活函数速查、输出与损失函数选型、反向传播和梯度下降</p></div></li><li data-article="read-01-08"><i>02</i><div><b><a class="read" href="#read-01-08">网络结构与信息传递</a></b><p>重点 · MLP、卷积与池化、循环网络和注意力，初始化、残差与归一化</p></div></li><li data-article="read-01-02"><i>03</i><div><b><a class="read" href="#read-01-02">Transformer 的完整计算过程</a></b><p>重点 · 从 Embedding 到词表预测，理解 QKV、多头注意力、位置编码、SwiGLU 和 KV 缓存</p></div></li><li data-article="read-01-03"><i>04</i><div><b><a class="read" href="#read-01-03">训练优化与泛化诊断</a></b><p>重点 · 数据划分、批量与训练轮次、优化器与学习率、正则化、评估指标及故障诊断</p></div></li></ol></div></details>
+<details id="m01" open><summary><i>01</i><strong>深度学习基础</strong><small>4 个专题</small></summary><div class="topic-group"><ol><li data-article="read-01-01"><i>01</i><div><b><a class="read" href="#read-01-01">神经网络如何学习</a></b><p>重点 · 神经元与全连接层、激活函数速查、输出与损失函数选型、反向传播和梯度下降</p></div></li><li data-article="read-01-08"><i>02</i><div><b><a class="read" href="#read-01-08">网络结构与信息传递</a></b><p>重点 · MLP、卷积与池化、循环网络和注意力，初始化、残差与归一化</p></div></li><li data-article="read-01-02"><i>03</i><div><b><a class="read" href="#read-01-02">Transformer 的完整计算过程</a></b><p>重点 · 从翻译读懂编码器与解码器，手算注意力，对比 BERT、GPT、T5，推导参数量与 KV 缓存</p></div></li><li data-article="read-01-03"><i>04</i><div><b><a class="read" href="#read-01-03">训练优化与泛化诊断</a></b><p>重点 · 数据划分、批量与训练轮次、优化器与学习率、正则化、评估指标及故障诊断</p></div></li></ol></div></details>
 <details id="m02"><summary><i>02</i><strong>计算机视觉</strong><small>13 个专题</small></summary><div class="topic-group"><h3>图像识别：判断类别与匹配对象</h3><ol><li data-article="read-02-01"><i>01</i><div><b><a class="read" href="#read-02-01">图像分类</a></b><p>重点 · ResNet、ViT、ConvNeXt 与 DINOv3 的关系，CIFAR、ImageNet、CUB 和 Places365 的评测差异</p></div></li><li><i>02</i><div><b><a class="read" href="#read-02-02">图像检索与重识别</a></b><p>速览 · FaceNet、ArcFace、OSNet、TransReID · 人脸验证、行人检索与角度间隔</p></div></li></ol></div><div class="topic-group"><h3>目标定位：从边界框到像素掩码</h3><ol><li><i>03</i><div><b><a class="read" href="#read-02-03">目标检测</a></b><p>重点 · YOLO v1、DETR、DINO、Grounding DINO · 从候选框去重到开放词汇定位</p></div></li><li><i>04</i><div><b><a class="read" href="#read-02-04">图像分割</a></b><p>重点 · U-Net、Mask2Former、SAM 2、SAM 3 · 从像素分类到概念提示分割</p></div></li></ol></div><div class="topic-group"><h3>OCR 与文档智能：从文字定位到结构还原</h3><ol><li><i>05</i><div><b><a class="read" href="#read-02-05">OCR 文字检测</a></b><p>重点 · EAST、DBNet、PAN、DPText-DETR · 倾斜与弯曲文字的边界建模</p></div></li><li><i>06</i><div><b><a class="read" href="#read-02-06">OCR 文字识别</a></b><p>重点 · CRNN、SVTR、PARSeq、SVTRv2 · CTC 对齐与上下文解码</p></div></li><li><i>07</i><div><b><a class="read" href="#read-02-07">OCR 端到端系统</a></b><p>重点 · ABCNet v2、DeepSolo++、PP-OCRv5、PaddleOCR-VL-1.5 · 检测和识别如何共享信息</p></div></li><li><i>08</i><div><b><a class="read" href="#read-02-08">OCR 文档解析</a></b><p>重点 · Donut、Docling、MinerU2.5、PaddleOCR-VL-1.5 · 版面、阅读顺序与结构还原</p></div></li></ol></div><div class="topic-group"><h3>运动分析：从单帧姿态到视频事件</h3><ol><li><i>09</i><div><b><a class="read" href="#read-02-09">关键点与姿态估计</a></b><p>速览 · OpenPose、HRNet、ViTPose、HaMeR · 多人关节关联与三维手部重建</p></div></li><li><i>10</i><div><b><a class="read" href="#read-02-10">目标跟踪</a></b><p>速览 · ByteTrack、OSTrack、OC-SORT · 单目标匹配、遮挡与身份保持</p></div></li><li><i>11</i><div><b><a class="read" href="#read-02-11">视频理解</a></b><p>重点 · SlowFast、VideoMAE、ActionFormer、InternVideo2 · 动作识别、时序定位与视频问答</p></div></li></ol></div><div class="topic-group"><h3>视觉重建：恢复场景几何与图像细节</h3><ol><li><i>12</i><div><b><a class="read" href="#read-02-12">三维视觉</a></b><p>重点 · NeRF、3D Gaussian Splatting、Depth Anything V2、VGGT · 单目深度、多视图几何与新视角合成</p></div></li><li><i>13</i><div><b><a class="read" href="#read-02-13">图像复原</a></b><p>速览 · SwinIR、Restormer、Real-ESRGAN、SUPIR · 去噪、去模糊与超分辨率</p></div></li></ol></div></details>
 <details id="m03"><summary><i>03</i><strong>自然语言处理</strong><small>17 个专题</small></summary><div class="topic-group"><h3>技术演进：语言如何表示与建模</h3><ol><li><i>01</i><div><b>统计语言建模</b><p>速览 · 分词、N-gram、平滑与稀疏表示</p></div></li><li><i>02</i><div><b>分布式词表示</b><p>速览 · Word2Vec、GloVe、FastText 与静态词向量的局限</p></div></li><li><i>03</i><div><b>循环序列建模</b><p>速览 · 从 BiLSTM-CRF 实体识别到 Seq2Seq 翻译，理解序列表示的瓶颈</p></div></li><li><i>04</i><div><b>从注意力到 Transformer</b><p>重点 · 交叉注意力、自注意力、QKV、位置编码与掩码</p></div></li><li><i>05</i><div><b>预训练语言模型</b><p>重点 · 从 ELMo 到 BERT、T5 与 GPT，用分类、问答和摘要对比训练目标</p></div></li></ol></div><div class="topic-group"><h3>经典任务：词句分析与信息抽取</h3><ol><li><i>06</i><div><b>中文分词与词性标注</b><p>速览 · 词边界、未登录词、HMM 与 CRF</p></div></li><li><i>07</i><div><b>句法分析</b><p>速览 · 成分句法、依存关系与歧义消解</p></div></li><li><i>08</i><div><b>命名实体识别</b><p>速览 · BIO 标注、嵌套实体、BiLSTM-CRF 与实体级 F1</p></div></li><li><i>09</i><div><b>关系与事件抽取</b><p>重点 · 实体对、触发词、论元与结构化生成</p></div></li><li><i>10</i><div><b>指代消解与实体链接</b><p>速览 · 跨句共指、实体消歧与知识库对齐</p></div></li></ol></div><div class="topic-group"><h3>经典任务：语义理解与文本生成</h3><ol><li><i>11</i><div><b>文本分类与情感分析</b><p>速览 · 主题、意图、多标签与细粒度情感</p></div></li><li><i>12</i><div><b>语义匹配与自然语言推断</b><p>重点 · 相似度、复述识别、蕴含与矛盾</p></div></li><li><i>13</i><div><b>阅读理解与问答</b><p>重点 · 抽取式、生成式、多跳推理与不可回答问题</p></div></li><li><i>14</i><div><b>机器翻译</b><p>速览 · 统计翻译、神经翻译、低资源语言与 BLEU</p></div></li><li><i>15</i><div><b>自动摘要</b><p>速览 · 抽取与生成、多文档归纳、ROUGE 与事实一致性</p></div></li><li><i>16</i><div><b>对话系统</b><p>速览 · 意图识别、槽位填充、状态跟踪与多轮响应</p></div></li><li><i>17</i><div><b>文本纠错与改写</b><p>速览 · 拼写、语法、风格迁移与语义保持</p></div></li></ol></div></details>
 <details id="m04"><summary><i>04</i><strong>自监督与表示学习</strong><small>8 个专题</small></summary><div class="topic-group"><h3>学习信号：标签从哪里来</h3><ol><li><i>01</i><div><b>监督与自监督</b><p>速览 · 人工标注、半监督伪标签、从数据自身构造预测目标</p></div></li><li><i>02</i><div><b>视图与不变性</b><p>速览 · 裁剪、颜色扰动与时序采样；哪些变化不应改变表示？</p></div></li></ol></div><div class="topic-group"><h3>方法演进：从样本对比到潜空间预测</h3><ol><li><i>03</i><div><b>对比学习</b><p>重点 · InfoNCE、SimCLR、MoCo，正负样本与队列设计</p></div></li><li><i>04</i><div><b>无负样本学习与自蒸馏</b><p>重点 · BYOL、SimSiam、DINO 系列与表示坍塌</p></div></li><li><i>05</i><div><b>掩码建模</b><p>重点 · BEiT 与 MAE，比较离散视觉词元和像素重建目标</p></div></li><li><i>06</i><div><b>预测式表示</b><p>重点 · I-JEPA、V-JEPA，比较预测潜在特征与重建输入</p></div></li></ol></div><div class="topic-group"><h3>迁移与评测：特征能否复用</h3><ol><li><i>07</i><div><b>迁移学习</b><p>重点 · 冻结骨干、线性探测、少样本微调与全量微调</p></div></li><li><i>08</i><div><b>跨任务评测</b><p>重点 · 对比 DINO 与 CLIP 在图像检索、零样本分类和密集预测上的适用条件</p></div></li></ol></div></details>
@@ -659,105 +660,347 @@ hₜ = oₜ ⊙ tanh(cₜ)
 <p>RMSNorm 计算 <code>γ ⊙ x / √(mean(x²)+ε)</code>。取 x=[3,4]，忽略 ε 和仿射参数，LayerNorm 得 [−1,1]，RMSNorm 约为 [0.849,1.131]。若给两个分量同时加 10，前者不变，后者方向发生变化。区别来自是否移除公共偏移。</p>
 <h3>Pre-Norm 与 Post-Norm</h3>
 <p>Pre-Norm 写成 <code>x + F(Norm(x))</code>，直接路径保留恒等项，常在整个堆叠末尾再做一次归一化。Post-Norm 写成 <code>Norm(x + F(x))</code>，两条路径的梯度都要经过归一化导数。前者通常更容易训练深层网络，主路幅度仍可能随深度增长。选择 LN 或 RMSNorm 与选择放置位置是两个独立决定。</p>
-<p>把这两个方向合起来看，卷积、循环和注意力决定信息的来源，残差和归一化决定它怎样穿过深度。接下来把残差分支中的 F 分别换成注意力和门控前馈网络，就能构造一个 Transformer 块。</p>
+<p>把这两个方向合起来看，卷积、循环和注意力决定信息的来源，残差和归一化决定它怎样穿过深度。下一篇用翻译任务把这些选择串起来。编码器需要同时读完整个原句，解码器只能看已生成的译文。两个序列怎样交换信息，又怎样避免提前看到答案？</p>
 <p><strong>检验理解</strong>：为什么把图像边长翻倍后，同一个卷积层仍能运行，直接接在展平像素后的全连接层却需要改动？卷积核只依赖局部窗口和通道数，可以在更多位置重复使用。展平后的输入宽度变为四倍，原权重矩阵的第一维已经不匹配。用全局池化后接分类头，分类头只依赖通道数。</p><footer><a href="#read-01-01">← 神经网络如何学习</a><a href="#read-01-02">Transformer 的完整计算过程 →</a></footer></article>
-<article id="read-01-02" hidden><a href="#m01">← 01 深度学习基础</a><h1>Transformer 的完整计算过程</h1><div class="contents"><a href="#read-01-02-input">从分类器过渡到语言模型</a><a href="#read-01-02-block">先看解码器块的两条分支</a><a href="#read-01-10">注意力怎样从前文读取信息</a><a href="#read-01-11">词序怎样进入匹配分数</a><a href="#read-01-02-ffn">从注意力输出到词表分数</a><a href="#read-01-02-target">训练与生成为什么速度不同</a></div>
-<p>给定一段前文，模型要为下一个词元给出概率分布。把词元编号换成向量后，输入形状是 [B,T,d]。最终需要 [B,T,V] 的词表分数。<strong>中间的每个解码器块都保持外部形状不变，改变的是每个位置包含的信息。</strong></p>
-<h2 id="read-01-02-input">从分类器过渡到语言模型</h2>
-<p>第一篇给一张图预测一个类别，这里给每个有效位置预测下一个词元。<strong>输出类别从十个数字变成 V 个词元，损失仍是单标签交叉熵。</strong> 新问题是每个位置都需要一份只包含已知前文的特征。</p>
+<article id="read-01-02" hidden><a href="#m01">← 01 深度学习基础</a><h1>Transformer 的完整计算过程</h1><div class="contents"><a href="#read-01-02-block">先看全图：编码器读原文，解码器写译文</a><a href="#read-01-02-input">输入表示：从词元编号到上下文向量</a><a href="#read-01-10">注意力：从 Q、K、V 手算一行输出</a><a href="#read-01-02-mask">三种注意力与三种掩码</a><a href="#read-01-11">位置编码：顺序在计算的哪一步进入</a><a href="#read-01-02-ffn">前馈网络与残差：一层如何完成计算</a><a href="#read-01-02-family">从原始 Transformer 到 BERT、GPT 和 T5</a><a href="#read-01-02-target">训练、生成与 KV Cache</a><a href="#read-01-02-review">学完后，试着独立读一层网络</a></div>
+<p>把“我爱猫”翻译成 “I love cats”。当模型已经写出 “I love”，它既要知道<strong>目标句写到了哪里</strong>，又要知道<strong>原句里还有什么需要表达</strong>。原始 Transformer 在解码器里安排了两次不同的注意力计算，分别回答这两个问题。</p>
+<p>读完本篇，你应该能画出原始 Transformer，指出每次注意力的 Q、K、V 来自哪里，并解释为什么 BERT 能利用后文，GPT 训练时能并行、生成时却要逐词进行。</p>
+<h2 id="read-01-02-block">先看全图：编码器读原文，解码器写译文</h2>
+<p>早期循环式序列模型逐步更新状态。若只把最后一个状态交给解码器，整句信息就要挤进一个向量。引入注意力后，解码器可以在每一步重新读取各个源位置。Transformer 又把注意力用到序列内部，让同一层的不同位置可以并行交换信息，省去了逐位置递推。</p>
+<p>下面用原始 Transformer Base 的配置。为方便追踪，假设每个汉字和英文单词各占一个词元，省略源句的特殊符号。BOS 表示开始，EOS 表示结束。</p>
 <table class="table-2">
 <thead>
 <tr>
-<th>环节</th>
-<th>张量怎样变化</th>
+<th>源端 · 编码器</th>
+<th>目标端 · 解码器</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>分词与查表</td>
-<td>分词器把文本转换成 [B,T] 的整数编号。B 是序列条数，T 是补齐后的长度。嵌入表 E 有 V 行、每行 d 个特征，查表得到 [B,T,d]</td>
+<td>输入 我 / 爱 / 猫</td>
+<td>输入 BOS / I / love</td>
 </tr>
 <tr>
-<td>上下文编码</td>
-<td>每个解码器块接收和输出 [B,T,d]。注意力沿 T 读取可见位置，前馈网络沿 d 组合通道</td>
+<td>词嵌入 + 位置</td>
+<td>词嵌入 + 位置</td>
 </tr>
 <tr>
-<td>词表投影</td>
-<td>每个位置共享同一个 [d,V] 权重矩阵，输出 [B,T,V] 的分数</td>
+<td>① 双向自注意力 + Add &amp; Norm</td>
+<td>① 因果自注意力 + Add &amp; Norm</td>
 </tr>
 <tr>
-<td>训练或生成</td>
-<td>训练对各有效位置计算交叉熵。生成从最后一个有效位置的 V 个分数中选出下一个词元</td>
+<td>② 前馈网络 + Add &amp; Norm</td>
+<td>② 交叉注意力 + Add &amp; Norm，读取左侧最终输出 M</td>
+</tr>
+<tr>
+<td>每层重复上述两步，共 6 层</td>
+<td>③ 前馈网络 + Add &amp; Norm，每层重复这三步，共 6 层</td>
+</tr>
+<tr>
+<td>输出 M，保留三个源位置</td>
+<td>词表投影与 Softmax，取末行预测 cats</td>
 </tr>
 </tbody>
 </table>
-<p>词元编号只是索引，编号相近不保证含义相近。查表等价于用独热向量乘 E。同一词元出现多次，反向时这些位置对同一行的梯度会相加。查表阶段得到同一行向量，经过上下文编码后，不同位置的结果可以不同。</p>
-<h2 id="read-01-02-block">先看解码器块的两条分支</h2>
-<pre><code class="language-text">x : [B, T, d]   批量 × 序列长度 × 隐藏维度
-h = x + CausalAttention(RMSNorm₁(x))
-y = h + SwiGLU_FFN(RMSNorm₂(h))
+<p><strong>编码器保留每个源位置的向量。</strong> “我、爱、猫”经过六层后仍对应三行，每一行都可以包含整句信息。最终输出 M 会交给每一层解码器。六层的结构相同，通常各自学习不同的权重。</p>
+<p><strong>解码器每层做三件事。</strong> 先读取已写出的译文，再用这个状态到 M 中寻找相关证据，最后用前馈网络重组特征。下一层拿到的是已经融合原文与译文历史的新表示。编码器不需要读取译文，因此每层只有两个子层。</p>
+<h3>把结构图写成计算式</h3>
+<p>设 <code>N(x,F) = LayerNorm(x + Dropout(F(x)))</code>。这就是图中的 Add &amp; Norm，原始结构把归一化放在残差相加之后。下面省略 Dropout，每个 LN 都有自己的参数。</p>
+<pre><code class="language-text">编码器一层
+U = LN(X + SelfAttention(X))
+Y = LN(U + FFN(U))
+
+解码器一层
+A = LN(D + CausalSelfAttention(D))
+C = LN(A + CrossAttention(Q来自A, K和V来自M))
+Y = LN(C + FFN(C))
 </code></pre>
-<p>两条分支的输出都要恢复成 <code>[B, T, d]</code> 才能相加。注意力允许当前位置读取前文；FFN 对每个位置独立使用同一套参数，不会把后文传给前文。</p>
-<p>沿一个位置看，第一条分支从其他位置取回内容，第二条分支根据刚刚获得的上下文重新组合通道。下一层再读这个位置时，读到的已经是经过上下文加工的表示。</p>
-<h2 id="read-01-10">注意力怎样从前文读取信息</h2>
-<p>注意力是一次按内容加权的读取。位置 i 用查询 qᵢ 表达要找什么，位置 j 用键 kⱼ 参与匹配，用值 vⱼ 提供实际传递的内容。键和值可以来自同一输入，但使用不同的投影矩阵。</p>
-<p>设 X 为 [B,T,d]，单头宽度 r，暂时省略批量轴。</p>
-<pre><code class="language-text">Q = XWq, K = XWk, V = XWv     [T,r]
-S = QKᵀ / √r + M               [T,T]
-A = softmax(S, dim=最后一维)    [T,T]
-O = AV                         [T,r]
-</code></pre>
-<p>若 q 和 k 的各分量独立、均值为零且方差为 1，点积是 r 项乘积之和，方差约为 r。除以 √r 使分数的典型尺度不随头宽增长，减轻 softmax 过早接近独热分布的问题。</p>
-<p>每行对应一个查询。若缩放后的分数为 <code>[0, ln 2, 5]</code>，第三个位置不可见，掩码将该项改为负无穷。指数归一化后权重为 <code>[1/3, 2/3, 0]</code>。输出是前两个值向量的加权和。若在 softmax 后直接清零第三项，剩余权重之和会远小于 1。</p>
-<h3>多头怎样拆分张量</h3>
-<p>取 d=512、8 个头，每头宽度 64。普通多头注意力把查询投影从 [B,T,512] 拆成 [B,T,8,64]，再交换位置轴和头轴得到 [B,8,T,64]。键和值也做相同处理。每个头生成自己的 T×T 权重矩阵，得到 [B,8,T,64] 的结果，然后交换回去并拼接。只做 reshape 而不交换轴，尺寸可能对得上，元素却会分到错误的头。</p>
-<h3>哪些位置允许互相读取</h3>
+<p>每个加号左边都是<strong>当前子层的输入</strong>。例如交叉注意力保留的是 A，前馈层保留的是 C。若所有分支都加回最初的词嵌入，信息路径就变了。</p>
+<h2 id="read-01-02-input">输入表示：从词元编号到上下文向量</h2>
+<p>先约定符号。B 是批量，S 是源句长度，T 是目标输入长度，d 是隐藏宽度，H 是注意力头数，r 是每个头的宽度。用 Vocab 表示词表大小，避免和注意力里的值矩阵 V 混淆。原始 Base 取 d=512、H=8、r=64。</p>
+<table class="table-2">
+<thead>
+<tr>
+<th>环节</th>
+<th>形状与含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>分词 Tokenization</td>
+<td>文本切成词元并映射到编号，源端为 [B,S]，目标端为 [B,T]。BPE 等子词算法可能把一个词拆开</td>
+</tr>
+<tr>
+<td>词嵌入 Embedding</td>
+<td>查表 E[Vocab,d]，每个编号取出一行。源端得到 [B,S,d]，目标端得到 [B,T,d]</td>
+</tr>
+<tr>
+<td>加入位置</td>
+<td>原始模型计算 <code>√d · E[id] + PE[pos]</code>。相加保留 d 个通道，后面各层形状都能对齐</td>
+</tr>
+<tr>
+<td>经过编码器</td>
+<td>输入和输出均为 [B,S,d]。输出的每一行已经读取过其他源位置</td>
+</tr>
+<tr>
+<td>经过解码器</td>
+<td>每层接收 [B,T,d] 和共享的 M[B,S,d]，输出 [B,T,d]。输出行数跟随目标端查询</td>
+</tr>
+</tbody>
+</table>
+<p>同一个编号两次查表会得到同一个向量。加上位置后，两次出现可以区分。经过注意力后，“苹果很好吃”和“苹果发布了新手机”里的“苹果”还能吸收不同上下文。<strong>静态词嵌入、位置表示和上下文表示是三个不同阶段的结果。</strong></p>
+<h3>为什么输入和输出能共享权重</h3>
+<p>输入时按编号从 E 取一行。输出时，隐藏向量 h 与每一行做内积，<code>logits = hEᵀ</code>。共享让同一个词元向量同时参与读取和打分，并节省一张词表矩阵。Eᵀ 通常不是 E 的逆矩阵，模型也不需要从上下文精确还原输入。</p>
+<p>若源端与目标端共用编号含义一致的词表、嵌入宽度相同，两端也可以共用 E。即使共享词嵌入，注意力层中的投影仍各自学习。</p>
+<h2 id="read-01-10">注意力：从 Q、K、V 手算一行输出</h2>
+<p>从解码器里的交叉注意力入手。假设现在要预测 “cats”。当前状态里既有主语，也有已生成的动词。模型需要决定从原文的哪几个位置读取信息。</p>
 <ul>
-<li><strong>双向自注意力</strong>的 Q、K、V 来自同一序列，通常可读取全部有效位置。</li>
-<li><strong>因果自注意力</strong>在 j 大于 i 时屏蔽分数。允许看自己，因为位置 i 的目标是下一词。</li>
-<li><strong>交叉注意力</strong>的 Q 来自当前序列，K、V 来自另一组特征。目标长 T、来源长 S 时，分数矩阵为 T×S。</li>
+<li><strong>Query，查询</strong>。从当前目标状态投影得到，决定本次读取关心什么。</li>
+<li><strong>Key，键</strong>。从每个源位置投影得到，决定它如何与查询匹配。</li>
+<li><strong>Value，值</strong>。同样来自源位置，决定匹配后实际传回什么特征。</li>
 </ul>
-<p>填充掩码屏蔽无效键，因果掩码屏蔽未来，两者可以叠加。若一整行都被屏蔽，直接做 softmax 将遇到未定义的归一化，需显式处理无效行。</p>
-<p>如果每个位置只有一组注意力权重，所有值通道就共享同一套位置配比。多头将通道拆成若干组，每组可以独立选择位置。各组结果拼接后，再投影回残差主路的宽度 d。</p>
-<h2 id="read-01-11">词序怎样进入匹配分数</h2>
-<p>没有位置输入和掩码的自注意力，对输入行做置换，输出也按相同方式置换。查询能匹配内容，却无法单凭内容判断两个相同词元谁在前面。因果掩码提供可见方向，距离仍需要额外机制来表达。</p>
-<h3>绝对位置加在哪里</h3>
-<p>可学习位置表直接把 <code>E[token] + P[t]</code> 送入网络。它可以为每个位置学习独立偏好，但训练范围以外的行缺少监督。正弦编码使用多组频率，第 i 对通道取 <code>sin(tωᵢ)</code> 和 <code>cos(tωᵢ)</code>。平移固定距离等价于每对通道做固定旋转，因此相对位移可以通过线性变换表达。</p>
-<p>公式在更远的位置仍能算出数值，只能说明编码有定义。模型训练时是否见过类似的距离分布，决定了它能否正确使用这些数值。</p>
-<h3>RoPE 为什么带出相对距离</h3>
-<p>RoPE 将查询与键的通道两两分组。对一对通道，位置 m 的旋转角是 mω。设 R 为二维旋转矩阵，列向量形式下：</p>
+<p>K 和 V 来自同一个源表示，却使用不同矩阵。这样模型可以用一组特征判断“这个位置是否相关”，再用另一组特征承载需要传递的内容。投影矩阵是训练得到的参数，Q、K、V 则是当前输入计算出来的激活值。</p>
+<h3>一行决定一个位置读什么</h3>
+<p>只看一个头，暂时省略批量。令 A 为解码器因果自注意力子层后的状态，M 为编码结果。</p>
+<pre><code class="language-text">Q = A Wq                       [T,r]
+K = M Wk                       [S,r]
+V = M Wv                       [S,r]
+Z = Q Kᵀ / √r + mask           [T,S]
+P = softmax(Z, 最后一维)         [T,S]
+O = P V                        [T,r]
+</code></pre>
+<p>QKᵀ 的第 i 行第 j 列，是目标位置 i 与源位置 j 的匹配分数。Softmax 沿源位置归一化，每个有效查询得到一组和为 1 的权重。最后用权重矩阵左乘 V，把 S 行值向量汇总成 T 行输出。</p>
+<p><strong>手算最后一个查询。</strong> 为便于计算，取 r=2。假设投影后的查询是 <code>q=[√2,0]</code>，下面是人为设定的键和值，用来展示算法，实际模型会自行学习数值。</p>
+<table class="table-2">
+<thead>
+<tr>
+<th>源位置与投影</th>
+<th>点积、归一化和贡献</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>我，k=[0,1]，v=[1,0]</td>
+<td>缩放后得 0，指数为 1，权重 1/6</td>
+</tr>
+<tr>
+<td>爱，k=[0,−1]，v=[0,1]</td>
+<td>缩放后得 0，指数为 1，权重 1/6</td>
+</tr>
+<tr>
+<td>猫，k=[ln4,0]，v=[3,2]</td>
+<td>缩放后得 ln4，指数为 4，权重 4/6</td>
+</tr>
+</tbody>
+</table>
+<p>因此 <code>o = (1/6)[1,0] + (1/6)[0,1] + (4/6)[3,2] = [13/6, 9/6]</code>。这里得到一个两维特征向量。<strong>4/6 是这个头读取“猫”的权重，不能当成输出单词 cats 的概率。</strong> 后面还有其他头、输出投影、残差、前馈层和词表分类。</p>
+<h3>为什么除以 √r</h3>
+<p>若 q 和 k 的各分量相互独立、均值为 0、方差为 1，则每项乘积的方差是 1。点积累加 r 项，方差约为 r，标准差约为 √r。当 r=64 时，点积的标准差约为 8。Softmax 可能过早集中在一个位置，导数中的 <code>p(1−p)</code> 变得很小。除以 √r 把标准差调回约 1。这里使用的是<strong>单头键宽度</strong>，因为点积只沿这根轴求和。</p>
+<h2 id="read-01-02-mask">三种注意力与三种掩码</h2>
+<p>同一个注意力公式可以用在三个位置。先找出谁提出查询，再看允许它读哪些键。</p>
+<table class="table-2">
+<thead>
+<tr>
+<th>所在子层</th>
+<th>Q、K、V 的来源与每头分数形状</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>编码器自注意力</td>
+<td>全部来自该层源端输入。S×S，每个有效源位置可读取整句</td>
+</tr>
+<tr>
+<td>解码器因果自注意力</td>
+<td>全部来自该层目标端输入。T×T，只能读取当前位置及之前的有效位置</td>
+</tr>
+<tr>
+<td>解码器交叉注意力</td>
+<td>Q 来自本层第一次残差归一化后的 A，K/V 来自最终编码结果 M。T×S，可读取全部有效源词</td>
+</tr>
+</tbody>
+</table>
+<h3>预测时能看到答案吗</h3>
+<p>训练时把完整译文右移一位。每一行用当前位置的输入预测下一词。下表中 1 表示允许读取，0 表示禁止。</p>
+<pre><code class="language-text">目标输入      BOS   I   love   cats     该行监督目标
+BOS            1   0     0      0          I
+I              1   1     0      0          love
+love           1   1     1      0          cats
+cats           1   1     1      1          EOS
+</code></pre>
+<p>第三行已经看到了 love，可以看自己。若它还能看到第四列，就能直接抄到 cats。交叉注意力却应该允许第三行读原文中的“猫”，因为推理时原文也完整可见。此例 S=3、T=4，因果自注意力分数为 4×4，交叉注意力分数为 4×3。</p>
+<ul>
+<li><strong>因果掩码</strong>防止目标序列泄漏未来信息。对加法掩码，允许的位置加 0，禁止的位置加负无穷，再做 Softmax。把上三角分数改成 0 仍有 <code>exp(0)=1</code> 的贡献。</li>
+<li><strong>填充掩码</strong>屏蔽为对齐长度补出的 PAD 键。源端填充既要从编码器自注意力中排除，也要从解码器交叉注意力中排除。不要让一个有效查询的所有键都被屏蔽。</li>
+<li><strong>损失掩码</strong>决定哪些输出计入训练目标。指令微调中，提示词通常允许被回答读取，但提示词本身可以不计损失。屏蔽某一行的损失也不会阻断后续位置通过它传回的梯度。</li>
+</ul>
+<h3>多头注意力怎样拆开再合并</h3>
+<p>单头的所有值通道共用一套位置权重。多头允许各组通道采用不同的读取分布。以 8 头交叉注意力为例，实际常用一次大矩阵乘法完成同一类投影，再把输出按头分组。</p>
+<pre><code class="language-text">Q 投影    [B,4,512] → [B,4,8,64] → [B,8,4,64]
+K/V 投影  [B,3,512] → [B,3,8,64] → [B,8,3,64]
+QKᵀ      [B,8,4,3]    每头独立对最后 3 列归一化
+乘 V      [B,8,4,64]
+交换轴    [B,4,8,64] → 拼接成 [B,4,512]
+乘 Wₒ     [B,4,512]   混合头与头之间的信息
+</code></pre>
+<p>先拆分再交换轴很重要。直接把 [B,4,512] 改成 [B,8,4,64] 会打乱位置和头的对应。最后的 Wₒ 把各头结果组合成残差分支所需的宽度。改变头数而保持总宽度不变时，标准多头的四个投影仍然各有 d² 个权重。</p>
+<h2 id="read-01-11">位置编码：顺序在计算的哪一步进入</h2>
+<p>如果去掉位置和掩码，交换两个词的位置，自注意力输出也只会跟着交换。对于其他位置，键和值一起换序，加权和保持不变。于是“猫追狗”和“狗追猫”包含相同词元时，模型很难仅凭这种运算分清施事和受事。</p>
+<h3>绝对位置加在输入上</h3>
+<p>原始模型将向量通道两两分组。第 i 对通道的频率为 <code>ωᵢ = 10000^(−2i/d)</code>，位置 t 对应 <code>[sin(tωᵢ), cos(tωᵢ)]</code>。低编号通道变化快，高编号通道变化慢。同一对通道在位置 m、n 的点积为 <code>cos((m−n)ωᵢ)</code>，因此包含相对距离的信息。多种频率叠加后，分数并不保证随距离单调下降。</p>
+<p>BERT 则常用可学习位置表，把词元、位置、句段三份向量相加。位置表的每一行需要训练，扩容时新位置如何初始化、模型是否能使用更远的信息是两个独立问题。</p>
+<h3>RoPE 为什么能表示相对距离</h3>
+<p>RoPE 对投影后的查询和键按通道对做旋转。令 R 为二维旋转矩阵，以下把这一对通道写成列向量。</p>
 <pre><code class="language-text">q′ₘ = R(mω) qₘ
 k′ₙ = R(nω) kₙ
 q′ₘᵀ k′ₙ = qₘᵀ R(mω)ᵀ R(nω) kₙ
           = qₘᵀ R((n−m)ω) kₙ
 </code></pre>
-<p>两边共同平移相同距离，旋转引入的相位差不变。原始 q、k 仍携带内容，因此同样距离的两个词对可以有不同分数。常规 RoPE 旋转 Q、K，保留 V。增量解码时，新查询的位置必须接续缓存中已有的位置，不能在每次只输入一个词时重置为零。</p>
-<h3>ALiBi 与长度扩展</h3>
-<p>ALiBi 在因果注意力的分数上减去 <code>sₕ(i−j)</code>，不同头的正斜率不同。在原始内容分数相同时，远 Δ 个位置的相对权重会乘上 <code>exp(−sₕΔ)</code>。斜率越大，越偏好近邻。RoPE 通过方向改变匹配结果，没有规定分数必须随距离单调下降。</p>
-<p>把位置索引压缩回训练区间可以减少未见相位，同时也会缩小相邻位置的相位差。评估扩展效果要拆开三个问题：显存是否容纳得下，长文本平均损失是否恶化，模型能否在开头、中间和末尾准确利用证据。增加缓存容量只解决第一个问题。</p>
-<h2 id="read-01-02-ffn">从注意力输出到词表分数</h2>
-<p>不加非线性时，两次线性投影仍可合并成一次。ReLU 截断负值；SiLU 用 <code>x × sigmoid(x)</code> 平滑调节。SwiGLU 再用一条独立投影提供被调节的内容。</p>
-<pre><code class="language-text">gate = SiLU(x Wg)       [B, T, m]
-up   = x Wu             [B, T, m]
-out  = (gate ⊙ up) Wd   [B, T, d]
+<p>若查询位于 8、键位于 5，相位差为 −3ω。两者平移到 108 和 105，这一项仍是 −3ω。位置通过相对角度进入点积，匹配强度还取决于 q、k 的内容。常规 RoPE 旋转 Q、K，保留 V。使用 KV 缓存时，新词元必须沿用正确的位置编号。</p>
+<h3>ALiBi 直接改注意力分数</h3>
+<p>在因果注意力里，ALiBi 从第 h 个头的匹配分数中减去 <code>sₕ(i−j)</code>。当内容分数相同时，距离多出 Δ 的位置，其相对权重乘以 <code>exp(−sₕΔ)</code>。不同头有不同的距离偏好。</p>
+<p>记住三种插入位置就能读懂大多数结构图：绝对位置修改输入，RoPE 修改 Q/K，ALiBi 修改 Softmax 之前的分数。评估长上下文时，还要分别检查能否装进显存、长文本损失是否稳定、模型能否找回中间位置的关键证据。</p>
+<h2 id="read-01-02-ffn">前馈网络与残差：一层如何完成计算</h2>
+<p>注意力输出已经包含上下文。接下来，每个位置独立使用同一套前馈网络 FFN。原始 Base 把 512 维暂时扩展到 2048 维，经 ReLU 后映射回 512 维。</p>
+<pre><code class="language-text">FFN(x) = ReLU(xW₁ + b₁)W₂ + b₂
+W₁ [512,2048]      W₂ [2048,512]
 </code></pre>
-<p>忽略偏置，普通 FFN 的 <code>d → 4d → d</code> 有 <code>8d²</code> 个参数。SwiGLU 有三块矩阵，共 <code>3dm</code> 个参数。为对齐参数预算，令 <code>3dm = 8d²</code>，得到 <code>m = 8d/3</code>。例如 <code>d = 3072</code> 时取 <code>m = 8192</code>。实际模型还会按硬件和容量调整。</p>
-<h3>同一个块如何组成三类模型</h3>
-<p>编码器把上式中的因果注意力换成双向自注意力，每个位置都可聚合上下文。仅解码器模型堆叠因果块，最后沿词表方向分类。编码器—解码器架构在解码端额外插入交叉注意力，查询来自解码状态，键和值来自编码器输出。</p>
-<p>以仅解码器模型为例，输入 ID 查表后变成 [B,T,d]，每层在 Q、K 上应用位置旋转，经过 L 层后做最终归一化。乘 <code>W_vocab[d,V]</code> 得 [B,T,V]。若输出投影与输入嵌入共享权重，<code>W_vocab = Eᵀ</code>，节省 Vd 个参数。训练可以同时计算所有有效位置的损失，生成下一词只需要最后一个有效位置的分数。</p>
-<h2 id="read-01-02-target">训练与生成为什么速度不同</h2>
-<p>把 <code>[A,B,C,EOS]</code> 错开一位，输入 <code>[A,B,C]</code> 对应标签 <code>[B,C,EOS]</code>。若模型内部已移位，外部再移一次就变成预测后两个位置。对指令微调，提示词通常可以被读取，但只有回答位置计入损失。</p>
-<p>设 m 为标签有效标志，平均损失是 <code>Σ mᵢℓᵢ / Σ mᵢ</code>。当有效数为零时应跳过或修正该批。损失掩码管哪些预测接受监督，注意力掩码管哪些输入能被读取，两者不能互相替代。</p>
-<p>训练时整条目标序列已经给出，因果掩码保证每行只能读取当前位置和前文，所以所有位置可以一起算。生成时只拿到前缀，必须先选出下一个词元才能构造下一轮输入。第一轮处理整个前缀称为预填充，之后每步只需为新增位置计算查询。旧位置看不到未来，因此历史键和值可以复用。</p>
-<h3>多头与 KV 共享</h3>
-<p>H 个查询头各有独立的权重分布，输出拼接后经 Wₒ 混合。若 d=Hr，各头的分数计算合计约为 T²d 次乘加。多头允许同一位置同时保留多种读取方式，头数增加不会自动降低这一项。</p>
-<p>MHA 为每个查询头配一组 K/V。MQA 的全部查询头共享一组 K/V。GQA 让若干查询头共享一组，共有 G 组。共享的是键和值，各头仍用自己的查询计算权重。</p>
-<p>推理时缓存旧位置的 K、V，L 层缓存字节数为 <code>2LB T G r × 每元素字节数</code>。32 层、批量 1、4096 个位置、8 组、头宽 128、每元素 2 字节，合计 512 MiB。若改为 32 组则为 2 GiB。减少组数节省缓存和读取带宽，查询依然要与可见历史计算匹配分数。</p>
-<h3>参数量、计算量和缓存要分开算</h3>
-<p>设头宽 r，查询头数 H，键值组数 G，d=Hr。忽略偏置和归一化，Q 和输出投影各为 d²，K 和 V 各为 dGr，单层权重共 <code>2d² + 2dGr + 3dm</code>。取标准多头 G=H 且 m=8d/3，约为 12d²。</p>
-<p>序列长度翻倍，参数量不变。一次全序列前向中，线性投影的计算约翻倍，全局注意力的位置对约变成四倍。增量解码时缓存长度翻倍，单个新查询读取的历史也约翻倍。这三类开销分别对应模型容量、长序列训练和逐词推理。</p>
-<p>至此，最初的两层分类器已经扩展成共享词表输出头的序列模型。输出端仍然通过交叉熵把误差传回每层。接下来要处理的是，长短不同的序列分批训练时，如何让这些梯度代表同一个目标。</p>
-<p><strong>检验理解</strong>：把同一条输入的最后一个词换掉，哪些输出应该变化？在关闭随机失活、使用严格因果掩码并保持位置不变时，前面各位置的分数应保持一致。若它们发生明显变化，先检查掩码方向、归一化轴和缓存位置。双向编码器允许读取后文，不能套用这个判断。</p><footer><a href="#read-01-08">← 网络结构与信息传递</a><a href="#read-01-03">训练优化与泛化诊断 →</a></footer></article>
+<p>扩展层给模型更多中间特征，非线性决定哪些特征被激活，收缩层将它们重新组合。去掉激活后两次仿射变换可以合并。FFN 的参数在位置之间共享，通常不在层与层之间共享。<strong>注意力混合位置，FFN 混合通道，残差把已有信息带到下一步。</strong></p>
+<h3>原始块与现代解码器为什么看起来不同</h3>
+<p>开篇的原始结构采用 Post-Norm，即先加残差，再过 LayerNorm。许多现代解码器采用 Pre-Norm，把归一化放进分支，主路径保留直接连接。下面是一种常见实现，省略偏置。</p>
+<pre><code class="language-text">u = RMSNorm₁(x)
+h = x + CausalAttention(u)
+v = RMSNorm₂(h)
+y = h + (SiLU(vWg) ⊙ vWu) Wd
+</code></pre>
+<p>这里有三个可以独立选择的设计。Pre-Norm 决定归一化放哪，RMSNorm 决定是否减均值以及如何缩放，SwiGLU 决定前馈层如何门控。现代模型的这些选择不能全部套回原始 Transformer。</p>
+<p>普通 FFN 用 <code>d → 4d → d</code>，共有 8d² 个矩阵权重。SwiGLU 的门分支和内容分支各用 d×m，再用 m×d 收缩，共 3dm 个权重。预算相同时 <code>m≈8d/3</code>。例如 d=3072 得到 m=8192，实际实现还会按硬件对齐或容量需求调整。</p>
+<h2 id="read-01-02-family">从原始 Transformer 到 BERT、GPT 和 T5</h2>
+<p>看一个模型的架构，先问它在预测时可以获得什么信息，再看训练目标要求它输出什么。</p>
+<table class="table-2">
+<thead>
+<tr>
+<th>架构与代表</th>
+<th>信息流与训练目标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>仅编码器 · BERT</td>
+<td>可见左右上下文。将部分词元遮盖或替换，在选中的位置恢复原词。原版还训练下一句预测。下游可用 CLS 做句子分类，也能对每个位置做序列标注</td>
+</tr>
+<tr>
+<td>仅解码器 · GPT</td>
+<td>保留因果自注意力与前馈层，去掉独立编码器和跨端交叉注意力。把提示和回答放在同一序列里，逐位置预测下一词</td>
+</tr>
+<tr>
+<td>编码器与解码器 · T5</td>
+<td>编码器双向读取输入，解码器以因果方式生成，并通过交叉注意力读取编码结果。预训练时可把连续片段替换为哨兵词元，再按顺序生成缺失片段</td>
+</tr>
+</tbody>
+</table>
+<p><strong>同一句话，监督方式不同。</strong> BERT 可从 “I [MASK] cats” 恢复 love，预测时看得到 cats。GPT 在读到 “I” 时预测 love，看不到 cats。原始翻译模型则既能读 “I”，又能读完整的“我爱猫”。这种可见范围的差异决定了训练数据怎样组织。</p>
+<p>BERT 的 [MASK] 是一个替换掉内容的输入词元，周围位置仍可以读取它。因果掩码直接禁止某些位置间的注意力连接。两者名字相似，作用在计算图的不同位置。</p>
+<h3>用 BERT-Base 反推约 1.1 亿参数</h3>
+<p>取常用英文未区分大小写版本的配置。词表 30522，位置表 512，句段类型 2，隐藏宽度 768，12 个头，每头 64 维，12 层，前馈宽度 3072。</p>
+<table class="table-2">
+<thead>
+<tr>
+<th>部件</th>
+<th>参数计算</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>三张嵌入表</td>
+<td>(30522 + 512 + 2) × 768 = 23835648</td>
+</tr>
+<tr>
+<td>一层注意力</td>
+<td>Q、K、V、输出四个投影，共 4×768² = 2359296 个矩阵权重</td>
+</tr>
+<tr>
+<td>一层前馈</td>
+<td>2×768×3072 = 4718592 个矩阵权重，约为该层注意力的两倍</td>
+</tr>
+<tr>
+<td>每层其余参数</td>
+<td>六个线性层的偏置合计 9d，两个 LayerNorm 的缩放和平移合计 4d，共 9984</td>
+</tr>
+<tr>
+<td>编码器主体</td>
+<td>12 × (2359296 + 4718592 + 9984) = 85054464</td>
+</tr>
+</tbody>
+</table>
+<p>再加嵌入后的 LayerNorm 和池化层，得到 <strong>109482240</strong> 个参数，未计单独的任务头。这里没有再乘一次 12 个头，因为 <code>12×64=768</code> 已包含所有头的宽度。把输入长度从 128 改到 512，只会查同一张表的更多行，已有模型的参数量不会变。</p>
+<h2 id="read-01-02-target">训练、生成与 KV Cache</h2>
+<p>回到翻译。训练时已知正确译文，用正确前缀作为解码器输入，称为 Teacher Forcing。输入是 <code>[BOS,I,love,cats]</code>，监督目标是 <code>[I,love,cats,EOS]</code>。同一层可以一次计算四行，因果掩码保证每行只使用推理时本来可用的目标信息。不同层之间仍需依次计算。</p>
+<p>每一行经词表投影得到原始分数。令 pᵢ 为给正确词元的概率，mᵢ 表示该位置是否计入训练，平均交叉熵为 <code>−Σ mᵢ log(pᵢ) / Σ mᵢ</code>。检查数据时要确认模型内部是否已经移动标签，防止外部再移一次。整批有效标签为零时应先修正数据或跳过该批。</p>
+<h3>生成时哪些结果可以复用</h3>
+<p>推理时只有源句和 BOS。编码器先算一次 M，解码器根据第一个位置的分数选出 I，再根据 BOS、I 选出 love，如此直到 EOS 或长度上限。选择最大分数称为贪心解码，也可以从概率分布采样。选择规则决定下一个输入，不能预先获得全部未来词元。</p>
+<p>假设现在要把 love 送入解码器。前两个位置受因果掩码保护，不会因 love 的到来而改变。每一层分别执行：</p>
+<ol>
+<li>用当前层的新输入计算 love 的 q、k、v。使用 RoPE 时，先按当前位置旋转 q 和 k。</li>
+<li>把新 k、v 追加到该层缓存。用新 q 与 BOS、I、love 的全部键匹配，再用权重汇总三个值。</li>
+<li>只把新位置的结果送到下一层。旧查询不会被新位置读取，所以一般不缓存历史 Q。翻译模型还可以分别复用各层从 M 投影出来的交叉注意力 K/V。</li>
+</ol>
+<p>仅解码器语言模型通常先并行处理整个提示，称为预填充 Prefill，然后每步追加一个位置，称为解码 Decode。长度为 T 时，完整自注意力有约 T² 个位置对。有缓存的新一步只需约 T 次位置匹配。<strong>连续生成多个词时仍要累加每一步的成本</strong>，缓存不会把整段生成变成常数时间。</p>
+<h3>MHA、GQA、MQA 到底省在哪里</h3>
+<p>假设有 H 个查询头、G 组键值头，每头宽度 r。MHA 取 G=H，GQA 让多个查询头共用一组键值，MQA 取 G=1。共享后每个查询头仍有自己的注意力分布。</p>
+<p>只算稠密层的自注意力缓存，字节数为 <code>2 × 层数 × 批量 × 已缓存长度 × G × r × 每元素字节数</code>。系数 2 对应 K 和 V。取 32 层、批量 1、长度 4096、32 个查询头、头宽 128、每元素 2 字节：</p>
+<table class="table-2">
+<thead>
+<tr>
+<th>模式</th>
+<th>每层的共享关系与全模型缓存</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MHA</td>
+<td>32 组，每头独用一组，共 2 GiB</td>
+</tr>
+<tr>
+<td>GQA</td>
+<td>8 组，每 4 个查询头共享一组，共 512 MiB</td>
+</tr>
+<tr>
+<td>MQA</td>
+<td>1 组，所有查询头共享，共 64 MiB</td>
+</tr>
+</tbody>
+</table>
+<p>若 d=Hr，Q 与输出投影各有 d² 个权重，K 与 V 各有 dGr 个。配合 SwiGLU，一层主要矩阵共有 <code>2d² + 2dGr + 3dm</code> 个参数。减少 G 只缩小其中一部分。缓存缩小四倍，不等于模型缩小四倍，也不等于生成加速四倍。</p>
+<p>FlashAttention 处理的是另一种成本。它分块计算注意力并在线更新归一化结果，减少显存读写，无需在显存中完整保存 T×T 权重矩阵。它可以与 KV Cache、GQA 配合使用，标准全局注意力的成对计算量仍随序列长度平方增长。</p>
+<h2 id="read-01-02-review">学完后，试着独立读一层网络</h2>
+<table class="table-2">
+<thead>
+<tr>
+<th>改动</th>
+<th>不运行模型也应能预判的结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>源句从 3 个词变成 5 个，目标输入仍为 4 个</td>
+<td>每头交叉注意力从 4×3 变成 4×5，输出仍有 4 行。解码器自注意力仍为 4×4</td>
+</tr>
+<tr>
+<td>训练时保留右移标签，去掉因果掩码</td>
+<td>第三行能读取第四行的正确答案，训练损失可能异常低，生成时却没有这条信息</td>
+</tr>
+<tr>
+<td>把目标端最后一个输入换掉</td>
+<td>固定源句、参数与位置，关闭随机失活。严格因果解码器的前面各行应保持不变，双向编码器没有这项保证</td>
+</tr>
+<tr>
+<td>开启缓存后，同一前缀的下一词分数明显改变</td>
+<td>先核对位置编号、缓存追加顺序和新查询的可见范围。相同精度下两种算法应在数值误差内一致</td>
+</tr>
+</tbody>
+</table>
+<p>读新的 Transformer 变体时，先找出每个子层的输入、可见范围和输出形状，再追踪训练目标与推理时可以复用的状态。这样就能分辨它改动的是模型学到的信息，还是计算这些信息的方式。</p><footer><a href="#read-01-08">← 网络结构与信息传递</a><a href="#read-01-03">训练优化与泛化诊断 →</a></footer></article>
 <article id="read-01-03" hidden><a href="#m01">← 01 深度学习基础</a><h1>训练优化与泛化诊断</h1><div class="contents"><a href="#read-01-03-data">训练前先设计验证方式</a><a href="#read-01-13">先确定一次更新代表多少数据</a><a href="#read-01-12">优化器如何决定方向与步长</a><a href="#read-01-03-general">训练损失与验证损失为什么分开</a><a href="#read-01-03-eval">怎样从指标定位训练问题</a><a href="#read-01-03-review">全章回顾：换一个任务，哪些部分需要改变</a></div>
 <p><strong>一条训练曲线背后有三个决定。</strong> 哪些样本共同贡献一次梯度，优化器如何把它转换成参数变化，验证指标能否反映真正关心的效果。沿着一次更新的顺序看，才能分清变化来自哪里。</p>
 <pre><code class="language-text">微批次前向 → 按有效标签计算损失 → 反传和累积
