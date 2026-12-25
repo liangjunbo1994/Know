@@ -1,6 +1,8 @@
 """Compile the Markdown syllabus into a standalone page."""
 from html import escape
 from pathlib import Path
+import json
+import shutil
 import re
 import sys
 import markdown
@@ -104,5 +106,14 @@ assert not set(re.findall(r'href="#([^"]+)"', page)).difference(re.findall(r' id
 if "--site" in sys.argv:
     output = root / "_site"
     output.mkdir(exist_ok=True)
+    jobs = root / "web/jobs"
+    snapshot = json.loads((jobs / "data.json").read_text(encoding="utf8"))
+    assert all(j["loc"].startswith("北京") and "后端" not in j["title"]
+               and j["kind"] in {"算法", "应用"} and j["cat"]
+               and len(j["skills"]) == len(set(j["skills"])) for j in snapshot["jobs"])
+    assert sum(snapshot["summary"][k] for k in ("民企", "国央企", "科研院所", "待核实")) == snapshot["total"]
+    (output / "jobs").mkdir(exist_ok=True)
+    for filename in ("index.html", "style.css", "app.js", "data.json"):
+        shutil.copyfile(jobs / filename, output / "jobs" / filename)
     (output / "index.html").write_text(page, encoding="utf8")
 print(f"{len(parts)} modules / {count} topics / {len(lessons)} articles; navigation checked")

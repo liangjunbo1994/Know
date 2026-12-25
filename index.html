@@ -103,9 +103,12 @@ article blockquote{border-left:3px solid var(--blue);margin:24px 0;padding-left:
 article footer{border-top:1px solid var(--line);margin-top:36px;padding-top:20px;display:flex;justify-content:space-between;gap:18px;font-size:15px}
 article footer a:last-child{text-align:right}
 @media(prefers-reduced-motion:no-preference){article{animation:appear .2s ease-out}}
+header a.joblink{font:14px system-ui;letter-spacing:0;color:var(--blue);white-space:nowrap}
+header a.joblink:before{display:none}
+@media(max-width:600px){header .wrap{gap:10px}header input{min-width:0;flex:1}header a.joblink{font-size:12px}}
 </style>
 <body id="top">
-<header><div class="wrap"><a href="#top">Know</a><small>算法学习手册</small>
+<header><div class="wrap"><a href="#top">Know</a><a class="joblink" href="jobs/">北京算法岗位 ↗</a>
 <input type="search" aria-label="搜索模块、专题或模型" placeholder="搜索专题或模型，如 GRPO"></div></header>
 <div class="cover">
 <svg viewBox="0 0 600 245" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="currentColor">

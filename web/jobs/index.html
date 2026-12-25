@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>北京算法岗位观察 · Know</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="../">Know</a><span>职位分析</span><a href="../">学习地图 ↗</a></div></header>
+<main class="wrap">
+<div class="heading"><div><small>BOSS 直聘 · 北京 · <time id="stamp"></time></small>
+<h1>北京算法岗位观察</h1></div>
+<button id="method">统计口径</button></div>
+<section class="overview">
+<div class="count"><span>北京职位样本</span><strong id="total">—</strong><p id="split"></p></div>
+<div class="matrix" aria-label="岗位样本分布" id="matrix"></div>
+</section>
+<p class="notice">互联网按招聘页行业标签统计，可与民企、国央企重合。所有制只计有依据的岗位，未知项单列。样本含实习和校招，未核验当前在招状态。</p>
+<section class="tools" aria-label="岗位筛选">
+<div class="scope"><button id="core" aria-pressed="true">核心算法</button><button id="wide" aria-pressed="false">含应用研发</button></div>
+<select id="owner" aria-label="单位性质"></select><select id="sector" aria-label="行业"></select>
+<select id="edu" aria-label="学历"></select><select id="exp" aria-label="经验"></select>
+<input type="search" id="query" placeholder="搜索岗位、公司或地点" aria-label="搜索岗位、公司或地点">
+<button id="reset">重置</button>
+</section>
+<div id="active"></div>
+<section class="charts">
+<div><div class="line"><h2>算法方向</h2><span id="base"></span></div>
+<p>按主要职责归入一个方向，点击查看该方向的技能和岗位。</p><div id="directions"></div></div>
+<div><div class="line"><h2>技能提及频次</h2><select id="mode" aria-label="技能类别"><option>技术与方法</option><option>语言与工具</option><option>全部标签</option></select></div>
+<p id="skillNote"></p><div id="skills"></div><button id="more"></button></div>
+</section>
+<section id="list"><div class="line"><h2>岗位明细 <span id="matches" aria-live="polite"></span></h2><select id="order" aria-label="岗位排序"><option>按算法方向</option><option>按公司名称</option></select></div>
+<p>职位链接打开来源列表，岗位可能已更新。单位性质带下划线时可查看公开依据。</p>
+<div id="jobs"></div><div id="pages"></div></section>
+<details id="notes"><summary>数据来源与分类方法</summary>
+<p>数据来自 2026 年 12 月 25 日整理的 BOSS 直聘 26 个公开列表页。按公司展示名、职位名和页面地点合并重复记录。377 条中有 1 条在摘要明确写明工作地为郑州，已剔除。多地可选且包含北京的保留。样本曾定向补搜大模型，方向占比不能外推至全北京。</p>
+<p>按职位名和截断的职责摘要人工归类。模型研发、算法优化、训练数据研究、挖掘建模及智能体核心能力计为核心算法。可选加入主要做智能体或大模型应用的研发岗。后端、全栈、纯平台、测试、运维和证据不足的岗位只计入北京样本总览。</p>
+<p>交叉岗位按主要任务归类。例如自动驾驶数据挖掘归数据挖掘，自动驾驶感知和决策归自动驾驶，机器人视觉导航与视觉语言动作控制归具身智能，通用视觉与语音归深度学习。大模型包含语言及多模态基础模型，智能体侧重规划、执行与协作。</p>
+<p>行业按同一公司展示名匹配 BOSS 直聘公开行业标签，只有“互联网”计入互联网，不含互联网金融等相邻分类。所有制参考民企榜单、年报、国资部门和企业公开资料，按招聘品牌及所属集团归类，不能确定实际签约主体。科研院所单列。待核实不等于民营或非互联网。</p>
+<p>技术词来自标题和可见摘要，同一岗位同一技能只计一次。视觉含图像、检测和 OCR，多模态含 VLM、VLA，微调含 SFT 和 LoRA，数据构建含采集、合成和标注。默认隐藏大模型、智能体等方向词，可切换到全部标签。摘要不完整，提及不代表必需，未提及也不表示不要求。</p>
+</details>
+<footer>Know　 /　 北京职位样本<a href="#top">回到顶部 ↑</a></footer>
+</main>
+</body></html>

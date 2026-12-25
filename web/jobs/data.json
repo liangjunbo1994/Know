@@ -1,0 +1,3920 @@
+{
+  "date": "2026-12-25",
+  "total": 376,
+  "summary": {
+    "待核实": 260,
+    "互联网": 121,
+    "行业待核实": 55,
+    "民企": 94,
+    "国央企": 16,
+    "科研院所": 6
+  },
+  "sources": [
+    "https://m.sme-gov.cn/beijing/news/80741.html",
+    "https://www.euobiz.cn/business/beijing-top100-private-company-list-2025.html",
+    "https://finance.sina.com.cn/zt_d/subject-1756377102/?ver=cj",
+    "https://fgw.sz.gov.cn/ztzl/qtztzl/szscjmyjjfzzhfwpt/mqfc/myqyfzdt/content/post_12354447.html",
+    "https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpInfo/stockid/688688.phtml",
+    "https://wap.sasac.gov.cn/n2588035/n2588325/n2588350/c35403693/content.html",
+    "https://m.zhipin.com/companys/ddf6fb93d916658703Zz09q8GVE~.html",
+    "https://www.chinatelecom.com.cn/ct/news/jtxw/170077.html",
+    "https://career.muc.edu.cn/front/zpxx.jspa?channelId=764&tid=30622",
+    "https://www.gientech.com/company.html",
+    "https://www.powerbeijing.com/resourc_s50.html",
+    "https://www.dfmc.com.cn/dfmc/gywm/qygk/qyjs/index.html",
+    "https://gzw.beijing.gov.cn/yggq/jgqy/201812/t20181220_9806.html",
+    "https://static.cninfo.com.cn/finalpage/2026-04-25/1225179292.PDF#page=63",
+    "https://www.cecloud.com/about.html",
+    "https://b2b.aspirecn.com/jieshao.jhtml",
+    "https://pdf.dfcfw.com/pdf/H2_AN202406281637034604_1.pdf?1719612414000.pdf=#page=178",
+    "https://cdbsfund.com/main/aboutus/profile/index.html",
+    "https://disc.static.szse.cn/disc/disk03/finalpage/2026-04-27/8a9f5ea0-0d7d-458b-9a49-4ddc5cd8a54b.PDF#page=106",
+    "https://www.ncse.com.cn/%E5%8D%95%E4%BD%8D%E6%A6%82%E5%86%B5/%E5%85%AD%E6%89%80%E7%AE%80%E4%BB%8B",
+    "https://smeei.cug.edu.cn/__local/8/42/27/B96C5D7448E2A2C8FEBC7BCA987_42CE152F_3801E.pdf#page=1",
+    "https://fgw.sz.gov.cn/ztzl/qtztzl/szscjmyjjfzzhfwpt/mqfc/myqyfzdt/content/post_12643772.html",
+    "https://static.cninfo.com.cn/finalpage/2026-04-24/1225166858.PDF#page=87",
+    "https://static.cninfo.com.cn/finalpage/2026-04-25/1225186431.PDF#page=111"
+  ],
+  "jobs": [
+    {
+      "title": "AI 人工智能应用开发工程师",
+      "company": "西思艾",
+      "loc": "北京海淀区中关村",
+      "pay": "25-35K",
+      "exp": "1-3年",
+      "edu": "硕士",
+      "kind": "应用",
+      "cat": "大模型",
+      "industry": "计算机软件",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "检索与搜索",
+        "RAG",
+        "Python",
+        "LangChain"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/4bf879c1368205460nB_39q7Fg~~/"
+    },
+    {
+      "title": "AI Agent 开发工程师",
+      "company": "Olares",
+      "loc": "北京海淀区苏州街",
+      "pay": "30-50K·13薪",
+      "exp": "3-5年",
+      "edu": "本科",
+      "kind": "应用",
+      "cat": "智能体",
+      "industry": "互联网",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "智能体"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/4bf879c1368205460nB_39q7Fg~~/"
+    },
+    {
+      "title": "AI Agent 开发工程师",
+      "company": "四海速通",
+      "loc": "北京顺义区石园",
+      "pay": "100-200元/天",
+      "exp": "未列明",
+      "edu": "本科",
+      "kind": "应用",
+      "cat": "智能体",
+      "industry": "咨询",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "智能体",
+        "LangGraph"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/4bf879c1368205460nB_39q7Fg~~/"
+    },
+    {
+      "title": "AI Agent 应用开发工程师",
+      "company": "上海珅玟信息有限公司",
+      "loc": "北京海淀区上地",
+      "pay": "20-23K",
+      "exp": "3-5年",
+      "edu": "本科",
+      "kind": "应用",
+      "cat": "智能体",
+      "industry": "互联网",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "智能体"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/4bf879c1368205460nB_39q7Fg~~/"
+    },
+    {
+      "title": "AI Agent开发工程师",
+      "company": "东易日盛科技",
+      "loc": "北京朝阳区酒仙桥",
+      "pay": "20-40K",
+      "exp": "3-5年",
+      "edu": "本科",
+      "kind": "应用",
+      "cat": "智能体",
+      "industry": "装修装饰",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "智能体",
+        "LangChain"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/4bf879c1368205460nB_39q7Fg~~/"
+    },
+    {
+      "title": "AI Agent开发工程师",
+      "company": "多乐游戏",
+      "loc": "北京海淀区苏州街",
+      "pay": "22-30K·13薪",
+      "exp": "在校/应届",
+      "edu": "本科",
+      "kind": "应用",
+      "cat": "智能体",
+      "industry": "游戏",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "智能体"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/4bf879c1368205460nB_39q7Fg~~/"
+    },
+    {
+      "title": "AI Agent开发工程师",
+      "company": "万德一博科技",
+      "loc": "北京海淀区苏州桥",
+      "pay": "15-30K·13薪",
+      "exp": "3-5年",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "智能体",
+      "industry": "人工智能",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "智能体",
+        "Python",
+        "规划决策"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/4bf879c1368205460nB_39q7Fg~~/"
+    },
+    {
+      "title": "AI Agent应用开发工程师",
+      "company": "思灵机器人",
+      "loc": "北京海淀区东小口",
+      "pay": "40-50K",
+      "exp": "3-5年",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "智能体",
+      "industry": "智能硬件",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "智能体",
+        "多模态",
+        "规划决策"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/4bf879c1368205460nB_39q7Fg~~/"
+    },
+    {
+      "title": "AI Agent 开发工程师",
+      "company": "360集团",
+      "loc": "北京",
+      "pay": "35-55K·15薪",
+      "exp": "5-10年",
+      "edu": "本科",
+      "kind": "应用",
+      "cat": "智能体",
+      "industry": "互联网",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "智能体",
+        "MCP"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/4bf879c1368205460nB_39q7Fg~~/"
+    },
+    {
+      "title": "AI Agent 开发工程师",
+      "company": "新意互动",
+      "loc": "北京朝阳区高碑店",
+      "pay": "15-20K",
+      "exp": "3-5年",
+      "edu": "硕士",
+      "kind": "应用",
+      "cat": "智能体",
+      "industry": "广告营销",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "智能体"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/4bf879c1368205460nB_39q7Fg~~/"
+    },
+    {
+      "title": "AI Agent开发工程师",
+      "company": "智慧星光",
+      "loc": "北京海淀区苏州桥",
+      "pay": "13-18K",
+      "exp": "1-3年",
+      "edu": "本科",
+      "kind": "应用",
+      "cat": "智能体",
+      "industry": "互联网",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "智能体"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/4bf879c1368205460nB_39q7Fg~~/"
+    },
+    {
+      "title": "AI Agent 开发工程师",
+      "company": "众智诚坚",
+      "loc": "北京",
+      "pay": "25-50K",
+      "exp": "经验不限",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "智能体",
+      "industry": "游戏",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "智能体"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/c331d2bd271a8fdf1HB629i1GA~~/"
+    },
+    {
+      "title": "AI 技术开发工程师",
+      "company": "高科智链",
+      "loc": "北京",
+      "pay": "25-35K",
+      "exp": "5-10年",
+      "edu": "本科",
+      "kind": "应用",
+      "cat": "智能体",
+      "industry": "互联网",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "智能体",
+        "RAG",
+        "工具调用"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/c331d2bd271a8fdf1HB629i1GA~~/"
+    },
+    {
+      "title": "AI Agent开发工程师",
+      "company": "中电金信软件有限公司",
+      "loc": "北京朝阳区建国门",
+      "pay": "11-17K",
+      "exp": "3-5年",
+      "edu": "本科",
+      "kind": "应用",
+      "cat": "智能体",
+      "industry": "计算机软件",
+      "own": "国央企",
+      "ref": 10,
+      "skills": [
+        "智能体",
+        "LangChain"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/c331d2bd271a8fdf1HB629i1GA~~/"
+    },
+    {
+      "title": "AI Agent开发工程师",
+      "company": "中科创达",
+      "loc": "北京海淀区西北旺",
+      "pay": "16-21K",
+      "exp": "5-10年",
+      "edu": "本科",
+      "kind": "应用",
+      "cat": "智能体",
+      "industry": "计算机软件",
+      "own": "民企",
+      "ref": 1,
+      "skills": [
+        "智能体",
+        "评测与评估"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/c331d2bd271a8fdf1HB629i1GA~~/"
+    },
+    {
+      "title": "AI Agent开发工程师",
+      "company": "啄木鸟云健康",
+      "loc": "北京朝阳区朝外",
+      "pay": "15-30K",
+      "exp": "5-10年",
+      "edu": "本科",
+      "kind": "应用",
+      "cat": "智能体",
+      "industry": "医疗健康",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "智能体",
+        "LangChain"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/c331d2bd271a8fdf1HB629i1GA~~/"
+    },
+    {
+      "title": "AI Agent开发工程师",
+      "company": "纷享销客",
+      "loc": "北京海淀区双榆树",
+      "pay": "25-45K·14薪",
+      "exp": "5-10年",
+      "edu": "本科",
+      "kind": "应用",
+      "cat": "智能体",
+      "industry": "互联网",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "智能体"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/c331d2bd271a8fdf1HB629i1GA~~/"
+    },
+    {
+      "title": "AI 大模型算法工程师",
+      "company": "米可世界",
+      "loc": "北京朝阳区三元桥",
+      "pay": "35-65K·15薪",
+      "exp": "5-10年",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "大模型",
+      "industry": "互联网",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "智能体",
+        "推荐与排序"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/c7dd47283db09fdf0nB729q4GA~~/"
+    },
+    {
+      "title": "AI Agent算法工程师（多模态大模型）",
+      "company": "斯睿特",
+      "loc": "北京海淀区苏州桥",
+      "pay": "15-30K",
+      "exp": "1-3年",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "智能体",
+      "industry": "人工智能",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "智能体",
+        "多模态",
+        "RAG",
+        "微调"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/c7dd47283db09fdf0nB729q4GA~~/"
+    },
+    {
+      "title": "AI infra-大模型agent开发工程师-北京",
+      "company": "思朗科技",
+      "loc": "北京",
+      "pay": "25-50K·15薪",
+      "exp": "经验不限",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "智能体",
+      "industry": "半导体/芯片",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "智能体",
+        "工具调用",
+        "规划决策"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/c7dd47283db09fdf0nB729q4GA~~/"
+    },
+    {
+      "title": "AI 算法工程师小组负责人（大模型方向）",
+      "company": "中安启成科技有限公司",
+      "loc": "北京通州区马驹桥",
+      "pay": "30-45K·13薪",
+      "exp": "3-5年",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "大模型",
+      "industry": "人工智能",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "智能体"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/c7dd47283db09fdf0nB729q4GA~~/"
+    },
+    {
+      "title": "AI 大模型应用开发工程师",
+      "company": "洋葱学园",
+      "loc": "北京朝阳区望京",
+      "pay": "15-25K·13薪",
+      "exp": "1-3年",
+      "edu": "本科",
+      "kind": "应用",
+      "cat": "大模型",
+      "industry": "互联网",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/c7dd47283db09fdf0nB729q4GA~~/"
+    },
+    {
+      "title": "AI大模型算法工程师",
+      "company": "算秩未来(上海)",
+      "loc": "北京海淀区学院路",
+      "pay": "40-70K·15薪",
+      "exp": "经验不限",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "大模型",
+      "industry": "人工智能",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "智能体",
+        "推理",
+        "模型训练"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/c7dd47283db09fdf0nB729q4GA~~/"
+    },
+    {
+      "title": "AI模型工程师",
+      "company": "心影随形",
+      "loc": "北京海淀区学院路",
+      "pay": "25-50K·14薪",
+      "exp": "1-3年",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "大模型",
+      "industry": "人工智能",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "多模态",
+        "视觉",
+        "强化学习",
+        "MoE"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/c7dd47283db09fdf0nB729q4GA~~/"
+    },
+    {
+      "title": "AI 高级开发工程师（NLP / 大模型应用）",
+      "company": "法本",
+      "loc": "北京海淀区学院路",
+      "pay": "20-30K",
+      "exp": "5-10年",
+      "edu": "本科",
+      "kind": "应用",
+      "cat": "大模型",
+      "industry": "计算机软件",
+      "own": "民企",
+      "ref": 23,
+      "skills": [
+        "大模型",
+        "自然语言处理"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/c7dd47283db09fdf0nB729q4GA~~/"
+    },
+    {
+      "title": "AI模型部署工程师",
+      "company": "京东物流",
+      "loc": "北京",
+      "pay": "25-40K·16薪",
+      "exp": "3-5年",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "大模型",
+      "industry": "快递",
+      "own": "民企",
+      "ref": 1,
+      "skills": [
+        "大模型",
+        "多模态",
+        "视觉",
+        "部署",
+        "Python",
+        "C++",
+        "Java",
+        "模型优化"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/c7dd47283db09fdf0nB729q4GA~~/"
+    },
+    {
+      "title": "AI 算法工程师（大模型 / 语音智能方向）",
+      "company": "深绎未来",
+      "loc": "北京石景山区苹果园",
+      "pay": "18-25K",
+      "exp": "在校/应届",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "大模型",
+      "industry": "人工智能",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "智能体",
+        "语音处理"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/c7dd47283db09fdf0nB729q4GA~~/"
+    },
+    {
+      "title": "AI 研发工程师（大模型应用 / Agent 方向）",
+      "company": "厚泽金融",
+      "loc": "北京朝阳区小关",
+      "pay": "18-25K",
+      "exp": "3-5年",
+      "edu": "本科",
+      "kind": "应用",
+      "cat": "智能体",
+      "industry": "互联网金融",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "智能体"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/c7dd47283db09fdf0nB729q4GA~~/"
+    },
+    {
+      "title": "AI大模型算法工程师",
+      "company": "奇妙王国",
+      "loc": "北京朝阳区望京",
+      "pay": "40-70K·13薪",
+      "exp": "3-5年",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "大模型",
+      "industry": "互联网",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "模型优化"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/c7dd47283db09fdf0nB729q4GA~~/"
+    },
+    {
+      "title": "大模型算法开发工程师（北京）东风研发总院",
+      "company": "东风汽车",
+      "loc": "北京海淀区苏州桥",
+      "pay": "25-50K",
+      "exp": "5-10年",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "大模型",
+      "industry": "汽车研发/制造",
+      "own": "国央企",
+      "ref": 12,
+      "skills": [
+        "大模型",
+        "多模态",
+        "微调",
+        "数据构建"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/d041d08f04bf7d8f0nB72d61EA~~/"
+    },
+    {
+      "title": "大模型算法工程师(l联网检索)(J10321)",
+      "company": "万联智链",
+      "loc": "北京朝阳区望京",
+      "pay": "35-60K",
+      "exp": "5-10年",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "检索与知识图谱",
+      "industry": "互联网",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "检索与搜索"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/d041d08f04bf7d8f0nB72d61EA~~/"
+    },
+    {
+      "title": "DataAgent研发工程师",
+      "company": "易车",
+      "loc": "北京海淀区中关村",
+      "pay": "20-40K·13薪",
+      "exp": "3-5年",
+      "edu": "本科",
+      "kind": "应用",
+      "cat": "智能体",
+      "industry": "互联网",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "智能体",
+        "多智能体"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/d041d08f04bf7d8f0nB72d61EA~~/"
+    },
+    {
+      "title": "算法研发工程师",
+      "company": "长安通信",
+      "loc": "北京",
+      "pay": "25-40K",
+      "exp": "3-5年",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "大模型",
+      "industry": "待核实",
+      "own": "国央企",
+      "ref": 21,
+      "skills": [
+        "大模型"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/d041d08f04bf7d8f0nB72d61EA~~/"
+    },
+    {
+      "title": "AGENT研发工程师",
+      "company": "凌云光子",
+      "loc": "北京海淀区西北旺",
+      "pay": "20-35K·14薪",
+      "exp": "3-5年",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "智能体",
+      "industry": "待核实",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "智能体",
+        "评测与评估"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/d041d08f04bf7d8f0nB72d61EA~~/"
+    },
+    {
+      "title": "AI智能体研发工程师",
+      "company": "东方国信",
+      "loc": "北京朝阳区望京",
+      "pay": "18-28K",
+      "exp": "3-5年",
+      "edu": "本科",
+      "kind": "应用",
+      "cat": "智能体",
+      "industry": "计算机软件",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "智能体",
+        "模型优化"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/d041d08f04bf7d8f0nB72d61EA~~/"
+    },
+    {
+      "title": "研发工程师（Agent 方向）",
+      "company": "测测",
+      "loc": "北京",
+      "pay": "25-45K",
+      "exp": "3-5年",
+      "edu": "本科",
+      "kind": "应用",
+      "cat": "智能体",
+      "industry": "待核实",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "智能体"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/d041d08f04bf7d8f0nB72d61EA~~/"
+    },
+    {
+      "title": "Agent研发工程师（金融投研方向）",
+      "company": "上海阶跃星辰智能科技",
+      "loc": "北京海淀区苏州桥",
+      "pay": "35-65K·16薪",
+      "exp": "5-10年",
+      "edu": "本科",
+      "kind": "应用",
+      "cat": "智能体",
+      "industry": "人工智能",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "智能体",
+        "检索与搜索",
+        "推理"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/d041d08f04bf7d8f0nB72d61EA~~/"
+    },
+    {
+      "title": "气象智能体研发工程师 / 专家",
+      "company": "弘象科技",
+      "loc": "北京海淀区四季青",
+      "pay": "20-35K",
+      "exp": "3-5年",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "智能体",
+      "industry": "待核实",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "智能体",
+        "推理",
+        "工具调用"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/d041d08f04bf7d8f0nB72d61EA~~/"
+    },
+    {
+      "title": "大模型RAG搜索研发工程师-至知研究院",
+      "company": "至知科技",
+      "loc": "北京海淀区学院路",
+      "pay": "60-90K·13薪",
+      "exp": "经验不限",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "检索与知识图谱",
+      "industry": "待核实",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "智能体",
+        "推荐与排序",
+        "检索与搜索",
+        "RAG"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/d041d08f04bf7d8f0nB72d61EA~~/"
+    },
+    {
+      "title": "AI算法工程师 (知识图谱与RAG方向)",
+      "company": "北京一起成行科技",
+      "loc": "北京",
+      "pay": "80-100K·14薪",
+      "exp": "3-5年",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "检索与知识图谱",
+      "industry": "互联网",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "RAG",
+        "知识图谱"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/850a8f227783a6f40nB739q8Eg~~/"
+    },
+    {
+      "title": "NLP算法工程师（知识图谱构建方向）",
+      "company": "北京万联易达科技集团",
+      "loc": "北京朝阳区望京",
+      "pay": "30-60K·13薪",
+      "exp": "5-10年",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "检索与知识图谱",
+      "industry": "互联网",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "自然语言处理",
+        "知识图谱"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/850a8f227783a6f40nB739q8Eg~~/"
+    },
+    {
+      "title": "教育AI算法工程师（知识图谱 / RAG / Agent",
+      "company": "北京华智创科科技",
+      "loc": "北京通州区马驹桥",
+      "pay": "17-30K",
+      "exp": "3-5年",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "检索与知识图谱",
+      "industry": "待核实",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "智能体",
+        "RAG",
+        "知识图谱"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/850a8f227783a6f40nB739q8Eg~~/"
+    },
+    {
+      "title": "知识图谱工程师",
+      "company": "北京四方小仓",
+      "loc": "北京海淀区新街口",
+      "pay": "25-35K·14薪",
+      "exp": "5-10年",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "检索与知识图谱",
+      "industry": "待核实",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "知识图谱"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/850a8f227783a6f40nB739q8Eg~~/"
+    },
+    {
+      "title": "AI Agent研发工程师-AI搜索-杭州/北京上海",
+      "company": "阿里云",
+      "loc": "北京朝阳区望京",
+      "pay": "70-100K·16薪",
+      "exp": "5-10年",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "智能体",
+      "industry": "互联网",
+      "own": "民企",
+      "ref": 3,
+      "skills": [
+        "智能体",
+        "检索与搜索"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/850a8f227783a6f40nB739q8Eg~~/"
+    },
+    {
+      "title": "RAG 研发工程师",
+      "company": "禅境股份",
+      "loc": "北京海淀区五道口",
+      "pay": "30-40K·13薪",
+      "exp": "3-5年",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "检索与知识图谱",
+      "industry": "待核实",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "智能体",
+        "检索与搜索",
+        "RAG",
+        "部署"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/850a8f227783a6f40nB739q8Eg~~/"
+    },
+    {
+      "title": "大模型算法研发工程师",
+      "company": "安顿健康科技有限公司",
+      "loc": "北京朝阳区CBD",
+      "pay": "40-60K",
+      "exp": "5-10年",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "大模型",
+      "industry": "待核实",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "分布式",
+        "大模型",
+        "预训练",
+        "模型训练"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/850a8f227783a6f40nB739q8Eg~~/"
+    },
+    {
+      "title": "〖月薪25k+〗Agent研发工程师",
+      "company": "传智教育",
+      "loc": "北京昌平区西三旗",
+      "pay": "25-30K",
+      "exp": "3-5年",
+      "edu": "本科",
+      "kind": "应用",
+      "cat": "智能体",
+      "industry": "待核实",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "智能体"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/850a8f227783a6f40nB739q8Eg~~/"
+    },
+    {
+      "title": "知识平台算法工程师",
+      "company": "百度",
+      "loc": "北京海淀区西北旺",
+      "pay": "20-40K",
+      "exp": "5-10年",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "检索与知识图谱",
+      "industry": "互联网",
+      "own": "民企",
+      "ref": 1,
+      "skills": [
+        "检索与搜索",
+        "RAG"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/850a8f227783a6f40nB739q8Eg~~/"
+    },
+    {
+      "title": "AI技术研发工程师",
+      "company": "联通数字科技有限公司",
+      "loc": "北京东城区东单",
+      "pay": "25-35K",
+      "exp": "3-5年",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "深度学习",
+      "industry": "待核实",
+      "own": "国央企",
+      "ref": 9,
+      "skills": [
+        "自然语言处理",
+        "检索与搜索",
+        "RAG"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/850a8f227783a6f40nB739q8Eg~~/"
+    },
+    {
+      "title": "ai agent研发工程师",
+      "company": "北京焱法科技有限公司",
+      "loc": "北京东城区广渠门",
+      "pay": "25-40K",
+      "exp": "3-5年",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "智能体",
+      "industry": "待核实",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "智能体"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/850a8f227783a6f40nB739q8Eg~~/"
+    },
+    {
+      "title": "智能体开发工程师",
+      "company": "康龙化成",
+      "loc": "北京大兴区亦庄",
+      "pay": "10-15K",
+      "exp": "1-3年",
+      "edu": "本科",
+      "kind": "应用",
+      "cat": "智能体",
+      "industry": "待核实",
+      "own": "民企",
+      "ref": 2,
+      "skills": [
+        "大模型",
+        "智能体",
+        "工具调用",
+        "提示词"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/83120f79765f0de91HV-0ti7/"
+    },
+    {
+      "title": "智能体开发工程师",
+      "company": "联想利泰",
+      "loc": "北京海淀区上地",
+      "pay": "12-23K",
+      "exp": "3-5年",
+      "edu": "本科",
+      "kind": "应用",
+      "cat": "智能体",
+      "industry": "互联网",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "智能体"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/83120f79765f0de91HV-0ti7/"
+    },
+    {
+      "title": "智能体开发工程师",
+      "company": "路特",
+      "loc": "北京海淀区苏州桥",
+      "pay": "35-65K·15薪",
+      "exp": "经验不限",
+      "edu": "本科",
+      "kind": "应用",
+      "cat": "智能体",
+      "industry": "电子商务",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "智能体"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/83120f79765f0de91HV-0ti7/"
+    },
+    {
+      "title": "智能体开发工程师",
+      "company": "杭州和利时",
+      "loc": "北京大兴区亦庄",
+      "pay": "15-25K·14薪",
+      "exp": "3-5年",
+      "edu": "硕士",
+      "kind": "应用",
+      "cat": "智能体",
+      "industry": "待核实",
+      "own": "民企",
+      "ref": 2,
+      "skills": [
+        "智能体",
+        "推理"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/83120f79765f0de91HV-0ti7/"
+    },
+    {
+      "title": "智能体编排开发工程师",
+      "company": "电子六所",
+      "loc": "北京海淀区学院路",
+      "pay": "35-45K",
+      "exp": "经验不限",
+      "edu": "硕士",
+      "kind": "应用",
+      "cat": "智能体",
+      "industry": "待核实",
+      "own": "科研院所",
+      "ref": 20,
+      "skills": [
+        "智能体",
+        "推理",
+        "多智能体",
+        "规划决策"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/83120f79765f0de91HV-0ti7/"
+    },
+    {
+      "title": "AI智能体开发工程师",
+      "company": "朗新天霁",
+      "loc": "北京海淀区上地",
+      "pay": "9-14K",
+      "exp": "1年以内",
+      "edu": "本科",
+      "kind": "应用",
+      "cat": "智能体",
+      "industry": "待核实",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "智能体",
+        "推荐与排序"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/83120f79765f0de91HV-0ti7/"
+    },
+    {
+      "title": "AI智能体开发工程师",
+      "company": "水木东方医用机器人技术创新中心",
+      "loc": "北京海淀区西三旗",
+      "pay": "30-50K·14薪",
+      "exp": "5-10年",
+      "edu": "硕士",
+      "kind": "应用",
+      "cat": "智能体",
+      "industry": "待核实",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "智能体"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/83120f79765f0de91HV-0ti7/"
+    },
+    {
+      "title": "智能体开发工程师",
+      "company": "北京清大科越股份...",
+      "loc": "北京朝阳区望京",
+      "pay": "13-20K",
+      "exp": "3-5年",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "智能体",
+      "industry": "计算机软件",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "智能体",
+        "微调",
+        "部署"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/83120f79765f0de91HV-0ti7/"
+    },
+    {
+      "title": "智能体开发工程师",
+      "company": "云动辰宇",
+      "loc": "北京朝阳区三元桥",
+      "pay": "10-14K",
+      "exp": "3-5年",
+      "edu": "本科",
+      "kind": "应用",
+      "cat": "智能体",
+      "industry": "待核实",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "智能体",
+        "数据分析",
+        "数据构建"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/83120f79765f0de91HV-0ti7/"
+    },
+    {
+      "title": "ai智能体开发工程师",
+      "company": "滴滴",
+      "loc": "北京海淀区回龙观",
+      "pay": "45-65K·15薪",
+      "exp": "5-10年",
+      "edu": "本科",
+      "kind": "应用",
+      "cat": "智能体",
+      "industry": "互联网",
+      "own": "民企",
+      "ref": 1,
+      "skills": [
+        "智能体"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/83120f79765f0de91HV-0ti7/"
+    },
+    {
+      "title": "智能体应用开发工程师",
+      "company": "数坤网络科技股份...",
+      "loc": "北京朝阳区亚运村",
+      "pay": "20-40K·14薪",
+      "exp": "经验不限",
+      "edu": "本科",
+      "kind": "应用",
+      "cat": "智能体",
+      "industry": "医疗健康",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "智能体",
+        "部署"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/83120f79765f0de91HV-0ti7/"
+    },
+    {
+      "title": "智能体应用开发工程师",
+      "company": "中数睿智",
+      "loc": "北京海淀区学院路",
+      "pay": "20-40K",
+      "exp": "3-5年",
+      "edu": "本科",
+      "kind": "应用",
+      "cat": "智能体",
+      "industry": "待核实",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "智能体"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/83120f79765f0de91HV-0ti7/"
+    },
+    {
+      "title": "AI工程师（智能体开发）",
+      "company": "方天科技股份有限公司",
+      "loc": "北京昌平区北七家",
+      "pay": "13-20K",
+      "exp": "1-3年",
+      "edu": "本科",
+      "kind": "应用",
+      "cat": "智能体",
+      "industry": "待核实",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "智能体",
+        "Python",
+        "LangChain",
+        "LangGraph"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/83120f79765f0de91HV-0ti7/"
+    },
+    {
+      "title": "智能体研发工程师（Agent开发）",
+      "company": "蚂蚁集团",
+      "loc": "北京海淀区万柳",
+      "pay": "40-70K·15薪",
+      "exp": "3-5年",
+      "edu": "本科",
+      "kind": "应用",
+      "cat": "智能体",
+      "industry": "互联网",
+      "own": "民企",
+      "ref": 5,
+      "skills": [
+        "智能体",
+        "多智能体"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/83120f79765f0de91HV-0ti7/"
+    },
+    {
+      "title": "AI算法开发工程师",
+      "company": "经纬恒润",
+      "loc": "北京朝阳区将台路",
+      "pay": "11-20K",
+      "exp": "在校/应届",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "深度学习",
+      "industry": "电子/硬件开发",
+      "own": "民企",
+      "ref": 24,
+      "skills": [
+        "视觉"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/434d5d2cab9cb59d0nB_39q6Eg~~/"
+    },
+    {
+      "title": "AI算法/软件开发工程师",
+      "company": "上海华为技术有限公司",
+      "loc": "北京海淀区西北旺",
+      "pay": "20-21K",
+      "exp": "在校/应届",
+      "edu": "学历不限",
+      "kind": "算法",
+      "cat": "大模型",
+      "industry": "互联网",
+      "own": "民企",
+      "ref": 4,
+      "skills": [
+        "智能体",
+        "模型训练",
+        "模型优化"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/434d5d2cab9cb59d0nB_39q6Eg~~/"
+    },
+    {
+      "title": "工业AI算法与大模型应用开发工程师",
+      "company": "航天智控",
+      "loc": "北京",
+      "pay": "15-30K",
+      "exp": "经验不限",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "深度学习",
+      "industry": "仪器仪表",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "预测",
+        "评测与评估"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/434d5d2cab9cb59d0nB_39q6Eg~~/"
+    },
+    {
+      "title": "电池安全开发工程师-大数据预警及AI算法",
+      "company": "北汽研究总院",
+      "loc": "北京大兴区亦庄",
+      "pay": "12-24K·15薪",
+      "exp": "经验不限",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "数据挖掘",
+      "industry": "汽车研发/制造",
+      "own": "国央企",
+      "ref": 13,
+      "skills": [
+        "数据分析"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/434d5d2cab9cb59d0nB_39q6Eg~~/"
+    },
+    {
+      "title": "AI搜&Agent开发算法工程师",
+      "company": "美团",
+      "loc": "北京朝阳区望京",
+      "pay": "30-60K·15薪",
+      "exp": "3-5年",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "智能体",
+      "industry": "互联网",
+      "own": "民企",
+      "ref": 1,
+      "skills": [
+        "智能体",
+        "工具调用"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/434d5d2cab9cb59d0nB_39q6Eg~~/"
+    },
+    {
+      "title": "视觉（CV）算法工程师体育AI系统开发",
+      "company": "安达斯集团",
+      "loc": "北京朝阳区高碑店",
+      "pay": "30000-50000元/月",
+      "exp": "经验不限",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "深度学习",
+      "industry": "社交网络与媒体",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "视觉"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/434d5d2cab9cb59d0nB_39q6Eg~~/"
+    },
+    {
+      "title": "数据算法工程师",
+      "company": "滴滴",
+      "loc": "北京海淀区西北旺",
+      "pay": "25-50K·15薪",
+      "exp": "1-3年",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "数据挖掘",
+      "industry": "互联网",
+      "own": "民企",
+      "ref": 1,
+      "skills": [
+        "数据挖掘",
+        "数据清洗",
+        "数据构建",
+        "自动驾驶"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/7f4dd8f7c6d4f3d70nBz3NW0EA~~/"
+    },
+    {
+      "title": "数据算法工程师",
+      "company": "联想集团",
+      "loc": "北京海淀区西北旺",
+      "pay": "25-45K·14薪",
+      "exp": "5-10年",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "数据挖掘",
+      "industry": "计算机硬件",
+      "own": "民企",
+      "ref": 1,
+      "skills": [
+        "数据挖掘",
+        "推荐与排序",
+        "数据分析",
+        "用户画像"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/7f4dd8f7c6d4f3d70nBz3NW0EA~~/"
+    },
+    {
+      "title": "Agent后训练数据 算法工程师",
+      "company": "北京本衍极智科技",
+      "loc": "北京海淀区学院路",
+      "pay": "35-65K·15薪",
+      "exp": "1-3年",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "智能体",
+      "industry": "人工智能",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "后训练",
+        "智能体",
+        "强化学习",
+        "微调",
+        "工具调用",
+        "数据构建",
+        "对齐与偏好"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/7f4dd8f7c6d4f3d70nBz3NW0EA~~/"
+    },
+    {
+      "title": "数据算法工程师",
+      "company": "百望股份",
+      "loc": "北京海淀区西北旺",
+      "pay": "25-35K",
+      "exp": "3-5年",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "数据挖掘",
+      "industry": "互联网",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "深度学习",
+        "特征工程"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/7f4dd8f7c6d4f3d70nBz3NW0EA~~/"
+    },
+    {
+      "title": "AI数据算法工程师",
+      "company": "中电信数政科技",
+      "loc": "北京东城区交道口",
+      "pay": "30-40K",
+      "exp": "5-10年",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "数据挖掘",
+      "industry": "互联网",
+      "own": "国央企",
+      "ref": 7,
+      "skills": [
+        "部署",
+        "评测与评估",
+        "数据清洗",
+        "模型训练",
+        "数据构建"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/7f4dd8f7c6d4f3d70nBz3NW0EA~~/"
+    },
+    {
+      "title": "数据挖掘算法工程师",
+      "company": "BOSS直聘",
+      "loc": "北京朝阳区太阳宫",
+      "pay": "25-50K",
+      "exp": "1-3年",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "检索与知识图谱",
+      "industry": "人力资源服务",
+      "own": "民企",
+      "ref": 2,
+      "skills": [
+        "深度学习",
+        "数据挖掘",
+        "知识图谱",
+        "数据构建"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/7f4dd8f7c6d4f3d70nBz3NW0EA~~/"
+    },
+    {
+      "title": "大模型数据算法工程师",
+      "company": "元石",
+      "loc": "北京海淀区学院路",
+      "pay": "30-60K·16薪",
+      "exp": "经验不限",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "大模型",
+      "industry": "人工智能",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "后训练",
+        "大模型",
+        "预训练",
+        "数据清洗",
+        "模型训练"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/7f4dd8f7c6d4f3d70nBz3NW0EA~~/"
+    },
+    {
+      "title": "大模型数据算法工程师",
+      "company": "腾讯",
+      "loc": "北京海淀区上地",
+      "pay": "40-70K·16薪",
+      "exp": "3-5年",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "大模型",
+      "industry": "互联网",
+      "own": "民企",
+      "ref": 4,
+      "skills": [
+        "大模型",
+        "多模态",
+        "视觉",
+        "预训练",
+        "数据清洗",
+        "数据构建"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/7f4dd8f7c6d4f3d70nBz3NW0EA~~/"
+    },
+    {
+      "title": "大模型数据算法工程师",
+      "company": "智谱华章",
+      "loc": "北京海淀区学院路",
+      "pay": "45-75K·16薪",
+      "exp": "3-5年",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "大模型",
+      "industry": "互联网",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "多模态",
+        "预训练",
+        "数据清洗",
+        "数据构建"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/7f4dd8f7c6d4f3d70nBz3NW0EA~~/"
+    },
+    {
+      "title": "AI 数据算法工程师",
+      "company": "MiniMax",
+      "loc": "北京海淀区学院路",
+      "pay": "50-60K·16薪",
+      "exp": "3-5年",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "大模型",
+      "industry": "人工智能",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "评测与评估",
+        "数据清洗",
+        "数据构建"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/7f4dd8f7c6d4f3d70nBz3NW0EA~~/"
+    },
+    {
+      "title": "智驾数据挖掘算法工程师",
+      "company": "法本",
+      "loc": "北京海淀区上地",
+      "pay": "16-18K",
+      "exp": "3-5年",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "数据挖掘",
+      "industry": "计算机软件",
+      "own": "民企",
+      "ref": 23,
+      "skills": [
+        "大模型",
+        "数据挖掘",
+        "提示词",
+        "自动驾驶"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/7f4dd8f7c6d4f3d70nBz3NW0EA~~/"
+    },
+    {
+      "title": "数据模型算法工程师",
+      "company": "恺望数据",
+      "loc": "北京",
+      "pay": "50-70K·15薪",
+      "exp": "经验不限",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "具身智能",
+      "industry": "人工智能",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "后训练",
+        "大模型",
+        "微调"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/7f4dd8f7c6d4f3d70nBz3NW0EA~~/"
+    },
+    {
+      "title": "预训练数据算法工程师",
+      "company": "上海阶跃星辰智能科技",
+      "loc": "北京海淀区苏州桥",
+      "pay": "40-70K·16薪",
+      "exp": "3-5年",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "大模型",
+      "industry": "人工智能",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "预训练",
+        "评测与评估",
+        "数据清洗",
+        "数据构建"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/7f4dd8f7c6d4f3d70nBz3NW0EA~~/"
+    },
+    {
+      "title": "数据挖掘算法工程师",
+      "company": "埃克斯工业",
+      "loc": "北京大兴区亦庄",
+      "pay": "15-30K",
+      "exp": "经验不限",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "数据挖掘",
+      "industry": "半导体/芯片",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "数据挖掘",
+        "部署",
+        "数据分析"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/7f4dd8f7c6d4f3d70nBz3NW0EA~~/"
+    },
+    {
+      "title": "AI系统与数据算法工程师",
+      "company": "深思造物",
+      "loc": "北京海淀区上地",
+      "pay": "16-30K",
+      "exp": "3-5年",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "智能体",
+      "industry": "人工智能",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "智能体",
+        "部署",
+        "评测与评估",
+        "数据构建"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/7f4dd8f7c6d4f3d70nBz3NW0EA~~/"
+    },
+    {
+      "title": "数据挖掘算法工程师/专家",
+      "company": "北京酷睿程科技",
+      "loc": "北京海淀区西北旺",
+      "pay": "40-70K",
+      "exp": "经验不限",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "数据挖掘",
+      "industry": "汽车研发/制造",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "深度学习",
+        "数据挖掘",
+        "机器学习",
+        "数据构建",
+        "自动驾驶"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/7f4dd8f7c6d4f3d70nBz3NW0EA~~/"
+    },
+    {
+      "title": "多模态理解与生成数据算法工程师",
+      "company": "百度在线",
+      "loc": "北京海淀区西北旺",
+      "pay": "40-60K·16薪",
+      "exp": "1-3年",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "大模型",
+      "industry": "互联网",
+      "own": "民企",
+      "ref": 1,
+      "skills": [
+        "多模态",
+        "视觉",
+        "生成模型"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/7f4dd8f7c6d4f3d70nBz3NW0EA~~/"
+    },
+    {
+      "title": "数据挖掘分析专员",
+      "company": "蓝色极点",
+      "loc": "北京丰台区花乡",
+      "pay": "100-110元/天",
+      "exp": "未列明",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "数据挖掘",
+      "industry": "翻译",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "数据挖掘"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/82104554b0935b641nJ529W6Ew~~/"
+    },
+    {
+      "title": "数据挖掘",
+      "company": "蚂蚁集团",
+      "loc": "北京海淀区万柳",
+      "pay": "30-45K·15薪",
+      "exp": "3-5年",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "检索与知识图谱",
+      "industry": "互联网",
+      "own": "民企",
+      "ref": 5,
+      "skills": [
+        "智能体",
+        "数据挖掘",
+        "自然语言处理",
+        "检索与搜索",
+        "RAG",
+        "推理",
+        "工具调用",
+        "数据构建",
+        "规划决策"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/82104554b0935b641nJ529W6Ew~~/"
+    },
+    {
+      "title": "资深数据挖掘",
+      "company": "BOSS直聘",
+      "loc": "北京朝阳区太阳宫",
+      "pay": "30-60K·16薪",
+      "exp": "1-3年",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "数据挖掘",
+      "industry": "人力资源服务",
+      "own": "民企",
+      "ref": 2,
+      "skills": [
+        "数据挖掘"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/82104554b0935b641nJ529W6Ew~~/"
+    },
+    {
+      "title": "高级数据挖掘工程师",
+      "company": "北京万联易达科技集团",
+      "loc": "北京朝阳区望京",
+      "pay": "25-50K·13薪",
+      "exp": "5-10年",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "数据挖掘",
+      "industry": "互联网",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "数据挖掘"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/82104554b0935b641nJ529W6Ew~~/"
+    },
+    {
+      "title": "数据挖掘工程师",
+      "company": "慧博云通",
+      "loc": "北京海淀区上地",
+      "pay": "12-17K",
+      "exp": "3-5年",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "数据挖掘",
+      "industry": "计算机软件",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "数据挖掘",
+        "提示词",
+        "自动驾驶"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/82104554b0935b641nJ529W6Ew~~/"
+    },
+    {
+      "title": "自动驾驶数据挖掘专家",
+      "company": "滴滴",
+      "loc": "北京海淀区西北旺",
+      "pay": "30-55K·15薪",
+      "exp": "3-5年",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "数据挖掘",
+      "industry": "互联网",
+      "own": "民企",
+      "ref": 1,
+      "skills": [
+        "数据挖掘",
+        "评测与评估",
+        "自动驾驶"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/82104554b0935b641nJ529W6Ew~~/"
+    },
+    {
+      "title": "数据挖掘",
+      "company": "厚璞睿丰",
+      "loc": "北京朝阳区慈云寺",
+      "pay": "120-150元/天",
+      "exp": "未列明",
+      "edu": "硕士",
+      "kind": "应用",
+      "cat": "智能体",
+      "industry": "社交网络与媒体",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "智能体",
+        "数据挖掘",
+        "统计",
+        "Python"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/82104554b0935b641nJ529W6Ew~~/"
+    },
+    {
+      "title": "数据挖掘工程师",
+      "company": "法本",
+      "loc": "北京海淀区上地",
+      "pay": "12-18K",
+      "exp": "1-3年",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "数据挖掘",
+      "industry": "计算机软件",
+      "own": "民企",
+      "ref": 23,
+      "skills": [
+        "大模型",
+        "数据挖掘",
+        "提示词",
+        "自动驾驶"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/82104554b0935b641nJ529W6Ew~~/"
+    },
+    {
+      "title": "自动驾驶数据挖掘",
+      "company": "优梦启航",
+      "loc": "北京海淀区上地",
+      "pay": "40-65K·16薪",
+      "exp": "5-10年",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "数据挖掘",
+      "industry": "互联网",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "数据挖掘",
+        "视觉",
+        "自动驾驶"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/82104554b0935b641nJ529W6Ew~~/"
+    },
+    {
+      "title": "算法-数据挖掘",
+      "company": "京北方",
+      "loc": "北京朝阳区太阳宫",
+      "pay": "13-21K",
+      "exp": "5-10年",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "数据挖掘",
+      "industry": "互联网金融",
+      "own": "民企",
+      "ref": 1,
+      "skills": [
+        "数据挖掘",
+        "推荐与排序",
+        "知识图谱",
+        "部署"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/82104554b0935b641nJ529W6Ew~~/"
+    },
+    {
+      "title": "高级大数据挖掘工程师",
+      "company": "Flow++",
+      "loc": "北京海淀区上地",
+      "pay": "25-50K·14薪",
+      "exp": "3-5年",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "数据挖掘",
+      "industry": "大数据",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "深度学习",
+        "数据挖掘",
+        "Transformer"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/82104554b0935b641nJ529W6Ew~~/"
+    },
+    {
+      "title": "辅助驾驶数据挖掘工程师",
+      "company": "长城汽车",
+      "loc": "北京海淀区学院路",
+      "pay": "25-50K·15薪",
+      "exp": "5-10年",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "数据挖掘",
+      "industry": "汽车研发/制造",
+      "own": "民企",
+      "ref": 3,
+      "skills": [
+        "数据挖掘",
+        "SQL",
+        "自动驾驶"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/82104554b0935b641nJ529W6Ew~~/"
+    },
+    {
+      "title": "地图轨迹大数据挖掘研发工程师",
+      "company": "云图知行",
+      "loc": "北京海淀区学院路",
+      "pay": "30-60K·14薪",
+      "exp": "3-5年",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "数据挖掘",
+      "industry": "互联网",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "数据挖掘",
+        "数据清洗"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/82104554b0935b641nJ529W6Ew~~/"
+    },
+    {
+      "title": "数据挖掘工程师（算法工程师）",
+      "company": "德联易控",
+      "loc": "北京朝阳区朝外",
+      "pay": "12-20K",
+      "exp": "1-3年",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "数据挖掘",
+      "industry": "人工智能",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "数据挖掘"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/82104554b0935b641nJ529W6Ew~~/"
+    },
+    {
+      "title": "数据挖掘工程师（商业化）",
+      "company": "APUS",
+      "loc": "北京朝阳区来广营",
+      "pay": "15-30K·14薪",
+      "exp": "经验不限",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "数据挖掘",
+      "industry": "人工智能",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "数据挖掘"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/82104554b0935b641nJ529W6Ew~~/"
+    },
+    {
+      "title": "（广告领域）数据挖掘工程师",
+      "company": "Pacvue 泊客电商",
+      "loc": "北京朝阳区朝外",
+      "pay": "25-40K·14薪",
+      "exp": "5-10年",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "数据挖掘",
+      "industry": "互联网",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "数据挖掘",
+        "预测",
+        "推荐与排序",
+        "评测与评估",
+        "用户画像"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/82104554b0935b641nJ529W6Ew~~/"
+    },
+    {
+      "title": "宏基因组数据挖掘-助理研究员/工程师",
+      "company": "中国科学院北京基...",
+      "loc": "北京朝阳区亚运村",
+      "pay": "13-20K",
+      "exp": "经验不限",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "数据挖掘",
+      "industry": "非营利组织",
+      "own": "科研院所",
+      "ref": 0,
+      "skills": [
+        "数据挖掘"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/82104554b0935b641nJ529W6Ew~~/"
+    },
+    {
+      "title": "数据挖掘工程师",
+      "company": "北京资采",
+      "loc": "北京西城区金融街",
+      "pay": "13-18K",
+      "exp": "3-5年",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "数据挖掘",
+      "industry": "运营商/增值服务",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "数据挖掘",
+        "机器学习",
+        "预测"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/82104554b0935b641nJ529W6Ew~~/"
+    },
+    {
+      "title": "情报数据挖掘与分析算法实习生",
+      "company": "中国科学院文献情...",
+      "loc": "北京海淀区中关村",
+      "pay": "150-250元/天",
+      "exp": "未列明",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "数据挖掘",
+      "industry": "学术/科研",
+      "own": "科研院所",
+      "ref": 0,
+      "skills": [
+        "数据挖掘"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/82104554b0935b641nJ529W6Ew~~/"
+    },
+    {
+      "title": "生物信息实习生（AI生信数据挖掘方向）",
+      "company": "MoleculeMind分子之心",
+      "loc": "北京海淀区奥运村",
+      "pay": "200-400元/天",
+      "exp": "未列明",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "数据挖掘",
+      "industry": "人工智能",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "数据挖掘"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/82104554b0935b641nJ529W6Ew~~/"
+    },
+    {
+      "title": "大数据挖掘工程师",
+      "company": "凡得科技",
+      "loc": "北京朝阳区国贸",
+      "pay": "14-20K·14薪",
+      "exp": "5-10年",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "数据挖掘",
+      "industry": "待核实",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "数据挖掘"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/82104554b0935b641nJ529W6Ew~~/"
+    },
+    {
+      "title": "数据挖掘分析师",
+      "company": "BOSS直聘",
+      "loc": "北京朝阳区太阳宫",
+      "pay": "28-45K·16薪",
+      "exp": "3-5年",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "数据挖掘",
+      "industry": "人力资源服务",
+      "own": "民企",
+      "ref": 2,
+      "skills": [
+        "数据挖掘",
+        "推荐与排序",
+        "部署",
+        "模型优化"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/58e5b59c265507e30nVz2NS-EA~~/"
+    },
+    {
+      "title": "数据挖掘 （关键行为）",
+      "company": "APUS",
+      "loc": "北京朝阳区来广营",
+      "pay": "15-30K·14薪",
+      "exp": "3-5年",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "数据挖掘",
+      "industry": "人工智能",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "数据挖掘"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/58e5b59c265507e30nVz2NS-EA~~/"
+    },
+    {
+      "title": "解决方案策略专家（风险线索挖掘方向）-CQC",
+      "company": "字节跳动",
+      "loc": "北京朝阳区大望路",
+      "pay": "25-50K·15薪",
+      "exp": "经验不限",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "数据挖掘",
+      "industry": "互联网",
+      "own": "民企",
+      "ref": 22,
+      "skills": [
+        "大模型",
+        "检索与搜索"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/58e5b59c265507e30nVz2NS-EA~~/"
+    },
+    {
+      "title": "AI for Drug Discovery 高级数据算法研究员",
+      "company": "康龙化成",
+      "loc": "北京",
+      "pay": "25-45K",
+      "exp": "经验不限",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "数据挖掘",
+      "industry": "待核实",
+      "own": "民企",
+      "ref": 2,
+      "skills": [
+        "评测与评估",
+        "特征工程"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/d833ed359477ddc70nB_3Ny_FA~~/"
+    },
+    {
+      "title": "大数据算法工程师",
+      "company": "交控科技",
+      "loc": "北京丰台区科技园区",
+      "pay": "15-18K·15薪",
+      "exp": "经验不限",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "数据挖掘",
+      "industry": "待核实",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "数据挖掘",
+        "多模态"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/d833ed359477ddc70nB_3Ny_FA~~/"
+    },
+    {
+      "title": "数据挖掘算法工程师",
+      "company": "BOSS直聘",
+      "loc": "北京朝阳区西坝河",
+      "pay": "35-65K·16薪",
+      "exp": "1-3年",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "数据挖掘",
+      "industry": "人力资源服务",
+      "own": "民企",
+      "ref": 2,
+      "skills": [
+        "数据挖掘",
+        "统计",
+        "用户画像"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/d833ed359477ddc70nB_3Ny_FA~~/"
+    },
+    {
+      "title": "大数据算法工程师",
+      "company": "空天院",
+      "loc": "北京海淀区五道口",
+      "pay": "20-40K",
+      "exp": "1-3年",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "数据挖掘",
+      "industry": "学术/科研",
+      "own": "科研院所",
+      "ref": 0,
+      "skills": [
+        "数据挖掘",
+        "数据分析"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/d833ed359477ddc70nB_3Ny_FA~~/"
+    },
+    {
+      "title": "算法（AI数据）工程师",
+      "company": "北京点富科技有限公司",
+      "loc": "北京海淀区中关村",
+      "pay": "35-55K",
+      "exp": "3-5年",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "大模型",
+      "industry": "人工智能",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "微调",
+        "数据清洗",
+        "模型训练",
+        "数据构建"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/d833ed359477ddc70nB_3Ny_FA~~/"
+    },
+    {
+      "title": "资深 AI 应用工程师--Agent/游戏创作平台",
+      "company": "米连集团",
+      "loc": "北京朝阳区望京",
+      "pay": "35-50K·14薪",
+      "exp": "3-5年",
+      "edu": "本科",
+      "kind": "应用",
+      "cat": "智能体",
+      "industry": "社交网络与媒体",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "智能体",
+        "自然语言处理"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/c04b82a909c091421HF52tq5GA~~/"
+    },
+    {
+      "title": "深度学习（大模型应用）高级研究员",
+      "company": "BOSS直聘",
+      "loc": "北京朝阳区西坝河",
+      "pay": "50-80K·16薪",
+      "exp": "3-5年",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "智能体",
+      "industry": "人力资源服务",
+      "own": "民企",
+      "ref": 2,
+      "skills": [
+        "大模型",
+        "智能体",
+        "深度学习"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/8f4d3760d93ff5ce03R72du_FQ~~/"
+    },
+    {
+      "title": "大模型应用工程师",
+      "company": "带得科技",
+      "loc": "北京西城区陶然亭",
+      "pay": "20-35K",
+      "exp": "5-10年",
+      "edu": "硕士",
+      "kind": "应用",
+      "cat": "大模型",
+      "industry": "计算机软件",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "RAG",
+        "知识图谱",
+        "数据清洗"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/8f4d3760d93ff5ce03R72du_FQ~~/"
+    },
+    {
+      "title": "高级AI大模型应用工程师",
+      "company": "北京才立方信息科技",
+      "loc": "北京海淀区五棵松",
+      "pay": "50-80K·14薪",
+      "exp": "5-10年",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "大模型",
+      "industry": "互联网",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "部署",
+        "推理",
+        "模型优化"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/8f4d3760d93ff5ce03R72du_FQ~~/"
+    },
+    {
+      "title": "智能体（Agent）应用工程师〖国企〗",
+      "company": "中国船级社水研院",
+      "loc": "北京东城区交道口",
+      "pay": "15-25K·15薪",
+      "exp": "1-3年",
+      "edu": "本科",
+      "kind": "应用",
+      "cat": "智能体",
+      "industry": "学术/科研",
+      "own": "国央企",
+      "ref": 0,
+      "skills": [
+        "智能体",
+        "数据分析"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/8f4d3760d93ff5ce03R72du_FQ~~/"
+    },
+    {
+      "title": "AI大模型应用工程师（量化交易方向）",
+      "company": "量锐科技",
+      "loc": "北京丰台区花乡",
+      "pay": "15-30K",
+      "exp": "1年以内",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "大模型",
+      "industry": "计算机软件",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "强化学习",
+        "微调"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/8f4d3760d93ff5ce03R72du_FQ~~/"
+    },
+    {
+      "title": "Agent算法与应用工程师（Computer Use）",
+      "company": "深圳市揽岳智能科技",
+      "loc": "北京海淀区学院路",
+      "pay": "30-60K",
+      "exp": "3-5年",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "智能体",
+      "industry": "人工智能",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "智能体",
+        "评测与评估",
+        "模型训练"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/8f4d3760d93ff5ce03R72du_FQ~~/"
+    },
+    {
+      "title": "AI Agent 应用工程师（大模型方向）",
+      "company": "知微数据",
+      "loc": "北京",
+      "pay": "15-20K",
+      "exp": "经验不限",
+      "edu": "本科",
+      "kind": "应用",
+      "cat": "智能体",
+      "industry": "互联网",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "智能体",
+        "数据分析"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/8f4d3760d93ff5ce03R72du_FQ~~/"
+    },
+    {
+      "title": "算法应用工程师",
+      "company": "京东科技集团",
+      "loc": "北京",
+      "pay": "30-55K·20薪",
+      "exp": "5-10年",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "数据挖掘",
+      "industry": "互联网",
+      "own": "民企",
+      "ref": 1,
+      "skills": [
+        "深度学习",
+        "特征工程"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/8f4d3760d93ff5ce03R72du_FQ~~/"
+    },
+    {
+      "title": "深度学习工程师",
+      "company": "七鑫易维",
+      "loc": "北京顺义区天竺",
+      "pay": "25-40K·13薪",
+      "exp": "3-5年",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "深度学习",
+      "industry": "人工智能",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "深度学习",
+        "视觉",
+        "预测",
+        "目标检测"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/8f4d3760d93ff5ce03R72du_FQ~~/"
+    },
+    {
+      "title": "深度学习算法工程师",
+      "company": "拓竹科技",
+      "loc": "北京海淀区苏州桥",
+      "pay": "50-80K·18薪",
+      "exp": "经验不限",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "具身智能",
+      "industry": "智能硬件",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "深度学习",
+        "多模态",
+        "视觉",
+        "VLA"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/8f4d3760d93ff5ce03R72du_FQ~~/"
+    },
+    {
+      "title": "高级深度学习算法工程师",
+      "company": "滴滴出行",
+      "loc": "北京海淀区上地",
+      "pay": "30-50K·15薪",
+      "exp": "经验不限",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "数据挖掘",
+      "industry": "互联网",
+      "own": "民企",
+      "ref": 1,
+      "skills": [
+        "大模型",
+        "深度学习",
+        "数据挖掘",
+        "预测",
+        "推荐与排序",
+        "规划决策",
+        "模型优化"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/8f4d3760d93ff5ce03R72du_FQ~~/"
+    },
+    {
+      "title": "深度学习算法工程师",
+      "company": "北京北科睿新医疗科技",
+      "loc": "北京昌平区南邵",
+      "pay": "13-18K·14薪",
+      "exp": "经验不限",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "深度学习",
+      "industry": "医疗器械",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "深度学习"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/8f4d3760d93ff5ce03R72du_FQ~~/"
+    },
+    {
+      "title": "深度学习工程师（CV方向）",
+      "company": "奥普托科",
+      "loc": "北京",
+      "pay": "20-40K·14薪",
+      "exp": "5-10年",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "深度学习",
+      "industry": "半导体/芯片",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "深度学习",
+        "视觉",
+        "强化学习",
+        "目标检测"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/8f4d3760d93ff5ce03R72du_FQ~~/"
+    },
+    {
+      "title": "决策算法工程师（深度学习方向）",
+      "company": "易控智驾",
+      "loc": "北京海淀区学院路",
+      "pay": "50-80K·15薪",
+      "exp": "3-5年",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "自动驾驶",
+      "industry": "计算机软件",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "深度学习",
+        "强化学习",
+        "自动驾驶",
+        "规划决策"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/8f4d3760d93ff5ce03R72du_FQ~~/"
+    },
+    {
+      "title": "深度学习算法专家/TL（北京上海苏州深圳）",
+      "company": "Momenta",
+      "loc": "北京海淀区学院路",
+      "pay": "70-100K·14薪",
+      "exp": "3-5年",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "自动驾驶",
+      "industry": "互联网",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "深度学习",
+        "自动驾驶"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/8f4d3760d93ff5ce03R72du_FQ~~/"
+    },
+    {
+      "title": "大模型与深度学习研究工程师",
+      "company": "交叉科技",
+      "loc": "北京海淀区学院路",
+      "pay": "18-35K·14薪",
+      "exp": "1-3年",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "大模型",
+      "industry": "待核实",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "后训练",
+        "大模型",
+        "深度学习",
+        "微调",
+        "预训练"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/1055f960139b95a90nB_3dS9EQ~~/"
+    },
+    {
+      "title": "深度学习工程师",
+      "company": "钢铁侠科技",
+      "loc": "北京丰台区科技园区",
+      "pay": "12-22K",
+      "exp": "1-3年",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "自动驾驶",
+      "industry": "待核实",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "深度学习",
+        "视觉",
+        "自动驾驶",
+        "目标检测"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/1055f960139b95a90nB_3dS9EQ~~/"
+    },
+    {
+      "title": "深度学习研发工程师",
+      "company": "半人科技",
+      "loc": "北京海淀区魏公村",
+      "pay": "250-300元/天",
+      "exp": "未列明",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "深度学习",
+      "industry": "待核实",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "深度学习",
+        "评测与评估",
+        "模型训练"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/1055f960139b95a90nB_3dS9EQ~~/"
+    },
+    {
+      "title": "深度学习算法工程师",
+      "company": "易航智能",
+      "loc": "北京朝阳区望京",
+      "pay": "50-80K",
+      "exp": "3-5年",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "自动驾驶",
+      "industry": "汽车零部件",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "深度学习",
+        "自动驾驶"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/1055f960139b95a90nB_3dS9EQ~~/"
+    },
+    {
+      "title": "多模态深度学习算法工程师",
+      "company": "北京观微科技",
+      "loc": "北京海淀区西二旗",
+      "pay": "20-40K",
+      "exp": "经验不限",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "深度学习",
+      "industry": "大数据",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "深度学习",
+        "多模态",
+        "视觉",
+        "知识图谱"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/1055f960139b95a90nB_3dS9EQ~~/"
+    },
+    {
+      "title": "深度学习算法工程师",
+      "company": "利和冏冏",
+      "loc": "北京大兴区亦庄",
+      "pay": "15-30K",
+      "exp": "经验不限",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "深度学习",
+      "industry": "日化",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "深度学习",
+        "视觉",
+        "自然语言处理",
+        "推荐与排序",
+        "语音处理"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/1055f960139b95a90nB_3dS9EQ~~/"
+    },
+    {
+      "title": "深度学习算法工程师",
+      "company": "超星未来Novauto",
+      "loc": "北京海淀区学院路",
+      "pay": "30-50K",
+      "exp": "3-5年",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "自动驾驶",
+      "industry": "半导体/芯片",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "深度学习",
+        "机器学习",
+        "视觉"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/1055f960139b95a90nB_3dS9EQ~~/"
+    },
+    {
+      "title": "深度学习图像算法工程师",
+      "company": "北京数创世纪",
+      "loc": "北京朝阳区奥运村",
+      "pay": "10-14K",
+      "exp": "1-3年",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "深度学习",
+      "industry": "互联网",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "深度学习",
+        "视觉",
+        "推理",
+        "评测与评估",
+        "模型训练",
+        "数据构建",
+        "目标检测",
+        "模型优化"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/1055f960139b95a90nB_3dS9EQ~~/"
+    },
+    {
+      "title": "深度强化学习算法工程师",
+      "company": "白杨智能",
+      "loc": "北京海淀区西北旺",
+      "pay": "25-45K·14薪",
+      "exp": "1-3年",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "深度学习",
+      "industry": "人工智能",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "深度学习",
+        "强化学习",
+        "规划决策"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/1055f960139b95a90nB_3dS9EQ~~/"
+    },
+    {
+      "title": "深度学习算法工程师",
+      "company": "北京一起成行科技",
+      "loc": "北京",
+      "pay": "45-75K·14薪",
+      "exp": "5-10年",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "检索与知识图谱",
+      "industry": "互联网",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "智能体",
+        "深度学习",
+        "检索与搜索"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/1055f960139b95a90nB_3dS9EQ~~/"
+    },
+    {
+      "title": "深度学习工程师",
+      "company": "稳准智能科技",
+      "loc": "北京海淀区学院路",
+      "pay": "20-40K·15薪",
+      "exp": "3-5年",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "深度学习",
+      "industry": "人工智能",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "深度学习",
+        "PyTorch"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/1055f960139b95a90nB_3dS9EQ~~/"
+    },
+    {
+      "title": "深度强化学习算法工程师（J10451）",
+      "company": "卓驭",
+      "loc": "北京朝阳区太阳宫",
+      "pay": "40-70K·15薪",
+      "exp": "3-5年",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "自动驾驶",
+      "industry": "人工智能",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "强化学习",
+        "部署",
+        "模型训练",
+        "自动驾驶",
+        "模型优化"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/1055f960139b95a90nB_3dS9EQ~~/"
+    },
+    {
+      "title": "深度学习资深研发工程师 (MJ009013)",
+      "company": "搜狐视频",
+      "loc": "北京海淀区中关村",
+      "pay": "20-40K·14薪",
+      "exp": "3-5年",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "深度学习",
+      "industry": "待核实",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "深度学习",
+        "部署",
+        "模型训练",
+        "模型优化"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/1055f960139b95a90nB_3dS9EQ~~/"
+    },
+    {
+      "title": "深度学习算法工程师",
+      "company": "稳准智能科技",
+      "loc": "北京海淀区学院路",
+      "pay": "30-60K·15薪",
+      "exp": "经验不限",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "深度学习",
+      "industry": "人工智能",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "深度学习",
+        "PyTorch"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/311e4c2dffa069731Xd_2di9GA~~/"
+    },
+    {
+      "title": "企业微信-深度学习算法工程师-北京",
+      "company": "腾讯",
+      "loc": "北京海淀区马连洼",
+      "pay": "25-45K·15薪",
+      "exp": "1-3年",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "大模型",
+      "industry": "互联网",
+      "own": "民企",
+      "ref": 4,
+      "skills": [
+        "大模型",
+        "深度学习",
+        "机器学习",
+        "微调",
+        "强化学习",
+        "生成模型"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/311e4c2dffa069731Xd_2di9GA~~/"
+    },
+    {
+      "title": "算法工程师（视觉/语音/深度学习方向）",
+      "company": "路特",
+      "loc": "北京海淀区苏州桥",
+      "pay": "25-50K·15薪",
+      "exp": "5-10年",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "深度学习",
+      "industry": "电子商务",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "深度学习",
+        "视觉",
+        "语音处理"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/311e4c2dffa069731Xd_2di9GA~~/"
+    },
+    {
+      "title": "企业微信-深度学习算法工程师-LLM方向",
+      "company": "腾讯",
+      "loc": "北京海淀区上地",
+      "pay": "45-70K·17薪",
+      "exp": "3-5年",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "大模型",
+      "industry": "互联网",
+      "own": "民企",
+      "ref": 4,
+      "skills": [
+        "大模型",
+        "深度学习",
+        "模型优化"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/311e4c2dffa069731Xd_2di9GA~~/"
+    },
+    {
+      "title": "深度学习图像算法高级工程师",
+      "company": "北京大顶医疗科技",
+      "loc": "北京丰台区六里桥",
+      "pay": "20-40K",
+      "exp": "3-5年",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "具身智能",
+      "industry": "医疗器械",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "深度学习",
+        "视觉"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/311e4c2dffa069731Xd_2di9GA~~/"
+    },
+    {
+      "title": "后训练（数据/算法）研究员",
+      "company": "北京深度求索人工...",
+      "loc": "北京海淀区苏州桥",
+      "pay": "30-60K·14薪",
+      "exp": "经验不限",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "大模型",
+      "industry": "互联网",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "后训练"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/5fd9886c1105f3a80nVz2NW_Fw~~/"
+    },
+    {
+      "title": "AI4Science 深度学习算法研究员",
+      "company": "百奥几何",
+      "loc": "北京海淀区苏州桥",
+      "pay": "25-40K·14薪",
+      "exp": "经验不限",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "深度学习",
+      "industry": "生物/制药",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "深度学习",
+        "预测",
+        "生成模型"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/5fd9886c1105f3a80nVz2NW_Fw~~/"
+    },
+    {
+      "title": "深度学习算法研究员（AI4Science）",
+      "company": "百奥几何",
+      "loc": "北京海淀区中关村",
+      "pay": "27-45K",
+      "exp": "1-3年",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "深度学习",
+      "industry": "生物/制药",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "深度学习",
+        "预测",
+        "生成模型"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/5fd9886c1105f3a80nVz2NW_Fw~~/"
+    },
+    {
+      "title": "视觉深度学习算法研究员",
+      "company": "人民网",
+      "loc": "北京",
+      "pay": "20-40K",
+      "exp": "1-3年",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "深度学习",
+      "industry": "互联网",
+      "own": "国央企",
+      "ref": 14,
+      "skills": [
+        "深度学习",
+        "视觉",
+        "检索与搜索",
+        "部署",
+        "目标检测"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/5fd9886c1105f3a80nVz2NW_Fw~~/"
+    },
+    {
+      "title": "深度学习算法",
+      "company": "影身智能",
+      "loc": "北京海淀区学院路",
+      "pay": "20-35K",
+      "exp": "3-5年",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "具身智能",
+      "industry": "人工智能",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "深度学习",
+        "多模态"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/5fd9886c1105f3a80nVz2NW_Fw~~/"
+    },
+    {
+      "title": "深度学习算法专家",
+      "company": "VITURE",
+      "loc": "北京海淀区五道口",
+      "pay": "30-60K·14薪",
+      "exp": "5-10年",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "深度学习",
+      "industry": "智能硬件",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "深度学习",
+        "视觉"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/5fd9886c1105f3a80nVz2NW_Fw~~/"
+    },
+    {
+      "title": "高级深度学习算法专家",
+      "company": "Momenta",
+      "loc": "北京海淀区学院路",
+      "pay": "50-80K·14薪",
+      "exp": "3-5年",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "自动驾驶",
+      "industry": "互联网",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "深度学习",
+        "机器学习",
+        "强化学习",
+        "自动驾驶",
+        "规划决策",
+        "模型优化"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/5fd9886c1105f3a80nVz2NW_Fw~~/"
+    },
+    {
+      "title": "实时互动AI人物算法研究员/算法工程师",
+      "company": "沐言智语",
+      "loc": "北京海淀区学院路",
+      "pay": "35-65K·15薪",
+      "exp": "1-3年",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "深度学习",
+      "industry": "互联网",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [],
+      "url": "https://www.zhipin.com/zhaopin/5fd9886c1105f3a80nVz2NW_Fw~~/"
+    },
+    {
+      "title": "能源大模型算法实习生",
+      "company": "北京深度动力科技",
+      "loc": "北京海淀区学院路",
+      "pay": "5-8K",
+      "exp": "在校/应届",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "大模型",
+      "industry": "人工智能",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "多模态"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/76775de010fa634803Z529W8GA~~/"
+    },
+    {
+      "title": "大模型高级算法工程师招聘",
+      "company": "北京深度动力科技",
+      "loc": "北京海淀区学院路",
+      "pay": "35-50K·14薪",
+      "exp": "3-5年",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "大模型",
+      "industry": "人工智能",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "多模态",
+        "视觉"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/76775de010fa634803Z529W8GA~~/"
+    },
+    {
+      "title": "Mstar-深度学习/强化学习/大模型算法方向",
+      "company": "Momenta",
+      "loc": "北京海淀区学院路",
+      "pay": "40-70K·14薪",
+      "exp": "3-5年",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "自动驾驶",
+      "industry": "互联网",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "深度学习",
+        "强化学习",
+        "自动驾驶"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/76775de010fa634803Z529W8GA~~/"
+    },
+    {
+      "title": "深度算法工程师",
+      "company": "奥普托科",
+      "loc": "北京",
+      "pay": "25-45K·14薪",
+      "exp": "5-10年",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "深度学习",
+      "industry": "半导体/芯片",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "深度学习",
+        "视觉",
+        "强化学习",
+        "目标检测"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/76775de010fa634803Z529W8GA~~/"
+    },
+    {
+      "title": "GLM-Image多模态生成算法实习生（28届）",
+      "company": "智谱华章",
+      "loc": "北京海淀区学院路",
+      "pay": "700-1400元/天",
+      "exp": "未列明",
+      "edu": "博士",
+      "kind": "算法",
+      "cat": "大模型",
+      "industry": "互联网",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "多模态",
+        "视觉",
+        "生成模型"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/08f9c2338ee152d11nd739S9EA~~/"
+    },
+    {
+      "title": "多模态预训练数据算法工程师 （基模项目）",
+      "company": "智谱华章",
+      "loc": "北京海淀区学院路",
+      "pay": "45-70K·16薪",
+      "exp": "在校/应届",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "大模型",
+      "industry": "互联网",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "多模态",
+        "视觉",
+        "预训练",
+        "模型训练",
+        "数据构建"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/08f9c2338ee152d11nd739S9EA~~/"
+    },
+    {
+      "title": "多模态训练数据算法工程师（基座模型方向）",
+      "company": "智谱华章",
+      "loc": "北京海淀区学院路",
+      "pay": "60-90K·16薪",
+      "exp": "在校/应届",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "大模型",
+      "industry": "互联网",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "多模态",
+        "视觉",
+        "预训练",
+        "数据分析",
+        "数据构建"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/08f9c2338ee152d11nd739S9EA~~/"
+    },
+    {
+      "title": "大模型训练工程师",
+      "company": "UniPat AI",
+      "loc": "北京海淀区苏州桥",
+      "pay": "50-80K·15薪",
+      "exp": "3-5年",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "大模型",
+      "industry": "人工智能",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "强化学习",
+        "模型训练"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/7b62bbb12ef2d6710nB72dW8Eg~~/"
+    },
+    {
+      "title": "大模型训练工程师",
+      "company": "中科曙光",
+      "loc": "北京海淀区上地",
+      "pay": "90-120K",
+      "exp": "5-10年",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "大模型",
+      "industry": "互联网",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "微调",
+        "预训练",
+        "模型训练",
+        "模型优化"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/7b62bbb12ef2d6710nB72dW8Eg~~/"
+    },
+    {
+      "title": "大模型训练研发工程师",
+      "company": "Shopee",
+      "loc": "北京海淀区学院路",
+      "pay": "30-60K",
+      "exp": "经验不限",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "大模型",
+      "industry": "电子商务",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "模型训练"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/7b62bbb12ef2d6710nB72dW8Eg~~/"
+    },
+    {
+      "title": "大模型后训练工程师",
+      "company": "北极雄芯",
+      "loc": "北京海淀区学院路",
+      "pay": "20-30K·16薪",
+      "exp": "在校/应届",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "大模型",
+      "industry": "半导体/芯片",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "后训练",
+        "大模型",
+        "强化学习",
+        "微调",
+        "模型训练",
+        "对齐与偏好",
+        "模型优化"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/7b62bbb12ef2d6710nB72dW8Eg~~/"
+    },
+    {
+      "title": "大模型训练工程师",
+      "company": "稳准智能科技",
+      "loc": "北京海淀区学院路",
+      "pay": "25-40K·15薪",
+      "exp": "3-5年",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "大模型",
+      "industry": "人工智能",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "Python",
+        "模型训练"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/7b62bbb12ef2d6710nB72dW8Eg~~/"
+    },
+    {
+      "title": "大语言模型训练工程师",
+      "company": "博雅研学",
+      "loc": "北京海淀区学院路",
+      "pay": "50-500元/时",
+      "exp": "经验不限",
+      "edu": "学历不限",
+      "kind": "算法",
+      "cat": "大模型",
+      "industry": "职业培训",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "模型训练",
+        "模型优化"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/7b62bbb12ef2d6710nB72dW8Eg~~/"
+    },
+    {
+      "title": "大模型预训练优化工程师",
+      "company": "百图生科",
+      "loc": "北京海淀区知春路",
+      "pay": "30-45K·15薪",
+      "exp": "3-5年",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "大模型",
+      "industry": "医疗健康",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "训练框架",
+        "分布式",
+        "大模型",
+        "预训练",
+        "模型训练",
+        "MoE",
+        "模型优化"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/7b62bbb12ef2d6710nB72dW8Eg~~/"
+    },
+    {
+      "title": "音乐大模型训练工程师",
+      "company": "上海自由量级智能科技",
+      "loc": "北京朝阳区望京",
+      "pay": "30-60K·15薪",
+      "exp": "经验不限",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "大模型",
+      "industry": "人工智能",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "模型训练"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/7b62bbb12ef2d6710nB72dW8Eg~~/"
+    },
+    {
+      "title": "时序大模型预训练工程师",
+      "company": "滴滴",
+      "loc": "北京昌平区回龙观",
+      "pay": "45-75K·15薪",
+      "exp": "3-5年",
+      "edu": "学历不限",
+      "kind": "算法",
+      "cat": "大模型",
+      "industry": "互联网",
+      "own": "民企",
+      "ref": 1,
+      "skills": [
+        "大模型",
+        "预训练",
+        "评测与评估",
+        "模型优化"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/7b62bbb12ef2d6710nB72dW8Eg~~/"
+    },
+    {
+      "title": "大模型后训练工程师",
+      "company": "平方和投资",
+      "loc": "北京海淀区苏州桥",
+      "pay": "60-90K",
+      "exp": "3-5年",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "大模型",
+      "industry": "基金",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "后训练",
+        "大模型",
+        "推理",
+        "数据构建"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/7b62bbb12ef2d6710nB72dW8Eg~~/"
+    },
+    {
+      "title": "大模型算法工程师-预训练",
+      "company": "MiniMax",
+      "loc": "北京海淀区学院路",
+      "pay": "60-90K·16薪",
+      "exp": "经验不限",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "大模型",
+      "industry": "人工智能",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "预训练"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/7b62bbb12ef2d6710nB72dW8Eg~~/"
+    },
+    {
+      "title": "大模型后训练算法工程师",
+      "company": "北京点富科技有限公司",
+      "loc": "北京海淀区中关村",
+      "pay": "30-50K",
+      "exp": "3-5年",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "大模型",
+      "industry": "人工智能",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "后训练",
+        "分布式",
+        "大模型",
+        "微调",
+        "模型训练",
+        "强化学习"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/7b62bbb12ef2d6710nB72dW8Eg~~/"
+    },
+    {
+      "title": "算法工程师 / 大模型训练工程师",
+      "company": "数美科技",
+      "loc": "北京朝阳区望京",
+      "pay": "20-30K·14薪",
+      "exp": "1-3年",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "大模型",
+      "industry": "互联网",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "后训练",
+        "大模型",
+        "自然语言处理",
+        "微调",
+        "评测与评估",
+        "模型训练",
+        "Transformer"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/7b62bbb12ef2d6710nB72dW8Eg~~/"
+    },
+    {
+      "title": "大模型后训练算法工程师",
+      "company": "Moka",
+      "loc": "北京",
+      "pay": "35-55K·14薪",
+      "exp": "3-5年",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "大模型",
+      "industry": "互联网",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "后训练",
+        "大模型",
+        "强化学习",
+        "微调",
+        "预训练"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/7b62bbb12ef2d6710nB72dW8Eg~~/"
+    },
+    {
+      "title": "大模型预训练算法工程师",
+      "company": "北京可达智灵科技",
+      "loc": "北京海淀区中关村",
+      "pay": "45-75K·13薪",
+      "exp": "5-10年",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "大模型",
+      "industry": "人工智能",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "多模态",
+        "预训练",
+        "MoE"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/7b62bbb12ef2d6710nB72dW8Eg~~/"
+    },
+    {
+      "title": "大模型开发工程师",
+      "company": "企享云",
+      "loc": "北京海淀区苏州桥",
+      "pay": "15-30K",
+      "exp": "3-5年",
+      "edu": "本科",
+      "kind": "应用",
+      "cat": "大模型",
+      "industry": "企业服务",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/225edc80cb172f1c0nB72dW8EQ~~/"
+    },
+    {
+      "title": "大模型开发工程师",
+      "company": "盛科天冠",
+      "loc": "北京朝阳区朝外",
+      "pay": "15-25K",
+      "exp": "3-5年",
+      "edu": "本科",
+      "kind": "应用",
+      "cat": "大模型",
+      "industry": "计算机软件",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "Transformer"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/225edc80cb172f1c0nB72dW8EQ~~/"
+    },
+    {
+      "title": "大模型开发工程师",
+      "company": "京北方",
+      "loc": "北京海淀区马连洼",
+      "pay": "20-35K",
+      "exp": "5-10年",
+      "edu": "硕士",
+      "kind": "应用",
+      "cat": "大模型",
+      "industry": "互联网金融",
+      "own": "民企",
+      "ref": 1,
+      "skills": [
+        "大模型"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/225edc80cb172f1c0nB72dW8EQ~~/"
+    },
+    {
+      "title": "大模型agent开发工程师",
+      "company": "白杨智能",
+      "loc": "北京海淀区西北旺",
+      "pay": "25-40K",
+      "exp": "经验不限",
+      "edu": "本科",
+      "kind": "应用",
+      "cat": "智能体",
+      "industry": "人工智能",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "智能体",
+        "检索与搜索",
+        "工具调用",
+        "规划决策"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/225edc80cb172f1c0nB72dW8EQ~~/"
+    },
+    {
+      "title": "大模型agent开发工程师",
+      "company": "航星永志",
+      "loc": "北京昌平区回龙观",
+      "pay": "12-16K",
+      "exp": "1-3年",
+      "edu": "本科",
+      "kind": "应用",
+      "cat": "智能体",
+      "industry": "大数据",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "智能体",
+        "多模态",
+        "视觉",
+        "语音处理"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/225edc80cb172f1c0nB72dW8EQ~~/"
+    },
+    {
+      "title": "大模型应用开发工程师",
+      "company": "非凸科技",
+      "loc": "北京东城区和平里",
+      "pay": "30-60K·16薪",
+      "exp": "经验不限",
+      "edu": "本科",
+      "kind": "应用",
+      "cat": "大模型",
+      "industry": "计算机软件",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/225edc80cb172f1c0nB72dW8EQ~~/"
+    },
+    {
+      "title": "大模型应用开发工程师",
+      "company": "微观博易",
+      "loc": "北京朝阳区亚运村",
+      "pay": "30-60K·16薪",
+      "exp": "3-5年",
+      "edu": "本科",
+      "kind": "应用",
+      "cat": "大模型",
+      "industry": "证券/期货",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "智能体",
+        "部署",
+        "评测与评估"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/225edc80cb172f1c0nB72dW8EQ~~/"
+    },
+    {
+      "title": "大模型应用开发工程师",
+      "company": "海致星图",
+      "loc": "北京朝阳区高碑店",
+      "pay": "16-20K",
+      "exp": "5-10年",
+      "edu": "本科",
+      "kind": "应用",
+      "cat": "大模型",
+      "industry": "计算机软件",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "智能体",
+        "推荐与排序",
+        "检索与搜索",
+        "知识图谱",
+        "提示词"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/225edc80cb172f1c0nB72dW8EQ~~/"
+    },
+    {
+      "title": "大模型应用开发工程师",
+      "company": "北京青葵智造科技",
+      "loc": "北京",
+      "pay": "20-35K·13薪",
+      "exp": "3-5年",
+      "edu": "硕士",
+      "kind": "应用",
+      "cat": "大模型",
+      "industry": "学术/科研",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "智能体",
+        "工具调用"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/225edc80cb172f1c0nB72dW8EQ~~/"
+    },
+    {
+      "title": "大模型应用开发工程师",
+      "company": "格尔软件",
+      "loc": "北京",
+      "pay": "25-35K",
+      "exp": "3-5年",
+      "edu": "本科",
+      "kind": "应用",
+      "cat": "大模型",
+      "industry": "信息安全",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/225edc80cb172f1c0nB72dW8EQ~~/"
+    },
+    {
+      "title": "大模型Agent开发工程师",
+      "company": "辉羲",
+      "loc": "北京海淀区中关村",
+      "pay": "30-50K·15薪",
+      "exp": "经验不限",
+      "edu": "硕士",
+      "kind": "应用",
+      "cat": "智能体",
+      "industry": "半导体/芯片",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "智能体",
+        "部署"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/225edc80cb172f1c0nB72dW8EQ~~/"
+    },
+    {
+      "title": "资深大模型开发工程师",
+      "company": "曼孚科技",
+      "loc": "北京朝阳区望京",
+      "pay": "70-100K·16薪",
+      "exp": "3-5年",
+      "edu": "博士",
+      "kind": "应用",
+      "cat": "大模型",
+      "industry": "大数据",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "评测与评估"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/225edc80cb172f1c0nB72dW8EQ~~/"
+    },
+    {
+      "title": "大模型应用开发工程师",
+      "company": "南威软件",
+      "loc": "北京丰台区花乡",
+      "pay": "30-60K·16薪",
+      "exp": "3-5年",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "大模型",
+      "industry": "待核实",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "生成模型"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/225edc80cb172f1c0nB72dW8EQ~~/"
+    },
+    {
+      "title": "大模型应用开发工程师",
+      "company": "歌尔",
+      "loc": "北京海淀区学院路",
+      "pay": "40-45K",
+      "exp": "3-5年",
+      "edu": "硕士",
+      "kind": "应用",
+      "cat": "大模型",
+      "industry": "待核实",
+      "own": "民企",
+      "ref": 3,
+      "skills": [
+        "大模型",
+        "部署"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/225edc80cb172f1c0nB72dW8EQ~~/"
+    },
+    {
+      "title": "大模型应用开发工程师",
+      "company": "中国科学院计算机网络信息中心",
+      "loc": "北京海淀区中关村",
+      "pay": "18-30K·14薪",
+      "exp": "1-3年",
+      "edu": "硕士",
+      "kind": "应用",
+      "cat": "智能体",
+      "industry": "互联网",
+      "own": "科研院所",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "智能体"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/225edc80cb172f1c0nB72dW8EQ~~/"
+    },
+    {
+      "title": "大模型应用开发工程师",
+      "company": "谷川科技",
+      "loc": "北京通州区果园",
+      "pay": "14-20K",
+      "exp": "3-5年",
+      "edu": "本科",
+      "kind": "应用",
+      "cat": "大模型",
+      "industry": "待核实",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "检索与搜索",
+        "RAG",
+        "LangChain",
+        "LangGraph"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/225edc80cb172f1c0nB72dW8EQ~~/"
+    },
+    {
+      "title": "多模态模型开发高级工程师",
+      "company": "北京清创元灵",
+      "loc": "北京海淀区西北旺",
+      "pay": "18-35K",
+      "exp": "3-5年",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "具身智能",
+      "industry": "人工智能",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "多模态",
+        "视觉",
+        "VLA"
+      ],
+      "url": "https://www.zhipin.com/zhaopin/225edc80cb172f1c0nB72dW8EQ~~/"
+    },
+    {
+      "title": "大模型应用研发工程师（python技术栈）",
+      "company": "领铄智能科技",
+      "loc": "北京海淀区上地",
+      "pay": "25-40K·14薪",
+      "exp": "3-5年",
+      "edu": "本科",
+      "kind": "应用",
+      "cat": "智能体",
+      "industry": "待核实",
+      "own": "待核实",
+      "ref": 0,
+      "skills": [
+        "大模型",
+        "智能体",
+        "RAG",
+        "微调",
+        "多智能体",
+        "Python",
+        "规划决策"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/47c8d11d5937f85f1HB-3t-7Ew~~/"
+    },
+    {
+      "title": "Agent应用研发工程师",
+      "company": "BOSS直聘",
+      "loc": "北京朝阳区西坝河",
+      "pay": "25-50K·16薪",
+      "exp": "1-3年",
+      "edu": "硕士",
+      "kind": "应用",
+      "cat": "智能体",
+      "industry": "人力资源服务",
+      "own": "民企",
+      "ref": 2,
+      "skills": [
+        "大模型",
+        "智能体",
+        "规划决策"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/47c8d11d5937f85f1HB-3t-7Ew~~/"
+    },
+    {
+      "title": "大模型应用风险算法工程师-北京",
+      "company": "滴滴",
+      "loc": "北京昌平区回龙观",
+      "pay": "25-40K·15薪",
+      "exp": "3-5年",
+      "edu": "本科",
+      "kind": "算法",
+      "cat": "大模型",
+      "industry": "互联网",
+      "own": "民企",
+      "ref": 1,
+      "skills": [
+        "大模型",
+        "智能体",
+        "工作流"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/3dc3213549adea750nB_3NS8Fw~~/"
+    },
+    {
+      "title": "蚂蚁集团-大模型应用算法专家-北京",
+      "company": "蚂蚁集团",
+      "loc": "北京海淀区万柳",
+      "pay": "30-60K·15薪",
+      "exp": "1-3年",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "智能体",
+      "industry": "互联网",
+      "own": "民企",
+      "ref": 5,
+      "skills": [
+        "大模型",
+        "智能体",
+        "多智能体",
+        "强化学习"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/3dc3213549adea750nB_3NS8Fw~~/"
+    },
+    {
+      "title": "大模型应用算法工程师-北京/上海",
+      "company": "美团",
+      "loc": "北京朝阳区望京",
+      "pay": "35-50K",
+      "exp": "3-5年",
+      "edu": "硕士",
+      "kind": "算法",
+      "cat": "大模型",
+      "industry": "互联网",
+      "own": "民企",
+      "ref": 1,
+      "skills": [
+        "大模型"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/3dc3213549adea750nB_3NS8Fw~~/"
+    },
+    {
+      "title": "大模型应用开发工程师（base北京）",
+      "company": "BOSS直聘",
+      "loc": "北京朝阳区太阳宫",
+      "pay": "30-60K·16薪",
+      "exp": "1-3年",
+      "edu": "本科",
+      "kind": "应用",
+      "cat": "智能体",
+      "industry": "人力资源服务",
+      "own": "民企",
+      "ref": 2,
+      "skills": [
+        "大模型",
+        "智能体"
+      ],
+      "url": "https://m.zhipin.com/zhaopin/3dc3213549adea750nB_3NS8Fw~~/"
+    }
+  ]
+}
