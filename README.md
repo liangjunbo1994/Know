@@ -1,6 +1,12 @@
-# Know · 深度学习与智能系统
+# Know · 职位、学习与简历
 
-[在线阅读](https://liangjunbo1994.github.io/Know/) · [Markdown 总纲](深度学习与智能系统学习地图.md)
+1. [职位](01-职位/README.md) · 北京技术岗位检索与样本管理
+2. [学习](02-学习/) · 深度学习与智能系统学习地图和正文
+3. [简历](03-简历/README.md) · 个人简历与投递版本，仅本地保存
+
+## 学习地图
+
+[在线阅读](https://liangjunbo1994.github.io/Know/) · [Markdown 总纲](02-学习/深度学习与智能系统学习地图.md)
 
 00–02 与 07 共 32 篇正文，带链接的专题可阅读，从[第一篇](https://liangjunbo1994.github.io/Know/#read-00-01)开始。其余专题为学习大纲。
 
@@ -8,8 +14,8 @@
 
 主线按 00 → 01 → 03 → 06 → 07 → 09 → 10 学习，视觉与多模态线按 02 → 04 → 08 → 11。结构与维护守则见 [AGENTS.md](AGENTS.md)。[深度学习基础](https://liangjunbo1994.github.io/Know/#m01) 共四篇，依次讲学习原理、信息传递、Transformer 的完整计算和训练诊断。文件编号用于保持链接稳定，阅读顺序以总纲为准。
 
-新增正文放在对应模块目录，文件名使用固定编号加专题名（如 `02-现代网络结构.md`），一级标题与专题名一致。保留已有编号以兼容书签。
+新增正文放在 `02-学习/` 下的对应模块目录，文件名使用固定编号加专题名（如 `02-现代网络结构.md`），一级标题与专题名一致。保留已有编号以兼容书签。
 
-使用 Python 3.10+ 安装 `python3 -m pip install -r web/requirements.txt`，运行 `python3 web/build.py`，然后打开 `index.html`。
+使用 Python 3.10+ 安装 `python3 -m pip install -r web/requirements.txt`，运行 `python3 web/build.py --site`，然后打开 `index.html`。
 
 推送至 main 后，GitHub Actions 从总纲与网页模板重新生成页面，仅将生成的首页发布到 GitHub Pages。

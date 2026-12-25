@@ -6,7 +6,8 @@ import sys
 import markdown
 
 root = Path(__file__).resolve().parent.parent
-text = (root / "深度学习与智能系统学习地图.md").read_text(encoding="utf8")
+study = root / "02-学习"
+text = (study / "深度学习与智能系统学习地图.md").read_text(encoding="utf8")
 intro, *parts = text.split("\n## ")
 assert parts
 menu, blocks = [], []
@@ -16,7 +17,7 @@ for i, part in enumerate(parts):
     header, _, *lines = part.strip().splitlines()
     num, title = header.split(" ", 1)
     assert num == f"{i:02d}" and lines
-    folder = root / f"{num}-{title}"
+    folder = study / f"{num}-{title}"
     sections = []
     j = 0
     for line in lines:
@@ -82,7 +83,7 @@ for i, part in enumerate(parts):
 
 if "--scaffold" in sys.argv:
     for name in ("papers", "implementations", "notebooks", "assets", "projects"):
-        (root / name).mkdir(exist_ok=True)
+        (study / name).mkdir(exist_ok=True)
 articles = []
 for k, (key, topic, num, module, body) in enumerate(lessons):
     prev = (f'<a href="#{lessons[k-1][0]}">← {lessons[k-1][1]}</a>'
@@ -99,7 +100,9 @@ for key, value in dict(menu="".join(menu), blocks="\n".join(blocks), modules=len
 assert "{{" not in page
 assert set(re.findall('href="#(m[0-9]+)"', page)) == set(re.findall('id="(m[0-9]+)"', page))
 assert not set(re.findall(r'href="#([^"]+)"', page)).difference(re.findall(r' id="([^"]+)"', page))
-output = root / "_site" if "--site" in sys.argv else root
-output.mkdir(exist_ok=True)
-(output / "index.html").write_text(page, encoding="utf8")
-print(f"{len(parts)} modules / {count} topics; navigation checked")
+(root / "index.html").write_text(page, encoding="utf8")
+if "--site" in sys.argv:
+    output = root / "_site"
+    output.mkdir(exist_ok=True)
+    (output / "index.html").write_text(page, encoding="utf8")
+print(f"{len(parts)} modules / {count} topics / {len(lessons)} articles; navigation checked")

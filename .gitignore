@@ -6,3 +6,8 @@
 __pycache__/
 /.venv/
 /_site/
+
+# Local job snapshots and private resume files
+/01-职位/本地数据/
+/03-简历/*
+!/03-简历/README.md
