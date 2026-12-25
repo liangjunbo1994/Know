@@ -77,3 +77,5 @@ footer{margin:24px 0;border-top:1px solid var(--rule);padding-top:18px}
 .matrix>*{align-self:stretch}
 #method{white-space:nowrap}
 @media(max-width:460px){.heading small{font-size:11px}.heading{gap:4px}.coverage{text-align:left;margin-right:0}.count{flex-wrap:wrap;gap:6px}.matrix small{font-size:10px}}
+
+@media(max-width:480px){header span{display:none}header a{font-size:13px}}

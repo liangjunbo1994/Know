@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>梁军博 · 大模型与 NLP 算法工程师 | Know</title>
+<style>
+:root{--blue:#244fd4;--ink:#152443;--muted:#526483;--rule:#dce3ef}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.8 system-ui,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+header{border-bottom:1px solid var(--rule)}
+header div,main,footer{width:min(1040px,90%);margin:auto}
+header div,footer{display:flex;align-items:center;gap:24px;font-size:14px;padding:15px 0}
+.brand{font:bold 27px system-ui;letter-spacing:-1px;color:var(--ink)}
+.brand:before{content:"";display:inline-block;width:23px;height:20px;margin-right:11px;background:repeating-linear-gradient(90deg,var(--blue) 0 5px,transparent 5px 9px);transform:skew(-24deg)}
+button{margin-left:auto;border:1px solid var(--rule);background:white;font:inherit;color:var(--blue);border-radius:6px;padding:6px 14px;cursor:pointer}
+button:hover{background:#eef4ff}
+main{display:grid;grid-template-columns:180px minmax(0,1fr);gap:0 50px}
+.intro{grid-column:1/-1;padding:48px 0 36px;border-bottom:2px solid var(--ink);display:grid;grid-template-columns:180px minmax(0,1fr);gap:8px 50px;align-items:center}
+h1,h2,h3,p,ul{margin:0}
+h1{font-size:48px;line-height:1.25;letter-spacing:.05em}
+h2{font-size:25px;line-height:1.35}
+.intro p{grid-column:2;color:var(--muted);max-width:46em}
+nav{position:sticky;top:32px;align-self:start;padding-top:30px}
+nav a{display:block;padding:6px 0;font-size:15px;color:var(--muted)}
+nav a:before{content:attr(data-index);font:13px monospace;color:var(--blue);margin-right:16px}
+section{padding:32px 0;border-bottom:1px solid var(--rule)}
+section h2{font-size:16px;color:var(--blue);margin-bottom:18px;letter-spacing:.1em}
+article+article{border-top:1px solid var(--rule);margin-top:24px;padding-top:22px}
+h3{font-size:21px;line-height:1.45}
+h3+p{margin:7px 0 10px;color:var(--muted)}
+h3+p strong{color:var(--blue)}
+ul{padding-left:1.15em}li+li{margin-top:5px}li::marker{color:var(--blue)}
+footer{justify-content:space-between;color:var(--muted);padding:24px 0}
+@media(max-width:760px){
+header div{gap:12px;font-size:12px}.brand{font-size:21px}.brand:before{width:14px;height:15px;margin-right:6px}button{padding:5px 7px}
+main,.intro{display:block}.intro{padding:28px 0}h1{font-size:36px}.intro h2{font-size:20px;margin:10px 0}nav{display:flex;position:static;justify-content:space-between;padding-top:12px}nav a:before{display:none}nav a{font-size:14px}section{padding:22px 0}body{font-size:15px}h3{font-size:19px}}
+@page{size:A4;margin:13mm 15mm}
+@media print{
+header,footer,nav{display:none}main,.intro{display:block;width:auto}.intro{padding:0 0 8pt}
+body{font-size:9.5pt;line-height:1.48}h1{display:inline;font-size:22pt}.intro h2{display:inline;font-size:13pt;margin-left:20pt}.intro p{margin-top:5pt;max-width:none}
+section{padding:8pt 0}section h2{margin:0 0 4pt;font-size:11pt}h3{font-size:11pt}h3+p{margin:2pt 0}article+article{margin-top:6pt;padding-top:5pt}li+li{margin-top:1pt}article{break-inside:avoid}}
+</style>
+<header><div><a class="brand" href="../">Know</a><a href="../">学习地图</a><a href="../jobs/">北京算法岗位</a><button onclick="window.print()">打印 / PDF</button></div></header>
+<main id="top">{{resume}}</main>
+<footer>梁军博 · 个人简历<a href="#top">回到顶部 ↑</a></footer>
+</html>

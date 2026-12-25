@@ -103,9 +103,30 @@ assert "{{" not in page
 assert set(re.findall('href="#(m[0-9]+)"', page)) == set(re.findall('id="(m[0-9]+)"', page))
 assert not set(re.findall(r'href="#([^"]+)"', page)).difference(re.findall(r' id="([^"]+)"', page))
 (root / "index.html").write_text(page, encoding="utf8")
+def build_resume():
+    # Only read the reviewed public document, never enumerate private drafts.
+    source = (root / "03-简历/公开版.md").read_text(encoding="utf8")
+    intro, *sections = source.split("\n## ")
+    role, *sections = sections
+    links, content = [], []
+    for i, section in enumerate(sections, 1):
+        heading, *projects = section.split("\n### ")
+        label = escape(heading.splitlines()[0])
+        links.append(f'<a href="#part{i}" data-index="{i:02}">{label}</a>')
+        body = markdown.markdown("## " + heading)
+        for project in projects:
+            body += "<article>" + markdown.markdown("### " + project) + "</article>"
+        content.append(f'<section id="part{i}">{body}</section>')
+    bio = markdown.markdown(intro + "\n## " + role)
+    html = f'<div class="intro">{bio}</div><nav aria-label="简历目录">{"".join(links)}</nav><div>{"".join(content)}</div>'
+    return (root / "web/resume.html").read_text(encoding="utf8").replace("{{resume}}", html)
+
+
 if "--site" in sys.argv:
     output = root / "_site"
     output.mkdir(exist_ok=True)
+    (output / "resume").mkdir(exist_ok=True)
+    (output / "resume/index.html").write_text(build_resume(), encoding="utf8")
     jobs = root / "web/jobs"
     snapshot = json.loads((jobs / "data.json").read_text(encoding="utf8"))
     assert all(j["loc"].startswith("北京") and "后端" not in j["title"]

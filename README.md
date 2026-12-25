@@ -2,7 +2,7 @@
 
 1. [北京算法岗位观察](https://liangjunbo1994.github.io/Know/jobs/) · [职位样本说明](01-职位/README.md)
 2. [学习](02-学习/) · 深度学习与智能系统学习地图和正文
-3. [简历](03-简历/README.md) · 个人简历与投递版本，仅本地保存
+3. [个人简历](https://liangjunbo1994.github.io/Know/resume/) · [版本说明](03-简历/README.md)
 
 ## 学习地图
 
@@ -18,4 +18,4 @@
 
 使用 Python 3.10+ 安装 `python3 -m pip install -r web/requirements.txt`，运行 `python3 web/build.py --site`，然后打开 `index.html`。
 
-推送至 main 后，GitHub Actions 从总纲与网页模板重新生成页面，将学习首页与北京算法岗位分析页发布到 GitHub Pages。
+推送至 main 后，GitHub Actions 从总纲与网页模板重新生成页面，将学习首页、北京算法岗位分析页和公开简历发布到 GitHub Pages。
