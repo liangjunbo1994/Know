@@ -106,19 +106,18 @@ assert not set(re.findall(r'href="#([^"]+)"', page)).difference(re.findall(r' id
 def build_resume():
     # Only read the reviewed public document, never enumerate private drafts.
     source = (root / "03-简历/公开版.md").read_text(encoding="utf8")
-    intro, *sections = source.split("\n## ")
-    role, *sections = sections
-    links, content = [], []
-    for i, section in enumerate(sections, 1):
-        heading, *projects = section.split("\n### ")
-        label = escape(heading.splitlines()[0])
-        links.append(f'<a href="#part{i}" data-index="{i:02}">{label}</a>')
-        body = markdown.markdown("## " + heading)
-        for project in projects:
-            body += "<article>" + markdown.markdown("### " + project) + "</article>"
-        content.append(f'<section id="part{i}">{body}</section>')
-    bio = markdown.markdown(intro + "\n## " + role)
-    html = f'<div class="intro">{bio}</div><nav aria-label="简历目录">{"".join(links)}</nav><div>{"".join(content)}</div>'
+    pages = []
+    for page_source in source.split("<!-- page -->"):
+        intro, *sections = page_source.split("\n## ")
+        blocks = [markdown.markdown(intro)]
+        for section in sections:
+            heading, *projects = section.split("\n### ")
+            body = markdown.markdown("## " + heading, extensions=["tables"])
+            for project in projects:
+                body += "<article>" + markdown.markdown("### " + project) + "</article>"
+            blocks.append(f"<section>{body}</section>")
+        pages.append('<div class="sheet">' + "".join(blocks) + "</div>")
+    html = "".join(pages)
     return (root / "web/resume.html").read_text(encoding="utf8").replace("{{resume}}", html)
 
 
@@ -127,6 +126,7 @@ if "--site" in sys.argv:
     output.mkdir(exist_ok=True)
     (output / "resume").mkdir(exist_ok=True)
     (output / "resume/index.html").write_text(build_resume(), encoding="utf8")
+    shutil.copyfile(root / "03-简历/公开版.pdf", output / "resume/resume.pdf")
     jobs = root / "web/jobs"
     snapshot = json.loads((jobs / "data.json").read_text(encoding="utf8"))
     assert all(j["loc"].startswith("北京") and "后端" not in j["title"]
