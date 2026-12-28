@@ -58,6 +58,8 @@ for i, part in enumerate(parts):
             headings = re.findall(r"^## (.+) <!-- (read-[\w-]+) -->$", source, re.M)
             source = re.sub(r" <!-- (read-[\w-]+) -->", r" {#\1}", source)
             body = markdown.markdown(source, extensions=["tables", "fenced_code", "attr_list"])
+            assert not any(re.search(r"\n\s*(?:-\s|\d+\.\s)", m.group(1))
+                           for m in re.finditer(r"<p>([\s\S]*?)</p>", body)), f"Unrendered list in {path}"
             if headings:
                 toc = "".join(f'<a href="#{anchor}">{escape(label)}</a>'
                               for label, anchor in headings)
