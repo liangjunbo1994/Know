@@ -133,6 +133,20 @@ if "--site" in sys.argv:
                and j["kind"] in {"算法", "应用"} and j["cat"]
                and len(j["skills"]) == len(set(j["skills"])) for j in snapshot["jobs"])
     assert sum(snapshot["summary"][k] for k in ("民企", "国央企", "科研院所", "待核实")) == snapshot["total"]
+    # Never ship raw JD bodies, local import metadata or tracking parameters.
+    allowed = set("title company loc pay exp edu kind cat industry own ref url skills state sections".split())
+    assert set(snapshot) == set("date total summary sources jobs checked candidates full groups".split())
+    assert snapshot["candidates"] - snapshot["full"] == sum("sections" not in j for j in snapshot["jobs"])
+    vocabulary = {term for group in snapshot["groups"].values() for term in group}
+    for job in snapshot["jobs"]:
+        assert set(job) <= allowed and job["state"] in {"完整 JD", "仅摘要", "已关闭", "已过期"}
+        assert re.fullmatch(r"https://(?:www|m)\.zhipin\.com/(?:job_detail/[\w~-]+\.html|zhaopin/[\w~-]+/)",job["url"])
+        assert ("sections" in job) == (job["state"] != "仅摘要") == ("/job_detail/" in job["url"])
+        if "sections" in job:
+            sections = job["sections"]
+            assert set(sections) == {"work", "need", "plus", "other"}
+            assert all(len(terms) == len(set(terms)) for terms in sections.values())
+            assert set(job["skills"]) == set().union(*sections.values()) <= vocabulary
     (output / "jobs").mkdir(exist_ok=True)
     for filename in ("index.html", "style.css", "app.js", "data.json"):
         shutil.copyfile(jobs / filename, output / "jobs" / filename)
