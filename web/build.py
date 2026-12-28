@@ -136,7 +136,7 @@ if "--site" in sys.argv:
                and len(j["skills"]) == len(set(j["skills"])) for j in snapshot["jobs"])
     assert sum(snapshot["summary"][k] for k in ("民企", "国央企", "科研院所", "待核实")) == snapshot["total"]
     # Never ship raw JD bodies, local import metadata or tracking parameters.
-    allowed = set("title company loc pay exp edu kind cat industry own ref url skills state sections".split())
+    allowed = set("title company loc pay exp edu kind cat industry own ref url skills state sections wording".split())
     assert set(snapshot) == set("date total summary sources jobs checked search full groups".split())
     search = snapshot["search"]
     assert set(search) == set("terms pages cards unique beijing previous rechecked excluded".split())
@@ -156,12 +156,56 @@ if "--site" in sys.argv:
         link = re.fullmatch(r"https://(?:www|m)\.zhipin\.com/job_detail/([\w~-]+)\.html",job["url"])
         assert link and link[1] not in ids
         ids.add(link[1])
+        assert job["wording"].keys() <= {"了解","熟悉","掌握","熟练","精通","经验或实践","可选措辞"}
+        assert all(set(v) <= set(job["skills"]) and len(v) == len(set(v)) for v in job["wording"].values())
         sections = job["sections"]
         assert set(sections) == {"work", "need", "plus", "other"}
         assert all(len(terms) == len(set(terms)) for terms in sections.values())
         assert set(job["skills"]) == set().union(*sections.values()) <= vocabulary
-    (output / "jobs").mkdir(exist_ok=True)
-    for filename in ("index.html", "style.css", "app.js", "data.json"):
-        shutil.copyfile(jobs / filename, output / "jobs" / filename)
+    site_jobs = output / "jobs"
+    site_jobs.mkdir(exist_ok=True)
+    for filename in ("style.css", "app.js", "data.json", "reports.js", "reports.css"):
+        shutil.copyfile(jobs / filename, site_jobs / filename)
+
+    # 只将手写能力说明、项目练习与站内学习链接编入公开报告。
+    lesson_names = {key[5:]: name for key, name, *_ in lessons}
+    guide, tracks = {}, {}
+    for line in (jobs / "guide.txt").read_text(encoding="utf8").splitlines():
+        term, intro, exercise, *lesson = line.split("|")
+        assert intro and exercise and term not in guide and len(lesson) <= 1
+        assert not lesson or lesson[0] in lesson_names, term
+        guide[term] = [intro, exercise, *lesson]
+    assert guide.keys() == vocabulary, guide.keys() ^ vocabulary
+    for line in (jobs / "tracks.txt").read_text(encoding="utf8").splitlines():
+        if line.startswith("#"):
+            key, title, intro, exercise, lesson = line[1:].split("|")
+            assert key not in tracks and lesson in lesson_names
+            tracks[key] = dict(title=title, intro=intro, exercise=exercise, lesson=lesson, tasks=[])
+        else:
+            name, detail, terms = line.split("|")
+            assert set(terms.split(",")) <= vocabulary, name
+            tracks[key]["tasks"].append([name, detail, terms.split(",")])
+    assert tracks.keys() == {j["cat"] for j in snapshot["jobs"] if j["kind"] != "应用"} | {"应用研发"}
+    assert all(track["tasks"] for track in tracks.values())
+    (site_jobs / "guide.json").write_text(json.dumps(
+        dict(guide=guide, tracks=tracks, lessons=lesson_names), ensure_ascii=False), encoding="utf8")
+
+    routes = {"": "岗位总览", "skills": "技能详解", "tracks": "方向画像", "compare": "需求对比"}
+    for path, label in routes.items():
+        base = "../" if path else "./"
+        target = site_jobs / path
+        target.mkdir(exist_ok=True)
+        nav = "".join(
+            f'<a href="{base}{route + "/" if route else ""}"' +
+            (' aria-current="page"' if route == path else '') + f'>{name}</a>'
+            for route, name in routes.items())
+        header = (f'<header><div class="wrap"><a class="brand" href="{base}../">Know</a>'
+                  f'<span>职位分析</span><a href="{base}../resume/">个人简历</a>'
+                  f'<a href="{base}../">学习地图 ↗</a></div></header>'
+                  f'<nav aria-label="北京岗位分析"><div class="wrap">{nav}</div></nav>')
+        template = "reports.html" if path else "index.html"
+        content = (jobs / template).read_text(encoding="utf8")
+        content = content.replace("{{header}}", header).replace("{{path}}", path).replace("{{title}}", label)
+        (target / "index.html").write_text(content, encoding="utf8")
     (output / "index.html").write_text(page, encoding="utf8")
 print(f"{len(parts)} modules / {count} topics / {len(lessons)} articles; navigation checked")

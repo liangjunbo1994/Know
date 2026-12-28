@@ -180,3 +180,32 @@ mark{background:#dceaff;color:#1543ac;padding:0 2px}
   .matrix{grid-template-columns:1.3fr repeat(6,1fr)}.matrix b{font-size:14px}
   .count p{flex:1;min-width:116px}
 }
+nav{border-bottom:1px solid var(--rule);background:#fff}
+nav .wrap{display:flex;gap:38px}
+nav a{padding:12px 0 11px;font-weight:550;font-size:14px;color:var(--muted);border-bottom:3px solid transparent}
+nav a:hover,nav a[aria-current]{color:var(--accent)}
+nav a[aria-current]{border-color:currentColor}
+.heading{margin-top:22px}
+#highlights{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--rule);background:#f5f8fe}
+#highlights a{padding:17px 22px;display:grid;align-content:start;gap:4px;color:var(--ink)}
+#highlights a+a{border-left:1px solid var(--rule)}
+#highlights small,.jump,.guide-link{font-size:13px;color:var(--accent);font-weight:600}
+#highlights small span{float:right}
+#highlights strong{font-size:clamp(15px,1.35vw,18px)}
+#highlights a:hover{background:#eaf1ff}
+.guide-link{margin-right:16px}
+#skills~a{display:block;margin:8px 0}
+.overview{margin:12px 0 28px}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+nav a:hover,#highlights a:hover{ text-decoration:none }
+#notes{padding:15px 0;border-block:1px solid var(--rule)}
+@media(max-width:760px){
+  nav .wrap{justify-content:space-between;gap:4px}
+  nav a{font-size:13px;padding:10px 0 8px}
+  #highlights{display:block}
+  #highlights a{display:flex;align-items:baseline;gap:10px;padding:11px 10px}
+  #highlights a+a{border-left:0;border-top:1px solid var(--rule)}
+  #highlights strong{font-size:13px}
+  #highlights small{white-space:nowrap;font-size:12px}
+  #highlights p{display:none}
+}

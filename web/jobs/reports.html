@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{title}} · 北京算法岗位 · Know</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../reports.css">
+<script src="../reports.js" defer></script>
+</head>
+<body id="top" data-page="{{path}}">
+{{header}}
+<main class="wrap report">
+<div class="report-heading"><div><small id="stamp">BOSS 直聘 · 北京</small><h1>{{title}}</h1></div><div id="context"></div></div>
+<div id="view"><p role="status">正在载入岗位统计…</p></div>
+<details id="notes">
+<summary>统计方法与样本限制</summary>
+<p id="methodText"></p>
+<p>按北京职位详情 ID 去重，先复核职责再分类。只计已得到正文、未见关闭或过期的入选岗位。每岗只分一个主方向，技术标签可以交叉。同一技能在一份 JD 内只计一次，多个段落的计数不能相加。</p>
+<p>任职要求可能包含多选一的工具或经验。优先项包括加分、优先、更佳等措辞。自动分段、别名归并和上下文识别可能有误，请结合岗位实际要求判断。</p>
+<p>技能说明、项目建议和练习是根据任务整理的准备思路。统计反映样本中的提及情况。部分关键词是上位概念，例如微调包含 SFT 和 LoRA，强化学习包含 PPO、GRPO 和 RLHF。不同词可能命中同一句话。</p>
+<a href="../#notes">查看检索范围与完整口径 ↗</a>
+</details>
+<footer>Know　 /　 北京算法岗位<a href="#top">回到顶部 ↑</a></footer>
+</main>
+</body></html>

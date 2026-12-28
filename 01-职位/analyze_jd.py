@@ -10,6 +10,11 @@ import unicodedata
 # 词典按用途分组。相关方法与上位概念允许交叉，同一标签每岗只计一次。
 GROUPS = {
     "模型训练与对齐": {
+        "QLoRA": "qlora", "数据标注": "数据标注|标注(?:数据|规范|质量|工具|体系)|样本标注|人工标注",
+        "数据质量": "数据质量|样本质量|语料质量|数据质检|数据去重|标注质量|数据配比|语料配比",
+        "实验设计": "实验设计|设计.{0,4}实验|消融|对照实验|对比实验|实验对比|ablation",
+        "错误分析": "bad[ -]?cases?|错误分析|错例|失败案例|失败样本|误差分析|问题归因|效果归因|失败归因|劣化分析",
+        "评测集与指标": "评测集|测试集|验证集|评估集|评测数据|评价指标|评估指标|评测指标|指标体系|评测体系|评估体系|benchmark[s]?",
         "Transformer": "transformers?", "MoE": "moe|混合专家", "预训练": "预训练|pre[- ]?train(?:ing)?|cpt",
         "后训练": "后训练|post[- ]?train(?:ing)?", "微调": "微调|精调|fine[- ]?tun(?:e|ing)|sft|q?lora",
         "SFT": "sft|指令微调|有监督微调|监督式微调", "LoRA": "q?lora", "蒸馏": "蒸馏|distillation",
@@ -22,6 +27,9 @@ GROUPS = {
         "数据清洗": "数据清洗|清洗数据|语料清洗", "长上下文": "长上下文|长文本|long context",
     },
     "智能体与编排": {
+        "多轮对话": "多轮(?:交互|对话|会话)|对话状态|multi[- ]turn",
+        "意图识别": "意图(?:识别|理解|分类|分析)|query理解|query解析|查询理解",
+        "智能体评测": "(?:agent|智能体).{0,6}(?:评测|评估|评价)|(?:评测|评估).{0,4}(?:agent|智能体)|任务成功率",
         "Harness": "harness", "CoT": "cot|思维链|chain of thought", "Agent Skills": "agent skills?|技能编排",
         "提示词": "提示词|提示工程|prompts?|prompting", "工具调用": "工具调用|调用工具|(?:function|tool)[ -]?(?:call(?:ing|s)?|use)|函数调用",
         "任务规划": "任务(?:拆解|规划|分解)|自主规划|planning|多步规划", "记忆机制": "记忆(?:机制|管理|模块|系统|能力)|[长短]期记忆|memory|memories",
@@ -44,7 +52,11 @@ GROUPS = {
         "Elasticsearch": "elasticsearch|elastic search", "Neo4j": "neo4j",
     },
     "推理与系统": {
-        "训练框架": "训练框架|megatron|deepspeed|fsdp", "推理框架": "推理框架|vllm|sglang|tensorrt",
+        "显存与内存": "显存|显存占用|内存优化|内存复用|显存管理|内存占用",
+        "吞吐与延迟": "吞吐|时延|延迟|低延时|latency|throughput|ttft|tpot|qps",
+        "通信优化": "集合通信|通信优化|优化通信|通信开销|通信性能|通信瓶颈|通信效率|all[ -]?reduce",
+        "编译优化": "编译器|编译优化|图优化|编译加速|mlir|tvm|torch[ .]compile",
+        "veRL": "verl", "训练框架": "训练框架|megatron|deepspeed|fsdp", "推理框架": "推理框架|vllm|sglang|tensorrt",
         "分布式训练": "分布式.{0,5}训练|多机多卡|多卡训练|并行训练|训练并行|distributed training",
         "推理优化": "推理.{0,4}(?:优化|加速)|模型加速|inference optimization", "量化压缩": "模型压缩|(?:模型|权重|低比特|推理|混合精度)量化|量化(?:感知|压缩|剪枝|技术|部署)|qat|ptq|int[48]|quantization|smoothquant",
         "部署": "部署|deployment|serving", "并行计算": "并行计算|张量并行|流水线并行|数据并行|tensor parallel|pipeline parallel",
@@ -84,6 +96,24 @@ GROUPS = {
         "PyTorch": "pytorch|torch", "TensorFlow": "tensorflow|tensor flow", "Pandas": "pandas", "NumPy": "numpy",
         "Scikit-learn": "scikit[ -]?learn|sklearn", "Linux": "linux", "Git": "git", "FastAPI": "fastapi", "OpenCV": "opencv",
     },
+    "工程与业务实践": {
+        "数据结构与算法": "数据结构|算法基础|算法功底|基础算法|算法设计能力|常用算法|算法与编程",
+        "数学基础": "数学基础|数学功底|数学理论|概率论|概率统计|线性代数|数理统计|优化理论|最优化|数学建模",
+        "编码与工程能力": "编程(?:能力|基础|功底|经验)|编码(?:能力|基础|功底|习惯|规范)|工程(?:化)?(?:能力|基础|功底)|代码(?:质量|能力|规范)",
+        "线上监控": "监控|线上观测|可观测|埋点|链路追踪|日志分析",
+        "稳定性与容错": "稳定性|容错|故障恢复|容灾|限流|重试|降级|高可用|异常恢复",
+        "成本优化": "降本|降低.{0,8}成本|节约.{0,8}成本|成本.{0,5}(?:优化|控制|降低|分析|治理|管理)|优化.{0,8}成本",
+        "项目与实战经验": "落地经验|落地案例|落地项目|上线经验|项目经验|项目经历|项目实践|项目实战|实战经验|生产环境经验",
+        "需求分析": "需求分析|需求理解|业务理解|理解业务|业务需求|业务痛点|需求拆解|问题抽象",
+        "沟通协作": "沟通|跨团队|跨部门|团队合作|团队协作|协作能力|协调能力|协同能力|协作精神",
+    },
+    "研究与成果": {
+        "论文与会议": "论文|顶会|顶刊|学术会议|国际会议|学术期刊|neurips|iclr|icml|cvpr|iccv|emnlp|eccv",
+        "方法复现": "复现|复刻.{0,4}(?:模型|论文)|重现.{0,4}论文",
+        "开源参与": "开源贡献|开源社区.{0,8}贡献|开源项目.{0,10}(?:贡献|维护|提交)|参与.{0,6}开源项目|开源作品|开源项目经验|开源项目经历|贡献.{0,6}开源|开源社区经历",
+        "竞赛经历": "竞赛|算法比赛|算法大赛|建模比赛|kaggle|acm|icpc|天池大赛",
+        "英语能力": "英语|英文(?:文献|论文|资料|能力|阅读|读写|技术|文档|水平|沟通)|阅读英文",
+    },
     "方向词": {
         "大模型": "大模型|大语言模型|大规模语言模型|m?llms?|大视觉语言模型|large language models?",
         "智能体": "智能体|agents?|agentic|multiagents?", "深度学习": "深度学习|deep learning", "机器学习": "机器学习|ml|machine learning",
@@ -107,7 +137,27 @@ def norm(s):
     s = re.sub("[\u200b-\u200f\ufeff]", "", s)
     return re.sub(r"(?<=[一-龥]) +(?=[一-龥])", "", s).strip()
 
-def section_skills(body, start="work", needs_from=None):
+def wording_hits(clause, terms):
+    # 仅记录邻近措辞。并列技能可共用动词，不能据此判定熟练度或硬门槛。
+    for part in re.split(r"[,!?。•]", clause):
+        for term in sorted(terms):
+            match = PATTERNS[term].search(part)
+            if not match:
+                continue
+            cues = []
+            prefix = part[max(0, match.start()-40):match.start()]
+            verbs = re.findall("精通|熟练(?:掌握|使用|运用)?|熟悉|掌握|了解", prefix)
+            if verbs:
+                cues.append(verbs[-1][:2])
+            if re.search("经验|经历|案例|实战|实践", part):
+                cues.append("经验或实践")
+            if re.search("至少[一1][种门个项款]|任一|任选|任意[一1][种门个项款]|其中[一1][种门个项款]|[一1][种门个项款]以上|其中之一", part):
+                cues.append("可选措辞")
+            if cues:
+                yield term, cues, part
+
+
+def section_skills(body, start="work", needs_from=None, evidence=None):
     sections = {"work":set(), "need":set(), "plus":set(), "other":set()}
     part = start
     # 详情可能把职责与要求拼在同一行，先还原明确的段落边界。
@@ -127,7 +177,10 @@ def section_skills(body, start="work", needs_from=None):
             part = "other"
         for clause in re.split(r"[;；。]|,(?=(?:熟悉|有|具备|对|了解)[^,;。]{0,48}(?:优先|加分|更佳))",line):
             dest = "plus" if re.search("优先|加分|更佳",clause) else part
-            sections[dest].update(k for k,p in PATTERNS.items() if p.search(clause))
+            terms = {k for k,p in PATTERNS.items() if p.search(clause)}
+            sections[dest].update(terms)
+            if evidence is not None:
+                evidence.extend((dest, term, words, phrase) for term, words, phrase in wording_hits(clause, terms))
     return {k:sorted(v) for k,v in sections.items()}
 
 def export(folder, output):

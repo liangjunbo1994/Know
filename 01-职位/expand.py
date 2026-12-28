@@ -88,7 +88,7 @@ def search_info(folder, index):
                 beijing=len(index.keys() & ids), previous=len(index.keys() - ids))
 
 
-def revisit(folder, local):
+def revisit(folder, local, reports):
     old = read_csv(folder.parent / "初筛核对/北京376岗筛选对照.csv")
     matches = defaultdict(list)
     for r in local:
@@ -102,7 +102,7 @@ def revisit(folder, local):
                        "复核":r.get("复核","待匹配"), "主方向":r.get("主方向",""),
                        "详情状态":r.get("详情状态","无唯一匹配"), "剔除原因":r.get("剔除原因",""),
                        "详情链接":r.get("详情链接","")})
-    write_csv(folder / "原376岗复核.csv", review)
+    write_csv(reports / "原376岗复核.csv", review)
     missed = Counter(r["复核"] for r in review if r["初筛结果"] == "未入选")
     return {k:missed[k] for k in ("算法", "系统", "应用", "排除", "待匹配")}
 
@@ -124,7 +124,9 @@ def skill_table(jobs):
     return rows
 
 
-def export(folder, output):
+def export(folder, output, reports=None):
+    reports = reports or folder
+    reports.mkdir(parents=True, exist_ok=True)
     baseline = read(folder.parent / "JD补采/基线.json")
     review = read(folder / "复核.json")
     index = {k:j for k,j in read(folder / "职位索引.json").items() if j["loc"].startswith("北京")}
@@ -134,7 +136,8 @@ def export(folder, output):
     missing = set(read(folder / "未取得正文.json")) - details.keys()
     assert missing <= index.keys()
     summary = company_info(index, baseline["jobs"])
-    public, local = [], []
+    public, local, phrases = [], [], []
+    names = {"work":"岗位职责", "need":"任职要求", "plus":"优先项", "other":"其他提及"}
     for i, j in index.items():
         assert uid(j["url"]) == i
         r, m = details.get(i), review["records"].get(i)
@@ -149,10 +152,19 @@ def export(folder, output):
             state = "已关闭" if r["closed"] else m.get("state", "完整 JD")
             kind, cat, reason = m["kind"], m["cat"], m["reason"]
             assert kind in ("算法","系统","应用","排除") and (kind == "排除") == bool(reason)
-            sections = section_skills(r["body"], m.get("start","work"), m.get("needsFrom"))
+            evidence = []
+            sections = section_skills(r["body"], m.get("start","work"), m.get("needsFrom"), evidence)
             if not reason:
                 fields = {k:j[k] for k in ("company","loc","pay","exp","edu","industry","own","ref","url")}
+                wording = defaultdict(set)
+                for part, term, cues, phrase in evidence:
+                    for cue in cues:
+                        wording[cue].add(term)
+                    phrases.append({"公司":j["company"], "职位":title, "岗位类型":kind, "主方向":cat, "详情状态":state,
+                                    "技能":term, "所在段落":names[part], "邻近措辞":"、".join(cues),
+                                    "正文短句（已规范空白和全角字符）":phrase, "详情链接":j["url"]})
                 public.append(dict(title=title, **fields, kind=kind, cat=cat, state=state,
+                                   wording={k:sorted(v) for k,v in wording.items()},
                                    skills=sorted(set().union(*sections.values())), sections=sections))
         local.append({"详情ID":i,"职位":j["title"],"公司":j["company"],"工作地点":j["loc"],
                       "标示薪资":j["pay"],"经验":j["exp"],"学历":j["edu"],"行业":j["industry"],"单位性质":j["own"],
@@ -160,12 +172,13 @@ def export(folder, output):
                       "来源列表关联词":"、".join(j["keys"]),"来源列表":" ".join(j["links"]),"详情链接":j["url"],
                       "正文":r["body"] if r else "",**{label:"、".join(sections.get(part,[])) for part,label in
                       [("work","职责技术"),("need","要求技术"),("plus","优先技术"),("other","其他提及")]}})
-    search["rechecked"] = revisit(folder, local)
+    search["rechecked"] = revisit(folder, local, reports)
     search["excluded"] = len(details) - len(public)
-    write_csv(folder / "分方向技能统计.csv", skill_table(public))
-    write_csv(folder / "北京岗位JD核对表.csv", local)
-    write_csv(folder / "待补采.csv", [r for r in local if not r["正文"]])
-    write_csv(folder / "已剔除.csv", [r for r in local if r["剔除原因"]])
+    write_csv(reports / "技能原句核对.csv", phrases)
+    write_csv(reports / "分方向技能统计.csv", skill_table(public))
+    write_csv(reports / "北京岗位JD核对表.csv", local)
+    write_csv(reports / "待补采.csv", [r for r in local if not r["正文"]])
+    write_csv(reports / "已剔除.csv", [r for r in local if r["剔除原因"]])
     snapshot = dict(date=baseline["date"], checked=review["date"], total=len(index), full=len(details),
                     search=search, summary=summary, sources=baseline["sources"], jobs=public,
                     groups={name:list(terms) for name,terms in GROUPS.items()})
@@ -181,5 +194,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
     parser.add_argument("--output", type=Path, default=Path(__file__).resolve().parents[1]/"web/jobs/data.json")
+    parser.add_argument("--reports", type=Path, help="另存本地表格，保留原批次")
     args = parser.parse_args()
-    export(args.folder, args.output)
+    export(args.folder, args.output, args.reports)

@@ -3,50 +3,6 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const pct = (a,b) => b ? (100*a/b).toFixed(1)+'%' : '—';
 const fields = {work:'岗位职责', need:'任职要求', plus:'优先项', other:'其他提及'};
-const guidance = {
-  大模型:'主方向按主要职责划分。这里的“大模型”按正文提及计数，也覆盖智能体、数据挖掘和检索等方向。',
-  记忆机制:'区分对话状态、长期偏好与任务经验，关注写入时机、检索准确性、更新和过期机制。',
-  任务规划:'把目标分解成带依赖关系的步骤。常见评测关注长链成功率、失败后的重规划和工具成本。',
-  算子优化:'先定位算力或显存带宽瓶颈，再检查算子融合、访存与并行方式，比较吞吐、延迟和精度。',
-  分布式训练:'关注模型、数据和优化器状态如何切分，计算与通信如何重叠，以及故障时如何恢复。',
-  CUDA:'关注线程组织、显存访问、同步和算子性能分析，结合推理框架识别实际的优化对象。',
-  VLA:'把视觉、语言指令和机器人动作关联起来。留意动作表示、轨迹数据、仿真验证和真机成功率。',
-  排序:'区分粗排、精排、重排，结合目标函数、样本偏差和在线实验判断优化空间。',
-  召回:'从大规模候选集中选出相关项目，通常需要平衡召回率、覆盖度、延迟和计算成本。',
-  知识图谱:'从实体与关系抽取开始，经消歧、融合、入图、图查询与验证，支撑多跳检索和推理。',
-  Spark:'常用于大规模样本构建、离线特征计算和数据分析，重点是分区、数据倾斜和作业成本。上游数据口径会直接影响训练样本。',
-  Python:'常用于数据处理、模型实验和评测脚本。看同岗框架可以区分训练、数据分析和应用开发。',
-  PyTorch:'关注用张量实现模型、组织训练循环、调试损失与性能。在分布式岗位中还会涉及显存管理和训练并行。',
-  TensorFlow:'部分岗位会把 TensorFlow 和 PyTorch 并列为可选框架，可在原 JD 中确认是否要求同时掌握。',
-  数据处理:'确认工作重点在训练语料、评测样本还是业务特征。常见环节包括清洗、去重、质量检查和样本分布分析。',
-  数据构建:'将原始样本整理为可用于训练或评测的数据集，关注标注规范、质量检查、样本配比和数据泄漏。',
-  检索与搜索:'从查询理解、候选召回到重排序，常用召回率和排序指标分别定位问题。',
-  偏好对齐:'把用户或标注者的偏好转化为训练信号，常用偏好样本对、奖励模型或策略优化。',
-  预训练:'关注语料配比、分词、训练稳定性、分布式并行以及下游评测。与已有基座上继续训练的成本差异很大。',
-  后训练:'在基座模型上强化指令遵循、复杂推理等能力，常用示范数据、偏好数据与可验证奖励。',
-  提示词:'把任务、约束、样例和输出格式写成可复用模板，通过评测集和失败样本验证修改是否有效。',
-  工作流:'把任务分成可执行步骤，明确输入、输出、分支条件、重试和人工确认点。',
-  向量数据库:'存储向量和元数据，按相似度召回候选。关注索引、过滤条件、更新速度以及召回率和延迟的取舍。',
-  多智能体:'在多个智能体之间分配子任务，并管理共享状态、结果校验、失败恢复和额外调用成本。',
-  'C++':'留意是否同时要求模型部署、CUDA 或实时推理。这类组合通常涉及计算性能与延迟。',
-  微调:'从样本构造、训练方法选择到效果评测。SFT 描述用什么监督信号训练，LoRA 描述更新哪些参数，两者可以组合。',
-  SFT:'用示范数据训练模型按预期输出，常见工作包括构建指令或轨迹数据、清洗、训练和评测。',
-  LoRA:'冻结基座权重，训练低秩增量。重点是选择注入层、秩和学习率，并验证效果与显存开销。',
-  强化学习:'关注如何设计奖励、采样和更新策略。语言模型偏好对齐与自动驾驶决策的任务和评估指标不同。',
-  DPO:'以成对的偏好样本直接优化模型，关键是偏好数据质量、参考模型和偏好强度。',
-  GRPO:'比较同一问题的多条采样结果来估计相对优势，重点关注奖励设计和组内样本差异。',
-  Transformer:'留意注意力机制、位置编码和推理缓存。模型架构研究与部署加速关注的细节不同。',
-  '评测与评估':'通常涉及构建评测集、定义业务指标、分析失败样本，并在模型或流程变化后做回归验证。',
-  RAG:'从文档切分、向量化、召回、重排到带依据的生成，需分别定位检索遗漏和生成错误。',
-  智能体:'常见任务是把目标拆成步骤，调用工具并维护上下文，再评估执行成功率和异常恢复能力。',
-  工具调用:'把外部工具描述成模型可选的操作，校验参数并处理失败、重试和返回结果。',
-  MCP:'统一应用连接工具和数据源的方式，关注工具发现、参数定义、调用权限和结果处理。',
-  LangGraph:'把智能体执行过程表示为有状态的图，适合分支、循环、人工确认和中断恢复。',
-  多模态:'同时建模图像、文本、语音等输入。结合 VLM、VLA 或图文检索等词可以区分任务。',
-  部署:'让模型以服务或端侧组件运行，常见约束包括推理延迟、吞吐量、内存和稳定性。',
-  特征工程:'从原始数据中提取可建模的信号，重点关注时间穿越、线上线下一致性和特征增益。',
-  SQL:'用于样本提取、指标统计和异常排查。窗口函数、连接去重与时间边界直接影响训练数据质量。'
-};
 function counts(list) {
   const m = new Map();
   for(const name of list) m.set(name,(m.get(name)||0)+1);
@@ -67,10 +23,19 @@ function median(values) {
 const past = j => ['已关闭','已过期'].includes(j.state);
 const sourceMatch = {all:()=>true,full:j=>j.state==='完整 JD',past};
 const kinds = {算法:'核心算法',应用:'应用研发',系统:'训练与推理系统'};
-function init({jobs,total,summary,sources,date,checked,full,groups,search}) {
+function init({jobs,total,summary,sources,date,checked,full,groups,search}, {guide}) {
   const current=jobs.filter(sourceMatch.full), topics=new Set(groups['方向词']);
   const byKind=kind=>current.filter(j=>j.kind===kind);
   const history=jobs.length-current.length;
+  const core=byKind('算法'), llm=core.filter(j=>j.cat==='大模型');
+  const agent=kind=>byKind(kind).filter(j=>j.cat==='智能体');
+  const hits=(rows,term,field)=>rows.filter(j=>(field?j.sections[field]:j.skills).includes(term)).length;
+  const highlight=(link,category,title,caption)=>'<a href="'+link+'"><small>'+category+' <span>↗</span></small><strong>'+title+'</strong><p>'+caption+'</p></a>';
+  $('highlights').innerHTML=
+    highlight('skills/?skill=PyTorch','技能详解','PyTorch 在要求里多常见？',core.length+' 个核心算法岗，'+hits(core,'PyTorch','need')+' 个在任职要求中提到。')+
+    highlight('tracks/?track=大模型','方向画像','大模型岗要会哪些训练方法？',llm.length+' 个大模型算法岗，'+hits(llm,'强化学习')+' 个提到强化学习。')+
+    highlight('compare/','需求对比','智能体算法和应用有何差别？','比较 '+agent('算法').length+' 个算法岗与 '+agent('应用').length+' 个应用岗的技能需求。');
+  const nonTech=new Set([...topics,...groups['研究与成果'],...groups['工程与业务实践']]);
   $('stamp').textContent='BOSS 直聘 · '+date+' 至 '+checked;
   $('total').textContent=byKind('算法').length;
   $('split').textContent='共 '+current.length+' 个岗位可分析，含应用和系统岗';
@@ -130,11 +95,11 @@ function init({jobs,total,summary,sources,date,checked,full,groups,search}) {
     if(!key){el.replaceChildren();return;}
     const found=rows.filter(j=>labels(j).includes(key));
     const complete=found.filter(j=>j.sections);
-    const together=counts(complete.flatMap(j=>j.skills).filter(k=>k!==key&&!topics.has(k))).slice(0,5);
+    const together=counts(complete.flatMap(j=>j.skills).filter(k=>k!==key&&!nonTech.has(k))).slice(0,5);
     const distribution=Object.entries(fields).filter(([id])=>id!=='other'||complete.some(j=>j.sections.other.includes(key))).map(([id,name])=>name+' <b>'+complete.filter(j=>j.sections[id].includes(key)).length+'</b>').join('　');
     const group=Object.keys(groups).find(k=>groups[k].includes(key))||'技术标签';
     el.innerHTML='<div><small>'+esc(group)+' · '+found.length+' 岗提及</small><h2>'+esc(key)+'</h2>'+
-      (guidance[key]?'<p>'+esc(guidance[key])+'</p>':'')+
+      '<p>'+esc(guide[key][0])+'</p><a class="guide-link" href="skills/?skill='+encodeURIComponent(key)+'&scope='+encodeURIComponent(kind==='系统'?'训练与推理优化':kind==='应用'?(cat?cat+' · 应用':'应用研发'):kind?(cat||'核心算法'):'全部岗位')+'">查看技能详解 ↗</a> '+
       '<a href="#list" id="inspectJobs">'+(skill?'查看已筛选岗位':'筛选这 '+found.length+' 个岗位')+' ↓</a></div>'+
       '<div><h3>出现位置 <small>完整描述 '+complete.length+' 份，可重叠</small></h3><p>'+distribution+'</p>'+
       '<h3>同一岗位还提到</h3><div class="pairs">'+(together.map(([k,v])=>'<button>'+esc(k)+' <b>'+v+'</b></button>').join('')||'<small>暂无可比较的共现技能</small>')+'</div></div>';
@@ -152,7 +117,7 @@ function init({jobs,total,summary,sources,date,checked,full,groups,search}) {
     const table=counts(full.map(j=>j.cat)).map(([name,n])=>{
       const group=full.filter(j=>j.cat===name);
       const cells=scope.map(([section,label])=>{
-        const top=counts(group.flatMap(j=>j.sections[section]).filter(k=>!topics.has(k))).slice(0,3);
+        const top=counts(group.flatMap(j=>j.sections[section]).filter(k=>!nonTech.has(k))).slice(0,3);
         const tags=top.map(([tag,hits])=>{
           actions.push({name,section,tag});
           return '<button>'+esc(tag)+' <b>'+hits+'</b></button>';
@@ -190,7 +155,7 @@ function init({jobs,total,summary,sources,date,checked,full,groups,search}) {
     }
     const rows=field==='all'?subset:complete;
     const mode=$('mode').value;
-    const inGroup=k=>mode ? mode==='全部标签'||groups[mode].includes(k) : !topics.has(k);
+    const inGroup=k=>mode ? mode==='全部标签'||groups[mode].includes(k) : !nonTech.has(k);
     const freq=counts(rows.flatMap(labels).filter(inGroup));
     // 查询恰好匹配一项技术时，先展示这项技术在所选岗位中的出现位置。
     const searched=freq.find(([k])=>k.toLowerCase()===q||k===alias);
@@ -244,7 +209,12 @@ function init({jobs,total,summary,sources,date,checked,full,groups,search}) {
     $('query').value=cat=skill='';field='all';kind='算法';more=false;render();
   };
   render();
+  if(location.hash==='#notes')$('method').click();
 }
-fetch('data.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(init).catch(err=>{
+Promise.all(['data.json','guide.json'].map(async path=>{
+  const r=await fetch(path);
+  if(!r.ok)throw Error(r.status);
+  return r.json();
+})).then(([data,guide])=>init(data,guide)).catch(err=>{
   $('split').textContent='数据加载失败，请刷新页面。';console.error(err);
 });
