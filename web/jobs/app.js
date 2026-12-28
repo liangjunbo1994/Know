@@ -4,6 +4,17 @@ const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replac
 const pct = (a,b) => b ? (100*a/b).toFixed(1)+'%' : '—';
 const fields = {work:'岗位职责', need:'任职要求', plus:'优先项', other:'其他提及'};
 const guidance = {
+  大模型:'主方向按主要职责划分。这里的“大模型”按正文提及计数，也覆盖智能体、数据挖掘和检索等方向。',
+  记忆机制:'区分对话状态、长期偏好与任务经验，关注写入时机、检索准确性、更新和过期机制。',
+  任务规划:'把目标分解成带依赖关系的步骤。常见评测关注长链成功率、失败后的重规划和工具成本。',
+  算子优化:'先定位算力或显存带宽瓶颈，再检查算子融合、访存与并行方式，比较吞吐、延迟和精度。',
+  分布式训练:'关注模型、数据和优化器状态如何切分，计算与通信如何重叠，以及故障时如何恢复。',
+  CUDA:'关注线程组织、显存访问、同步和算子性能分析，结合推理框架识别实际的优化对象。',
+  VLA:'把视觉、语言指令和机器人动作关联起来。留意动作表示、轨迹数据、仿真验证和真机成功率。',
+  排序:'区分粗排、精排、重排，结合目标函数、样本偏差和在线实验判断优化空间。',
+  召回:'从大规模候选集中选出相关项目，通常需要平衡召回率、覆盖度、延迟和计算成本。',
+  知识图谱:'从实体与关系抽取开始，经消歧、融合、入图、图查询与验证，支撑多跳检索和推理。',
+  Spark:'常用于大规模样本构建、离线特征计算和数据分析，重点是分区、数据倾斜和作业成本。上游数据口径会直接影响训练样本。',
   Python:'常用于数据处理、模型实验和评测脚本。看同岗框架可以区分训练、数据分析和应用开发。',
   PyTorch:'关注用张量实现模型、组织训练循环、调试损失与性能。在分布式岗位中还会涉及显存管理和训练并行。',
   TensorFlow:'部分岗位会把 TensorFlow 和 PyTorch 并列为可选框架，可在原 JD 中确认是否要求同时掌握。',
@@ -54,33 +65,46 @@ function median(values) {
   return v.length%2?v[i]:(v[i-1]+v[i])/2;
 }
 const past = j => ['已关闭','已过期'].includes(j.state);
-const sourceMatch = {all:()=>true,full:j=>j.state==='完整 JD',snippet:j=>!j.sections,past};
-function init({jobs,total,summary,sources,date,checked,candidates,full,groups}) {
-  const core=jobs.filter(j=>j.kind==='算法'), topics=new Set(groups['方向词']);
-  const history=jobs.filter(past).length, excluded=candidates-jobs.length;
-  $('stamp').textContent='BOSS 直聘 · '+date+' 采样 · '+checked+' 核对';
-  $('total').textContent=total;
-  $('split').textContent=core.length+' 个算法岗 · '+(jobs.length-core.length)+' 个应用岗';
-  $('progress').textContent=full+' / '+candidates+' 份完整描述 · '+pct(full,candidates);
-  $('fill').style.width=pct(full,candidates);
-  $('audit').textContent='待补 '+(candidates-full)+' 份　复核剔除 '+excluded+' 岗　关闭或过期 '+history+' 岗';
-  $('scopeNote').textContent='初筛 '+candidates+' 岗，拿到 '+full+' 份完整描述。复核剔除 '+excluded+' 个非目标岗位，另有 '+history+' 个岗位已关闭或过期。默认纳入 '+jobs.filter(sourceMatch.full).length+' 份，其中核心算法 '+core.filter(sourceMatch.full).length+' 份。';
-  $('industryNote').textContent=summary.行业待核实+' 岗行业待核实。末列为单位性质待核实。';
+const sourceMatch = {all:()=>true,full:j=>j.state==='完整 JD',past};
+const kinds = {算法:'核心算法',应用:'应用研发',系统:'训练与推理系统'};
+function init({jobs,total,summary,sources,date,checked,full,groups,search}) {
+  const current=jobs.filter(sourceMatch.full), topics=new Set(groups['方向词']);
+  const byKind=kind=>current.filter(j=>j.kind===kind);
+  const history=jobs.length-current.length;
+  $('stamp').textContent='BOSS 直聘 · '+date+' 至 '+checked;
+  $('total').textContent=byKind('算法').length;
+  $('split').textContent='共 '+current.length+' 个岗位可分析，含应用和系统岗';
+  $('progress').textContent=full+' / '+total+' 份正文 · '+pct(full,total);
+  $('fill').style.width=pct(full,total);
+  $('audit').textContent='待补 '+(total-full)+' 份　复核剔除 '+search.excluded+' 岗　入选后失效 '+history+' 岗';
+  const terms=Object.entries(search.terms);
+  const searchTitle=terms.length+' 组 · '+terms.flatMap(([,v])=>v).length+' 个检索词与筛选过程';
+  $('showSearch').textContent=searchTitle+' ↓';
+  $('showSearch').onclick=()=>{
+    const hide=$('searchInfo').hidden=!$('searchInfo').hidden;
+    $('showSearch').setAttribute('aria-expanded',!hide);
+    $('showSearch').textContent=hide?searchTitle+' ↓':'收起检索词 ↑';
+  };
+  $('scopeNote').textContent=search.pages+' 个列表页共 '+search.cards+' 条记录，按详情 ID 去重后剩 '+search.unique+' 条。其中 '+search.beijing+' 条标记北京，再合并早期独有的 '+search.previous+' 条，共 '+total+' 条。取得 '+full+' 份正文，排除 '+search.excluded+' 份非目标记录，再扣除 '+history+' 份已关闭或过期的入选记录，剩 '+current.length+' 份。';
+  const review=search.rechecked, old=Object.values(review).reduce((a,b)=>a+b,0);
+  $('recheck').textContent='首轮未入选的 '+old+' 岗中，复核了 '+(old-review.待匹配)+' 份正文。按职责找回算法 '+review.算法+' 岗、应用 '+review.应用+' 岗和系统 '+review.系统+' 岗（含历史），仍排除 '+review.排除+' 岗，另有 '+review.待匹配+' 岗未匹配。优先补查旧样本会影响分布。';
+  $('terms').innerHTML=terms.map(([g,words])=>'<dt>'+esc(g)+'</dt><dd>'+esc(words.join('、'))+'</dd>').join('');
+  $('industryNote').textContent='北京列表中 '+summary.行业待核实+' 岗行业待核实。互联网与单位性质可重合，末列为单位性质待核实。';
   options('owner','单位性质',['民企','国央企','科研院所','待核实']);
   options('sector','全部行业',['互联网','其他已知行业','待核实']);
   options('edu','全部学历',jobs.map(j=>j.edu));
   options('exp','全部经验',jobs.map(j=>j.exp));
   options('mode','技术与工具',[...Object.keys(groups),'全部标签']);
-  let wide=false,cat='',skill='',field='all',more=false,page=1,filtered=[];
+  let kind='算法',cat='',skill='',field='all',more=false,page=1,filtered=[];
   const lens=[...document.querySelectorAll('[data-field]')];
   function matrix(current) {
     const columns=['互联网','民企','国央企','科研院所','待核实'];
     const row=(name,set)=>[name,set.length,...columns.map(v=>set.filter(j=>(v==='互联网'?j.industry:j.own)===v).length)];
-    const rows=[['范围','合计',...columns],['北京样本',total,...columns.map(k=>summary[k])],
-      row('核心算法',core),row('含应用研发',jobs),row('当前筛选',current)];
+    const rows=[['范围','合计',...columns],['北京列表',total,...columns.map(k=>summary[k])],
+      row('核心算法',byKind('算法')),row('应用研发',byKind('应用')),row('训推系统',byKind('系统')),row('当前筛选',current)];
     $('matrix').innerHTML=rows.map((r,i)=>r.map((v,k)=>{
       const tag=i&&k?'b':'small';
-      return '<'+tag+(i===4?' class="focus"':'')+'>'+v+'</'+tag+'>';
+      return '<'+tag+(i===rows.length-1?' class="focus"':'')+'>'+v+'</'+tag+'>';
     }).join('')).join('');
   }
   function bars(id,entries,n,selected,choose) {
@@ -108,7 +132,7 @@ function init({jobs,total,summary,sources,date,checked,candidates,full,groups}) 
     const complete=found.filter(j=>j.sections);
     const together=counts(complete.flatMap(j=>j.skills).filter(k=>k!==key&&!topics.has(k))).slice(0,5);
     const distribution=Object.entries(fields).filter(([id])=>id!=='other'||complete.some(j=>j.sections.other.includes(key))).map(([id,name])=>name+' <b>'+complete.filter(j=>j.sections[id].includes(key)).length+'</b>').join('　');
-    const group=Object.keys(groups).find(k=>groups[k].includes(key))||'摘要标签';
+    const group=Object.keys(groups).find(k=>groups[k].includes(key))||'技术标签';
     el.innerHTML='<div><small>'+esc(group)+' · '+found.length+' 岗提及</small><h2>'+esc(key)+'</h2>'+
       (guidance[key]?'<p>'+esc(guidance[key])+'</p>':'')+
       '<a href="#list" id="inspectJobs">'+(skill?'查看已筛选岗位':'筛选这 '+found.length+' 个岗位')+' ↓</a></div>'+
@@ -144,16 +168,17 @@ function init({jobs,total,summary,sources,date,checked,candidates,full,groups}) 
       render();$('insight').scrollIntoView();
     });
   }
+  const switches=document.querySelectorAll('[data-kind]');
   function render() {
     page=1;
-    $('core').setAttribute('aria-pressed',!wide);
-    $('wide').setAttribute('aria-pressed',wide);
+    for(const b of switches)b.setAttribute('aria-pressed',b.dataset.kind===kind);
     const q=$('query').value.trim().toLowerCase(),sector=$('sector').value;
-    const base=(wide?jobs:core).filter(j=>sourceMatch[$('source').value](j)&&
+    const alias={llm:'大模型',agent:'智能体',nlp:'自然语言处理',rl:'强化学习',cv:'视觉'}[q];
+    const base=jobs.filter(j=>(!kind||j.kind===kind)&&sourceMatch[$('source').value](j)&&
       (!$('owner').value||j.own===$('owner').value)&&
       (!sector||(sector==='其他已知行业'?!['互联网','待核实'].includes(j.industry):sector===j.industry))&&
       (!$('edu').value||j.edu===$('edu').value)&&(!$('exp').value||j.exp===$('exp').value)&&
-      [j.title,j.company,j.loc,...j.skills].join(' ').toLowerCase().includes(q));
+      (j.skills.includes(alias)||[j.title,j.company,j.loc,...j.skills].join(' ').toLowerCase().includes(q)));
     $('base').textContent=base.length+' 个岗位';
     bars('directions',counts(base.map(j=>j.cat)),base.length,cat,v=>{cat=v;skill=''});
     const subset=base.filter(j=>!cat||j.cat===cat);
@@ -168,9 +193,9 @@ function init({jobs,total,summary,sources,date,checked,candidates,full,groups}) 
     const inGroup=k=>mode ? mode==='全部标签'||groups[mode].includes(k) : !topics.has(k);
     const freq=counts(rows.flatMap(labels).filter(inGroup));
     // 查询恰好匹配一项技术时，先展示这项技术在所选岗位中的出现位置。
-    const searched=freq.find(([k])=>k.toLowerCase()===q);
+    const searched=freq.find(([k])=>k.toLowerCase()===q||k===alias);
     if(searched)freq.unshift(...freq.splice(freq.indexOf(searched),1));
-    $('skillNote').textContent=(cat||'全部方向')+' · '+rows.length+' 岗'+(field==='all'&&subset.length>complete.length?'（含 '+(subset.length-complete.length)+' 条摘要）':'，仅完整描述')+'。每岗去重，点技能筛选。';
+    $('skillNote').textContent=(cat||'全部方向')+' · '+rows.length+' 份正文。按岗位去重，点击技能查看对应岗位。';
     bars('skills',more?freq:freq.slice(0,10),rows.length,skill,v=>skill=v);
     $('more').setAttribute('aria-expanded',more);
     $('more').hidden=freq.length<=10;
@@ -199,7 +224,7 @@ function init({jobs,total,summary,sources,date,checked,candidates,full,groups}) 
         return '<article class="job"><div>'+link(j.url,j.title)+'<small>'+esc(j.loc)+' · '+esc(j.state)+'</small></div>'+
           '<div>'+esc(j.company)+'<small>'+(j.ref?link(sources[j.ref-1],j.own):esc(j.own))+' · '+esc(j.industry)+'</small></div>'+
           '<div>'+esc(j.pay)+'<small>'+esc(j.exp)+' · '+esc(j.edu)+'</small></div>'+
-          '<div>'+esc(j.cat)+'<small>'+(j.kind==='应用'?'应用研发':'核心算法')+'</small></div><div>'+detail+'</div></article>';
+          '<div>'+esc(j.cat)+'<small>'+kinds[j.kind]+'</small></div><div>'+detail+'</div></article>';
       }).join('')||'<p class="empty">没有匹配岗位，请调整筛选条件。</p>');
     $('pages').innerHTML=n>1?'<button id="prev">上一页</button>'+page+' / '+n+'<button id="next">下一页</button>':'';
     if(n>1)for(const [id,delta] of [['prev',-1],['next',1]]) {
@@ -208,7 +233,7 @@ function init({jobs,total,summary,sources,date,checked,candidates,full,groups}) 
     }
   }
   $('method').onclick=()=>{$('notes').open=true;$('notes').scrollIntoView()};
-  for(const id of ['wide','core'])$(id).onclick=()=>{wide=id==='wide';skill='';render()};
+  for(const b of switches)b.onclick=()=>{kind=b.dataset.kind;cat=skill='';more=false;render()};
   for(const id of ['source','owner','sector','exp','edu','query'])$(id).oninput=()=>{skill='';render()};
   for(const button of lens)button.onclick=()=>{field=button.dataset.field;skill='';more=false;render()};
   $('mode').onchange=()=>{skill='';more=false;render()};
@@ -216,7 +241,7 @@ function init({jobs,total,summary,sources,date,checked,candidates,full,groups}) 
   $('order').onchange=render;
   $('reset').onclick=()=>{
     document.querySelectorAll('select').forEach(s=>s.selectedIndex=0);
-    $('query').value=cat=skill='';field='all';more=wide=false;render();
+    $('query').value=cat=skill='';field='all';kind='算法';more=false;render();
   };
   render();
 }

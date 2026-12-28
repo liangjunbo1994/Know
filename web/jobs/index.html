@@ -12,15 +12,22 @@
 <main class="wrap">
 <div class="heading"><div><small id="stamp">BOSS 直聘 · 北京</small><h1>北京算法岗位观察</h1></div><button id="method">统计口径</button></div>
 <section class="overview" aria-label="样本总览">
-<div class="count"><span>北京职位样本</span><strong id="total">—</strong><p id="split"></p></div>
+<div class="count"><span>核心算法岗</span><strong id="total">—</strong><p id="split"></p></div>
 <div class="matrix" aria-label="岗位样本分布" id="matrix"></div>
 <p class="coverage" id="industryNote"></p>
 </section>
-<div class="audit"><div><strong>JD 补采</strong> <span id="progress"></span></div><div class="rail"><i id="fill"></i></div><p id="audit"></p></div>
-<p class="notice">互联网按行业统计，与单位性质可重合。以下默认分析有完整职位描述、未发现关闭或过期的核心算法岗。样本不代表全市实时在招量。</p>
+<div class="audit"><div><strong>JD 覆盖率</strong> <span id="progress"></span></div><div class="rail"><i id="fill"></i></div><p id="audit"></p></div>
+<div class="method-row"><p class="notice">默认只分析已读取正文、未发现关闭或过期提示的核心算法岗。样本不能推算全市在招总数。</p>
+<button id="showSearch" aria-controls="searchInfo" aria-expanded="false"></button></div>
+<section id="searchInfo" hidden>
+<h2>采集与复核</h2><p id="scopeNote"></p><p id="recheck"></p>
+<h3>实际检索词</h3>
+<p>通过搜索引擎查询 BOSS 直聘公开列表，组合北京、算法和以下关键词，再合并旧来源。不同词可能指向同一列表，列表也可能包含关联推荐。</p>
+<dl id="terms"></dl>
+</section>
 <section class="tools" aria-label="岗位筛选">
-<div class="scope"><button id="core" aria-pressed="true">核心算法</button><button id="wide" aria-pressed="false">含应用研发</button></div>
-<select id="source" aria-label="描述完整度"><option value="full">仅完整 JD</option><option value="all">全部样本</option><option value="snippet">仅摘要</option><option value="past">已关闭 / 已过期</option></select>
+<div class="scope" aria-label="岗位类型"><button data-kind="算法" aria-pressed="true">核心算法</button><button data-kind="应用" aria-pressed="false">应用研发</button><button data-kind="系统" aria-pressed="false">训练与推理系统</button><button data-kind="" aria-pressed="false">合并</button></div>
+<select id="source" aria-label="职位状态"><option value="full">未见失效</option><option value="all">含历史岗位</option><option value="past">关闭或过期</option></select>
 <select id="owner" aria-label="单位性质"></select><select id="sector" aria-label="行业"></select>
 <select id="edu" aria-label="学历"></select><select id="exp" aria-label="经验"></select>
 <input type="search" id="query" placeholder="岗位、公司、技能、地点" aria-label="搜索岗位、公司、技能或地点">
@@ -29,7 +36,7 @@
 <div id="active"></div>
 <section class="charts">
 <div>
-<div class="line"><h2>算法方向</h2><span id="base"></span></div>
+<div class="line"><h2>岗位方向</h2><span id="base"></span></div>
 <p>每岗按主要任务归入一个方向。点选方向可联动查看技能和薪资。</p>
 <div id="directions"></div>
 <div class="profile"><div class="line"><h2>岗位画像</h2><span id="profileBase"></span></div>
@@ -49,18 +56,17 @@
 <section id="compare"><div class="line"><h2>各方向的高频技能</h2><span>仅完整描述</span></div>
 <p>按方向对照职责与任职要求，每列列出提及岗位最多的三项技术。点击技能查看该方向的对应岗位。</p>
 <div id="cross"></div></section>
-<section id="list"><div class="line"><h2>岗位明细 <span id="matches" aria-live="polite"></span></h2><select id="order" aria-label="岗位排序"><option>按算法方向</option><option>按公司名称</option><option>按月薪下限从高到低</option></select></div>
-<p>点职位名查看 BOSS 直聘来源，摘要岗链接指向列表。展开技能可查看它们在 JD 中的位置。</p>
+<section id="list"><div class="line"><h2>岗位明细 <span id="matches" aria-live="polite"></span></h2><select id="order" aria-label="岗位排序"><option>按岗位方向</option><option>按公司名称</option><option>按月薪下限从高到低</option></select></div>
+<p>点职位名查看 BOSS 直聘详情。展开技能可查看它们在 JD 中的位置。</p>
 <div id="jobs"></div><div id="pages"></div></section>
 <details id="notes"><summary>数据来源与分类方法</summary>
-<p id="scopeNote"></p>
-<p>2026 年 12 月 25 日从 BOSS 直聘 26 个列表页筛选，按公司展示名、职位名、地点去重，377 条中剔除明确在郑州工作的 1 条。样本包括实习、校招及包含北京的多地岗位，曾定向补搜大模型。薪资和招聘条件沿用首轮快照。后续按原详情链接或同公司、同岗位、同工作地点核对正文。</p>
-<p>核心算法包含建模、训练、推理优化、数据挖掘、智能体核心能力等。应用研发单独筛选。后端、混合招聘及纯报表、投放等非算法岗不进入明细。主方向互斥，技能允许交叉。大模型方向包括语言及多模态基础模型，智能体侧重规划与执行，检索与知识图谱覆盖知识库和搜索。</p>
+<p>北京列表按详情 ID 去重。公司、标题和地点相同的不同 ID 仍分别计数，不能据此推断招聘人数。含实习、校招和多地岗位。薪资与条件取自本轮或早期列表。先读取 JD，再核对公司、职位、地点及职责，未取得正文的不进入岗位明细或技术统计。</p>
+<p>核心算法以模型设计、训练、效果评测、策略或检索算法为主。应用研发侧重集成、工作流和业务落地。训练与推理系统侧重训练框架、算子、编译优化和推理加速。后端、纯平台运维、单纯标注或报表、职责不清的混合招聘等单独排除。主方向互斥，正文中的技能和方向词允许交叉。</p>
 <p>互联网按 BOSS 行业标签精确计数，不含互联网金融等相邻行业。单位性质按招聘品牌及所属集团的公开依据判断，未必等于实际签约主体。点带下划线的单位性质可查依据。未核实项单列。</p>
-<p>“仅完整 JD”指能读取完整职位描述且未发现关闭或过期提示的岗位，企业可能只写了职责。历史记录保留已关闭或已过截止日期的描述。仅摘要表示未能唯一匹配详情，沿用原始标题与摘要标签，不代表已下架。正文只在本地留存。</p>
+<p>“未见失效”仅表示核对时未见关闭标识或已过截止日期，不能保证仍在招。历史记录只包含已入选但关闭或过期的职位。完整 JD 指详情页可读取的全部职位描述，部分企业只写了简短职责。公开页面只保留结构化字段。</p>
 <p>用词典归并别名，按标题分段，含优先、加分等措辞的语句另计。部分复合句和非标准格式可能误分。任职要求可能列出多种可选技术。一个岗位多次提到同一技能只计一次，同一技能可同时出现在不同段落。上位词与方法可重叠，例如微调包括 SFT、LoRA，强化学习包括 RLHF、PPO、GRPO。共现按同一岗位的全部技术词计算。</p>
 <p>月薪只取标为 K 的区间，分别算下限、上限中位数。未折算年终奖、额外薪数、时薪或日薪。学历及经验按原标签计数。</p>
 </details>
-<footer>Know　 /　 北京职位样本<a href="#top">回到顶部 ↑</a></footer>
+<footer>Know　 /　 核心算法岗<a href="#top">回到顶部 ↑</a></footer>
 </main>
 </body></html>

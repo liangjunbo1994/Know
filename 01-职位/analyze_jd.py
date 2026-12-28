@@ -11,8 +11,10 @@ import unicodedata
 GROUPS = {
     "模型训练与对齐": {
         "Transformer": "transformers?", "MoE": "moe|混合专家", "预训练": "预训练|pre[- ]?train(?:ing)?|cpt",
-        "后训练": "后训练|post[- ]?train(?:ing)?", "微调": "微调|fine[- ]?tun(?:e|ing)|sft|q?lora",
-        "SFT": "sft|有监督微调|监督式微调", "LoRA": "q?lora", "蒸馏": "蒸馏|distillation",
+        "后训练": "后训练|post[- ]?train(?:ing)?", "微调": "微调|精调|fine[- ]?tun(?:e|ing)|sft|q?lora",
+        "SFT": "sft|指令微调|有监督微调|监督式微调", "LoRA": "q?lora", "蒸馏": "蒸馏|distillation",
+        "注意力机制": "注意力机制|attention|flash[ -]?attention|自注意力|多头注意力",
+        "合成数据": "合成数据|数据合成|synthetic data", "指令构造": "指令(?:数据|构造|生成)|instruction data",
         "强化学习": "强化学习|rl|rlhf|rlvr|grpo|ppo|reinforcement learning",
         "RLHF": "rlhf|人类反馈强化学习", "DPO": "dpo|直接偏好优化", "GRPO": "grpo", "PPO": "ppo", "RLVR": "rlvr",
         "偏好对齐": "偏好对齐|偏好优化|dpo|rlhf", "奖励模型": "奖励模型|reward model(?:ing)?",
@@ -23,13 +25,16 @@ GROUPS = {
         "Harness": "harness", "CoT": "cot|思维链|chain of thought", "Agent Skills": "agent skills?|技能编排",
         "提示词": "提示词|提示工程|prompts?|prompting", "工具调用": "工具调用|调用工具|(?:function|tool)[ -]?(?:call(?:ing|s)?|use)|函数调用",
         "任务规划": "任务(?:拆解|规划|分解)|自主规划|planning|多步规划", "记忆机制": "记忆(?:机制|管理|模块|系统|能力)|[长短]期记忆|memory|memories",
-        "多智能体": "多智能体|多agent|multi[- ]?agents?", "工作流": "工作流|workflows?|任务编排|流程编排",
+        "多智能体": "多智能体|多 *agent|multi[- ]?agents?", "工作流": "工作流|work[ -]?flows?|任务编排|流程编排",
         "上下文工程": "上下文(?:工程|管理|压缩)|context (?:management|engineering)",
         "MCP": "mcp|model context protocol", "ReAct": "(?-i:ReAct)", "A2A": "a2a",
         "LangChain": "langchain", "LangGraph": "langgraph", "LlamaIndex": "llamaindex", "AutoGen": "autogen",
         "CrewAI": "crewai", "Dify": "dify", "Coze": "coze|扣子", "Computer Use": "(?:computer|browser)[ -]?use|gui agent",
     },
     "检索与知识系统": {
+        "信息抽取": "信息抽取|实体(?:识别|抽取)|关系抽取|知识抽取|ner",
+        "文档解析": "文档(?:解析|切分|分块|理解)|chunking|document parsing",
+        "语义检索": "语义(?:召回|检索|搜索)|semantic (?:search|retrieval)",
         "RAG": "rag|graphrag|检索增强|检索式增强|retrieval[- ]augmented", "GraphRAG": "graph[ -]?rag",
         "知识图谱": "知识图谱|knowledge graphs?", "知识库": "知识库|knowledge base",
         "检索与搜索": "检索|搜索|retrieval|search", "向量检索": "向量(?:搜索|检索|召回)|稠密检索|dense retrieval",
@@ -43,11 +48,19 @@ GROUPS = {
         "分布式训练": "分布式.{0,5}训练|多机多卡|多卡训练|并行训练|训练并行|distributed training",
         "推理优化": "推理.{0,4}(?:优化|加速)|模型加速|inference optimization", "量化压缩": "模型压缩|(?:模型|权重|低比特|推理|混合精度)量化|量化(?:感知|压缩|剪枝|技术|部署)|qat|ptq|int[48]|quantization|smoothquant",
         "部署": "部署|deployment|serving", "并行计算": "并行计算|张量并行|流水线并行|数据并行|tensor parallel|pipeline parallel",
+        "算子优化": "算子(?:开发|库|优化|融合|调优|加速|实现)|(?:优化|开发).{0,4}算子|kernel (?:development|optimization)",
+        "混合精度": "混合精度|低精度训练|mixed precision|fp16|bf16|fp8", "NCCL": "nccl",
+        "FlashAttention": "flash[ -]?attention[0-9]*", "Ray": "ray", "DDP": "ddp",
         "CUDA": "cuda", "DeepSpeed": "deepspeed", "Megatron": "megatron(?:-lm)?", "FSDP": "fsdp",
         "vLLM": "vllm", "SGLang": "sglang", "TensorRT": "tensorrt(?:-llm)?", "KV Cache": "kv[ -]?cache",
         "Triton": "triton", "Docker": "docker", "Kubernetes": "kubernetes|k8s", "ONNX": "onnx(?:runtime)?",
     },
     "数据挖掘与建模": {
+        "因果推断": "因果推断|因果推理|causal inference|uplift",
+        "点击与转化预估": "ctr|cvr|ctcvr|点击率预估|转化率预估",
+        "召回": "召回|recall", "排序": "粗排|精排|重排|排序|ranking",
+        "GBDT": "gbdt|梯度提升树", "随机森林": "随机森林|random forest", "SVM": "svm|支持向量机",
+        "异常检测": "异常检测|异常识别|anomaly detection",
         "数据分析": "数据分析|data analysis", "数据处理": "数据处理|数据预处理|数据加工",
         "特征工程": "特征工程|特征构建|特征提取|feature engineering", "推荐与排序": "推荐(?:系统|算法|模型|排序|策略)|排序模型|精排|粗排|推荐召回",
         "用户画像": "用户画像|人群画像", "时序建模": "时序|时间序列|time series", "聚类": "聚类|k-?means|clustering",
@@ -57,8 +70,11 @@ GROUPS = {
         "Hive": "hive", "Flink": "flink", "Hadoop": "hadoop", "Kafka": "kafka", "MySQL": "mysql", "Redis": "redis",
     },
     "感知与多模态": {
+        "世界模型": "世界模型|world models?", "路径与轨迹规划": "(?:路径|轨迹|运动)规划|motion planning",
+        "Sim2Real": "sim[ -]?(?:2|to)[ -]?real|仿真到现实", "SLAM": "slam",
+        "三维重建": "三维重建|3d *重建|3d reconstruction", "OCR": "ocr|文字识别",
         "视觉": "视觉|cv|图像(?:处理|理解|检测|识别|分割)|目标检测|ocr", "自然语言处理": "自然语言处理|nlp",
-        "多模态": "多模态|vlm|vla|图文理解|multimodal", "VLM": "vlms?|视觉语言模型", "VLA": "vla|视觉语言动作",
+        "多模态": "多模态|vlms?|mllms?|vla|图文理解|multimodal", "VLM": "vlms?|视觉语言模型", "VLA": "vla|视觉语言动作",
         "目标检测": "目标检测|object detection|yolo[v0-9]*", "语义分割": "语义分割|实例分割|图像分割", "语音处理": "语音(?:合成|识别|处理|生成)|asr|tts",
         "扩散模型": "扩散模型|diffusion", "模仿学习": "模仿学习|imitation learning", "BEV": "bev",
         "CNN": "cnn|卷积神经网络", "LSTM": "lstm", "BERT": "bert", "GNN": "gnn|图神经网络", "CLIP": "clip",
@@ -69,7 +85,7 @@ GROUPS = {
         "Scikit-learn": "scikit[ -]?learn|sklearn", "Linux": "linux", "Git": "git", "FastAPI": "fastapi", "OpenCV": "opencv",
     },
     "方向词": {
-        "大模型": "大模型|大语言模型|大规模语言模型|llms?|大视觉语言模型|large language models?",
+        "大模型": "大模型|大语言模型|大规模语言模型|m?llms?|大视觉语言模型|large language models?",
         "智能体": "智能体|agents?|agentic|multiagents?", "深度学习": "深度学习|deep learning", "机器学习": "机器学习|ml|machine learning",
         "自动驾驶": "自动驾驶|智能驾驶|辅助驾驶|智驾", "具身智能": "具身智能|embodied ai", "数据挖掘": "数据挖掘|data mining",
     },
@@ -94,20 +110,22 @@ def norm(s):
 def section_skills(body, start="work", needs_from=None):
     sections = {"work":set(), "need":set(), "plus":set(), "other":set()}
     part = start
+    # 详情可能把职责与要求拼在同一行，先还原明确的段落边界。
+    body = re.sub(r"(?<=[。；; ])(?=(?:任职要求|岗位要求|职位要求|任职资格|工作职责|岗位职责|加分项)[：: ])", "\n", body)
     for raw in body.splitlines():
         line = norm(raw)
         if not line:
             continue
         key = re.sub(r"^[^\w一-龥]*[(（【]?[一二三四五六七八九十0-9]*[.、)）】 :]*", "", line)
-        if (needs_from and line.startswith(needs_from)) or re.match(r"教育背景|技术能力$|核心技能|(?:任职|职位|岗位|应聘|资质|技能|能力|素质|基本|招聘|硬性|技术|人员|专业)(?:条件|资格|要求)|我们希望你具备|要求[:：]|软素质", key):
+        if (needs_from and line.startswith(needs_from)) or re.match(r"我们在找|我们需要这样的你|我们期待怎样的你|我们希望您具备|如果你是这样的人|核心要求|必备技能|教育背景|技术能力$|核心技能|(?:任职|职位|岗位|应聘|资质|技能|能力|素质|基本|招聘|硬性|技术|人员|专业)(?:条件|资格|要求)|我们希望你具备|我们希望你|任职门槛|你需要具备|你需要有|要求(?:[:：]|$)|软素质", key):
             part = "need"
-        elif re.match(r"(?:岗位|工作|职位|主要|核心|你的)(?:职责|内容|描述)|职责[:：]", key):
+        elif re.match(r"(?:岗位|工作|职位|主要|核心|你的)(?:职责|内容|描述)|职责(?:[:：]|$)", key):
             part = "work"
         elif re.match(r"(?:优先)?加分|以下经验会加分|优先条件|优先考虑[:：]|具备以下.{0,6}优先|bonus|nice.to.have", key, re.I):
             part = "plus"
-        elif re.match(r"岗位亮点|岗位优势|福利待遇|公司介绍|我们提供|部门介绍|申报材料|关于我们|联系方式",key):
+        elif re.match(r"岗位亮点|岗位优势|福利待遇|公司介绍|我们提供|部门介绍|申报材料|关于我们|团队介绍|关于团队|加入我们|公司简介|联系方式",key):
             part = "other"
-        for clause in re.split(r"[;；。]",line):
+        for clause in re.split(r"[;；。]|,(?=(?:熟悉|有|具备|对|了解)[^,;。]{0,48}(?:优先|加分|更佳))",line):
             dest = "plus" if re.search("优先|加分|更佳",clause) else part
             sections[dest].update(k for k,p in PATTERNS.items() if p.search(clause))
     return {k:sorted(v) for k,v in sections.items()}
@@ -172,6 +190,6 @@ def export(folder, output):
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder",type=Path)
-    parser.add_argument("--output",type=Path,default=Path(__file__).resolve().parents[1]/"web/jobs/data.json")
+    parser.add_argument("--output",type=Path,required=True,help="旧版数据归档路径")
     args=parser.parse_args()
     export(args.folder,args.output)
