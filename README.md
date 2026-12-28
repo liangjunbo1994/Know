@@ -8,7 +8,7 @@
 
 [在线阅读](https://liangjunbo1994.github.io/Know/) · [Markdown 总纲](02-学习/深度学习与智能系统学习地图.md)
 
-00–02 与 04 共 35 篇正文，带链接的专题可阅读，从[第一篇](https://liangjunbo1994.github.io/Know/#read-00-01)开始，或直接进入[大语言模型](https://liangjunbo1994.github.io/Know/#m04)。其余专题为学习大纲。
+00–02 与 04 共 36 篇正文，带链接的专题可阅读，从[第一篇](https://liangjunbo1994.github.io/Know/#read-00-01)开始，或直接进入[大语言模型](https://liangjunbo1994.github.io/Know/#m04)。其余专题为学习大纲。
 
 [计算机视觉](https://liangjunbo1994.github.io/Know/#m02) 收录 13 个任务，每篇选 3–4 个代表模型。成绩引用原论文的评测设置，反映发表时的水平。
 
