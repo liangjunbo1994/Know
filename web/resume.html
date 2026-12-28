@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>梁军博 · 大模型与 NLP 算法工程师</title>
+<title>梁军博 · 大模型算法工程师</title>
 <style>
 :root{--ink:#303548;--shadow:#bfbfbf}
 *{box-sizing:border-box}
@@ -31,9 +31,11 @@ td:first-child{text-align:left}td:last-child{text-align:right}
 table:has(td:nth-child(4)){font-weight:700}
 table+p{font-size:.94em}section>ul li{margin:4px 0}
 article p,article li{margin:3px 0}
-article p:first-of-type strong{display:block}
-article p:first-of-type{text-indent:2em}
-article p:first-of-type strong{text-indent:0}
+article p strong:not(:first-child){color:var(--ink)}
+article + article{margin-top:1.8em}
+article li{padding-left:6.6em;text-indent:-6.6em}
+article li strong{display:inline-block;width:5.6em;white-space:nowrap;text-indent:0}
+@media screen and (max-width:700px){article li{padding-left:0;text-indent:0}article li strong{width:auto}}
 article li strong{font-weight:600}
 @media screen and (max-width:930px){nav{padding:12px 4%}h1+p+ul{font-size:1.8vw}}
 @media screen and (max-width:700px){
@@ -45,17 +47,21 @@ h2{font-size:18px}h3{font-size:17px}table,tbody{display:block}tr{display:flex;fl
 @page{size:A4;margin:0}
 @media print{
 *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
-nav{display:none}body{background:white;font-size:10pt;line-height:1.46}
+nav{display:none}body{background:white;font-size:11pt;line-height:1.62}
 .sheet{width:210mm;margin:0;padding:10mm 14.5mm;box-shadow:none}
 .sheet+.sheet{break-before:page}
 h1{font-size:26pt}h1+p{font-size:15pt;margin:3pt 0 13pt}
 h1+p+ul{font-size:11.7pt;padding-block:9pt}
-h2{font-size:14pt;margin:9pt 0 5pt;padding-bottom:2pt;border-width:1pt}
-h3{font-size:13pt;margin:7pt 0 3pt}
-article p,article li,section>ul li{margin:1pt 0}
+h2{font-size:14pt;margin:12pt 0 6pt;padding-bottom:2pt;border-width:1pt}
+h3{font-size:13pt;margin:10pt 0 6pt}
+article p,article li{margin:4pt 0}section>ul li{margin:2pt 0}
+article{break-inside:avoid}
 table{line-height:1.85}
+.sheet+.sheet{padding-top:13mm;line-height:1.78}
+.sheet+.sheet article li{margin:6pt 0}
+section>ul{font-size:10.6pt}
 }
 </style>
-<nav><a href="../"><b>Know</b></a><a href="../">学习地图</a><a href="../jobs/">北京算法岗位</a><a class="download" href="resume.pdf" download="梁军博-算法工程师.pdf">下载 PDF</a><button onclick="window.print()">打印</button></nav>
+<nav><a href="../"><b>Know</b></a><a href="../">学习地图</a><a href="../jobs/">北京算法岗位</a><a class="download" href="resume.pdf" download="梁军博-大模型算法工程师.pdf">下载 PDF</a><button onclick="window.print()">打印</button></nav>
 <main>{{resume}}</main>
 </html>
