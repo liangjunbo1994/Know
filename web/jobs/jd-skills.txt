@@ -1,0 +1,8 @@
+programming|编程与算法基础|Python,编码与工程能力,数据处理,数据结构与算法,C++,Java|熟练掌握 Python 编程，具备扎实的数据结构与算法基础，熟悉 C++、Linux 及 Shell 脚本开发，具备良好的代码规范、工程实现能力及复杂问题分析与解决能力。
+foundations|深度学习与大语言模型|大模型,PyTorch,深度学习,自然语言处理,TensorFlow,机器学习,Transformer,多模态|深入理解机器学习、深度学习及自然语言处理相关理论，熟练使用 PyTorch 等深度学习框架，掌握 Transformer 架构及注意力机制，熟悉 GPT、LLaMA、Qwen 等主流大语言模型的架构设计与工作原理。
+alignment|大模型训练与对齐|微调,强化学习,偏好对齐,SFT,DPO,RLHF,后训练,预训练|熟悉大模型预训练（Pre-training）、持续预训练（CPT）、监督微调（SFT）及后训练（Post-training）流程，掌握 LoRA、QLoRA 等参数高效微调技术，熟悉 RLHF、PPO、DPO、GRPO 等强化学习及偏好对齐方法，具备高质量训练数据构建与模型调优能力。
+agent|Agent 智能体技术|智能体,工具调用,提示词,LangChain,记忆机制|深入理解 LLM Agent 核心架构，掌握 Prompt Engineering、上下文工程、Function Calling、任务规划、记忆管理及工具调用等关键技术，熟悉 ReAct、Multi-Agent 等智能体设计模式，以及 LangChain、LangGraph、LlamaIndex 等开发框架，具备复杂任务编排及智能体系统构建能力。
+retrieval|检索增强生成与知识系统|RAG,检索与搜索,知识图谱,排序,LlamaIndex|深入理解 RAG 技术原理及系统架构，掌握文档解析、语义切分、Embedding、Query 改写、多路召回、混合检索及 Rerank 重排序等关键技术，熟悉 Milvus、FAISS、Elasticsearch 等检索工具，了解知识图谱构建及 GraphRAG 技术，具备复杂知识检索与生成效果优化能力。
+engineering|模型训练与推理工程化|分布式训练,训练框架,推理框架,稳定性与容错,DeepSpeed,Megatron,部署,vLLM|熟悉大模型分布式训练及推理优化技术，掌握 DeepSpeed、Megatron 等训练框架，熟悉数据并行、张量并行、流水线并行等并行策略，了解模型量化、蒸馏、KV Cache 等优化方法，具备基于 vLLM 等推理框架进行模型部署及性能优化的能力。
+evaluation|模型评测与效果优化|评测与评估,评测集与指标|熟悉大模型、RAG 及智能体评测体系，掌握评测数据集构建、评价指标设计、自动化评测及 Bad Case 分析方法，具备模型效果分析、问题归因、对比实验及持续迭代优化能力，能够结合业务场景推动模型效果提升。
+delivery|业务理解与算法落地能力|沟通协作,项目与实战经验|具备良好的业务理解、需求分析及跨团队协作能力，能够将复杂业务问题抽象为算法问题，独立完成技术方案设计、算法研发、实验验证、模型部署及效果迭代，具备从技术研究到产品落地的完整研发能力。

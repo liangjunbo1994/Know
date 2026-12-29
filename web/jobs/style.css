@@ -209,3 +209,7 @@ nav a:hover,#highlights a:hover{ text-decoration:none }
   #highlights small{white-space:nowrap;font-size:12px}
   #highlights p{display:none}
 }
+@media(max-width:380px){
+  nav .wrap{width:95%;gap:0}
+  nav a{font-size:clamp(11.5px,3.35vw,13px);white-space:nowrap}
+}

@@ -41,7 +41,7 @@ function csvFile(filename,headers,rows){
   setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 }
 
-function report(data,{guide,tracks,lessons}){
+function report(data,{guide,tracks,lessons,jdScope}){
   const jobs=data.jobs.filter(j=>j.state==='完整 JD');
   const core=jobs.filter(j=>j.kind==='算法');
   const terms=Object.keys(guide);
@@ -49,6 +49,7 @@ function report(data,{guide,tracks,lessons}){
   const technical=k=>!['方向词','研究与成果','工程与业务实践'].includes(family.get(k));
   const groups = new Map([['核心算法',core],['应用研发',jobs.filter(j=>j.kind==='应用')],
     ['训练与推理优化',jobs.filter(j=>j.kind==='系统')],['全部岗位',jobs]]);
+  if(jdScope)groups.set(jdScope.name,core.filter(j=>jdScope.categories.includes(j.cat)));
   for(const k of Object.keys(tracks))if(!groups.has(k))groups.set(k,core.filter(j=>j.cat===k));
   for(const [cat,n] of sorted(groups.get('应用研发').map(j=>j.cat))) {
     if(n>0)groups.set(cat+' · 应用',jobs.filter(j=>j.kind==='应用'&&j.cat===cat));
@@ -109,7 +110,7 @@ function report(data,{guide,tracks,lessons}){
   function skillsPage(){
     let cue=get('cue',cues,'');
     let scope=get('scope',scopeNames,'核心算法'),term=get('skill',terms,'PyTorch');
-    let field=get('field',Object.keys(fields),'all'),pair=get('pair',terms,''),group='',rank='all';
+    let field=get('field',Object.keys(fields),'all'),pair=get('pair',terms,''),group='',rank=keys.includes(field)?field:'all';
     $('context').innerHTML='<label>分析范围 '+select('scope','分析范围',scopes,scope)+'</label>';
     $('view').innerHTML=`<div class="report-grid">
       <aside class="directory"><div class="subheading"><h2>技能索引</h2><small id="term-total"></small></div>
@@ -148,6 +149,7 @@ function report(data,{guide,tracks,lessons}){
       const wordCounts=cues.map(k=>[k,count(found,j=>nearby(j,term,k))]).filter(([,total])=>total);
       if(!wordCounts.some(([k])=>k===cue))cue='';
       const selected=found.filter(j=>hit(j,term,field)&&(!cue||nearby(j,term,cue)));
+      const mentions=value(found,term,field);
       const cross=sorted(selected.flatMap(j=>j.skills).filter(k=>k!==term&&technical(k))).slice(0,8);
       const breakdown=['核心算法','应用研发','训练与推理优化'].map(s=>{
         const cohort=groups.get(s),v=value(cohort,term);
@@ -156,7 +158,7 @@ function report(data,{guide,tracks,lessons}){
       if(!cross.some(([key])=>key===pair))pair='';
       const filtered=selected.filter(j=>!pair||hit(j,pair));
       $('skill').innerHTML=`<div class="skill-title"><div><small>${esc(family.get(term))}　 /　${esc(scope)}</small><h2>${esc(term)}</h2></div>
-        <div class="score"><b>${pct(n,rows.length)}</b><small>${n} / ${rows.length} 岗提及</small></div></div>
+        <div class="score"><b>${pct(mentions,rows.length)}</b><small>${fields[field]} · ${mentions} / ${rows.length} 岗</small></div></div>
         ${sample(rows)}${n?'':'<p class="caution">该范围没有命中此标签。下面是技能说明，不能据此推断招聘要求。</p>'}
         <p class="lead">${esc(intro)}</p><div class="practice"><strong>项目里怎么证明</strong><p>${esc(exercise)}</p>${course(lesson)}</div>
         <div class="two-panels">
@@ -190,6 +192,7 @@ function report(data,{guide,tracks,lessons}){
     $('lookup').oninput=()=>{list();directory.scrollTop=0};
     $('lookup').onkeydown=e=>{if(e.key==='Enter')directory.querySelector('button')?.click()};
     detail();list(true);
+    if(scope===jdScope?.name&&field==='need'&&matchMedia('(max-width:800px)').matches)$('skill').scrollIntoView();
   }
 
   function tracksPage(){

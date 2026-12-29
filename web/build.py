@@ -1,6 +1,7 @@
 """Compile the Markdown syllabus into a standalone page."""
 from html import escape
 from pathlib import Path
+from urllib.parse import urlencode
 import json
 import shutil
 import re
@@ -188,6 +189,49 @@ def build_resume():
     return (root / "web/resume.html").read_text(encoding="utf8").replace("{{resume}}", html)
 
 
+def build_jd_skills(template, source, snapshot, scope, vocabulary):
+    # 和技能详解共用样本范围。只从任职要求计数，参考表述不参与匹配。
+    categories = scope["categories"]
+    rows = [j for j in snapshot["jobs"] if j["state"] == "完整 JD"
+            and j["kind"] == "算法" and j["cat"] in categories]
+    needs = [set(j["sections"]["need"]) for j in rows]
+    sample = "、".join(f'{cat} {sum(j["cat"] == cat for j in rows)} 岗' for cat in categories)
+    minimum = 8
+    directory, options, sections = [], [], []
+    slugs = set()
+    for index, line in enumerate(source.read_text(encoding="utf8").splitlines(), 1):
+        slug, title, keywords, body = line.split("|")
+        assert re.fullmatch("[a-z-]+", slug) and slug not in slugs and body and title
+        slugs.add(slug)
+        terms = keywords.split(",")
+        assert set(terms) <= vocabulary and len(terms) == len(set(terms)), title
+        counts = {t: sum(t in need for need in needs) for t in terms}
+        frequent = [t for t in sorted(terms, key=counts.get, reverse=True) if counts[t] >= minimum]
+        assert frequent, f"请复核「{title}」的高频词和样本范围"
+        hits = sum(not need.isdisjoint(frequent) for need in needs)
+        rate = f"{hits / len(rows):.1%}"
+        links = []
+        for term in frequent:
+            query = urlencode(dict(skill=term, field="need", scope=scope["name"]))
+            links.append(f'<a href="../skills/?{escape(query)}">{escape(term)} <b>{counts[term]} 岗</b></a>')
+        number, title = f"{index:02d}", escape(title)
+        directory.append(f'<a href="#{slug}"><span>{number}</span><strong>{title}</strong>'
+                         f'<b>{rate}</b><i aria-hidden="true" style="--rate:{rate}"></i></a>')
+        options.append(f'<option value="{slug}">{number}　{title}</option>')
+        sections.append(f'''<section id="{slug}">
+<div class="skill-heading"><span>{number}</span><h2>{title}</h2>
+<button type="button" aria-label="复制{title}"><svg aria-hidden="true"><use href="#copy"/></svg>复制</button></div>
+<p>{escape(body)}</p>
+<details><summary><span>任职要求中 {hits} / {len(rows)} 岗提及</span>查看 {len(links)} 个高频词</summary>
+<div class="keywords">{"".join(links)}</div></details>
+</section>''')
+    assert len(sections) == 8
+    for key, value in dict(checked=snapshot["checked"], total=len(rows), sample=sample, minimum=minimum,
+                           directory="".join(directory), options="".join(options), sections="\n".join(sections)).items():
+        template = template.replace("{{" + key + "}}", str(value))
+    return template
+
+
 if "--site" in sys.argv:
     output = root / "_site"
     output.mkdir(exist_ok=True)
@@ -245,7 +289,7 @@ if "--site" in sys.argv:
             assert -3000 < x < 3300 and -3500 < y < 2700
     (site_jobs / "areas.json").write_text(json.dumps(active_areas, ensure_ascii=False), encoding="utf8")
     for filename in ("style.css", "app.js", "data.json", "reports.js", "reports.css",
-                     "map.css", "map.js", "beijing.json"):
+                     "map.css", "map.js", "beijing.json", "jd-skills.css", "jd-skills.js"):
         shutil.copyfile(jobs / filename, site_jobs / filename)
 
     # 只将手写能力说明、项目练习与站内学习链接编入公开报告。
@@ -268,10 +312,12 @@ if "--site" in sys.argv:
             tracks[key]["tasks"].append([name, detail, terms.split(",")])
     assert tracks.keys() == {j["cat"] for j in snapshot["jobs"] if j["kind"] != "应用"} | {"应用研发"}
     assert all(track["tasks"] for track in tracks.values())
+    jd_scope = dict(name="大模型、智能体与检索", categories=["大模型", "智能体", "检索与知识图谱"])
     (site_jobs / "guide.json").write_text(json.dumps(
-        dict(guide=guide, tracks=tracks, lessons=lesson_names), ensure_ascii=False), encoding="utf8")
+        dict(guide=guide, tracks=tracks, lessons=lesson_names, jdScope=jd_scope), ensure_ascii=False), encoding="utf8")
 
-    routes = {"": "岗位总览", "map": "招聘地图", "skills": "技能详解", "tracks": "方向画像", "compare": "需求对比"}
+    routes = {"": "岗位总览", "map": "招聘地图", "jd-skills": "JD技能",
+              "skills": "技能详解", "tracks": "方向画像", "compare": "需求对比"}
     for path, label in routes.items():
         base = "../" if path else "./"
         target = site_jobs / path
@@ -284,9 +330,12 @@ if "--site" in sys.argv:
                   f'<span>职位分析</span><a href="{base}../resume/">个人简历</a>'
                   f'<a href="{base}../">学习地图 ↗</a></div></header>'
                   f'<nav aria-label="北京岗位分析"><div class="wrap">{nav}</div></nav>')
-        template = {"": "index.html", "map": "map.html"}.get(path, "reports.html")
+        template = {"": "index.html", "map": "map.html", "jd-skills": "jd-skills.html"}.get(path, "reports.html")
         content = (jobs / template).read_text(encoding="utf8")
         content = content.replace("{{header}}", header).replace("{{path}}", path).replace("{{title}}", label)
+        if path == "jd-skills":
+            content = build_jd_skills(content, jobs / "jd-skills.txt", snapshot, jd_scope, vocabulary)
+        assert "{{" not in content, template
         (target / "index.html").write_text(content, encoding="utf8")
     (output / "index.html").write_text(page, encoding="utf8")
 print(f"{len(parts)} modules / {count} topics / {len(lessons)} articles; navigation checked")

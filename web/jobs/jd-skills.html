@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{title}} · 北京算法岗位 · Know</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../jd-skills.css">
+<script src="../jd-skills.js" defer></script>
+</head>
+<body id="top">
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+  <symbol id="copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8">
+    <rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/>
+  </symbol>
+</svg>
+{{header}}
+<main class="wrap">
+  <div class="heading">
+    <div>
+      <small>北京 · BOSS 直聘 · {{checked}} · 不含实习岗</small>
+      <h1>{{title}}</h1>
+    </div>
+    <button type="button" id="copy-all"><svg aria-hidden="true"><use href="#copy"/></svg>复制全部</button>
+  </div>
+  <p class="intro">从 <strong>{{total}} 个算法岗</strong>的任职要求中归纳出八条技能表述，涵盖{{sample}}。</p>
+  <p class="note">参考文案包含延伸技术举例，熟练程度请按实际经验调整。展开高频词，点击词条可核对岗位。</p>
+  <div class="reference">
+    <aside aria-label="技能目录">
+      <div class="line"><strong>技能目录</strong><small>任职要求提及率</small></div>
+      <div class="directory">{{directory}}</div>
+      <p>任职要求中只要出现该组任一高频词，就计入该组。每岗每组只计一次。<a href="#notes">统计口径</a></p>
+    </aside>
+    <select id="jump" aria-label="跳转到技能">{{options}}</select>
+    <article aria-label="技能参考文案">{{sections}}</article>
+  </div>
+  <details id="notes">
+    <summary>统计口径与样本范围</summary>
+    <p>北京核心算法岗共 {{total}} 个入选本页，含{{sample}}。只纳入已获取完整 JD 且未发现关闭或过期的岗位，按职位详情 ID 去重，排除实习、应用研发和后端岗位。</p>
+    <p>仅统计任职要求段中至少有 {{minimum}} 岗提及的词。每组命中任一高频词就计入该组，同一岗位在组内只计一次，各组可以交叉。所有占比都以这 {{total}} 岗为分母。</p>
+    <p>招聘方可能并列多种可选技术。提及率反映该组关键词的覆盖面，不能据此推断招聘方要求掌握整段文案中的所有技术。</p>
+    <a href="../#notes">查看检索范围与筛选过程 ↗</a>
+  </details>
+  <footer>Know　 /　 北京算法岗位<a href="#top">回到顶部 ↑</a></footer>
+</main>
+<div id="feedback" role="status"></div>
+<dialog aria-labelledby="manual-title">
+  <h2 id="manual-title">请手动复制以下文字</h2>
+  <textarea readonly aria-label="技能文案" rows="9"></textarea>
+  <form method="dialog"><button>关闭</button></form>
+</dialog>
+</body>
+</html>
