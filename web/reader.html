@@ -101,8 +101,22 @@ article table.table-3 th:last-child,article table.table-3 td:last-child{width:54
 article td,article th{overflow-wrap:anywhere;word-break:normal}
 article th,article code{background:var(--wash)}
 article code{padding:2px 5px;border-radius:4px;font-size:.92em}
-article pre{background:var(--ink);color:white;overflow:auto;padding:18px;line-height:1.6;border-radius:8px}
+article pre{background:#f7faff;color:var(--ink);border:1px solid #d6e2f5;border-left:3px solid #8aa9ee;overflow-x:auto;padding:14px 18px;font-size:14px;line-height:1.65;border-radius:8px}
 article pre code{padding:0;background:none}
+.diagram{background:#f6f9ff;border:1px solid #d6e2f5;border-radius:12px;padding:18px;margin:18px 0}
+.flow{display:flex;flex-direction:column;gap:0}
+.dcard{background:#fff;border:1px solid #d8e3f5;border-radius:9px;padding:13px 16px;box-shadow:0 1px 2px rgba(21,36,67,.03)}
+.dhead{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-weight:650;font-size:15px;color:var(--ink)}
+.dbadge{font:600 12px ui-monospace,monospace;color:var(--blue);background:var(--wash);border:1px solid #c5d6fa;padding:2px 8px;border-radius:99px}
+.dcard ul{margin:8px 0 0 2px;padding:0 0 0 18px;font-size:14.5px;line-height:1.65;color:#2c3e5d}
+.dcard li{padding:2px 0}
+.darrow{display:flex;justify-content:center;padding:5px 0;color:#6c8ce3}
+.darrow svg{position:static;width:18px;height:18px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.arch-hub{display:flex;flex-direction:column;gap:12px}
+.arch-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.arch-center{background:#eef4ff;border:1.5px solid #9ab4f0;text-align:center;padding:12px 16px;border-radius:9px}
+.arch-center .dhead{justify-content:center}
 article blockquote{border-left:3px solid var(--blue);margin:24px 0;padding-left:18px}
 article footer{border-top:1px solid var(--line);margin-top:36px;padding-top:20px;display:flex;justify-content:space-between;gap:18px;font-size:15px}
 article footer a:last-child{text-align:right}

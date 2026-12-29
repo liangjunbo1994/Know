@@ -9,6 +9,43 @@ import markdown
 
 root = Path(__file__).resolve().parent.parent
 study = root / "02-学习"
+ARROW_SVG = ('<div class="darrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" '
+             'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
+             '<path d="M10 3v13M5 11.5L10 16.5l5-5"/></svg></div>')
+
+
+def render_inline(text):
+    html = markdown.markdown(text.strip(), extensions=["attr_list"])
+    return re.sub(r"^<p>([\s\S]*)</p>$", r"\1", html.strip())
+
+
+def render_dcard(chunk):
+    lines = [ln.strip() for ln in chunk.strip().splitlines() if ln.strip()]
+    head = lines[0]
+    m = re.match(r"^\[([^\]]+)\]\s*(.*)$", head)
+    if m:
+        head_html = f'<div class="dhead"><span class="dbadge">{escape(m.group(1))}</span><span>{render_inline(m.group(2))}</span></div>'
+    else:
+        head_html = f'<div class="dhead"><span>{render_inline(head)}</span></div>'
+    items = [f"<li>{render_inline(ln.removeprefix('- ').strip())}</li>" for ln in lines[1:]]
+    body_html = f"<ul>{''.join(items)}</ul>" if items else ""
+    return f'<div class="dcard">{head_html}{body_html}</div>'
+
+
+def compile_diagrams(md_text):
+    def repl_flow(match):
+        cards = [render_dcard(c) for c in re.split(r"\n---\n", match.group(1).strip()) if c.strip()]
+        return f'<div class="diagram flow">{ARROW_SVG.join(cards)}</div>'
+
+    def repl_compare(match):
+        cards = [render_dcard(c) for c in re.split(r"\n===\n", match.group(1).strip()) if c.strip()]
+        return f'<div class="diagram dgrid">{"".join(cards)}</div>'
+
+    md_text = re.sub(r"```flow\n([\s\S]*?)```", repl_flow, md_text)
+    md_text = re.sub(r"```compare\n([\s\S]*?)```", repl_compare, md_text)
+    return md_text
+
+
 text = (study / "深度学习与智能系统学习地图.md").read_text(encoding="utf8")
 intro, *parts = text.split("\n## ")
 assert parts
@@ -57,6 +94,7 @@ for i, part in enumerate(parts):
             # Section anchors preserve bookmarks to the former short lessons.
             headings = re.findall(r"^## (.+) <!-- (read-[\w-]+) -->$", source, re.M)
             source = re.sub(r" <!-- (read-[\w-]+) -->", r" {#\1}", source)
+            source = compile_diagrams(source)
             body = markdown.markdown(source, extensions=["tables", "fenced_code", "attr_list"])
             assert not any(re.search(r"\n\s*(?:-\s|\d+\.\s)", m.group(1))
                            for m in re.finditer(r"<p>([\s\S]*?)</p>", body)), f"Unrendered list in {path}"

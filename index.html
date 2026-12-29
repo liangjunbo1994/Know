@@ -101,8 +101,22 @@ article table.table-3 th:last-child,article table.table-3 td:last-child{width:54
 article td,article th{overflow-wrap:anywhere;word-break:normal}
 article th,article code{background:var(--wash)}
 article code{padding:2px 5px;border-radius:4px;font-size:.92em}
-article pre{background:var(--ink);color:white;overflow:auto;padding:18px;line-height:1.6;border-radius:8px}
+article pre{background:#f7faff;color:var(--ink);border:1px solid #d6e2f5;border-left:3px solid #8aa9ee;overflow-x:auto;padding:14px 18px;font-size:14px;line-height:1.65;border-radius:8px}
 article pre code{padding:0;background:none}
+.diagram{background:#f6f9ff;border:1px solid #d6e2f5;border-radius:12px;padding:18px;margin:18px 0}
+.flow{display:flex;flex-direction:column;gap:0}
+.dcard{background:#fff;border:1px solid #d8e3f5;border-radius:9px;padding:13px 16px;box-shadow:0 1px 2px rgba(21,36,67,.03)}
+.dhead{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-weight:650;font-size:15px;color:var(--ink)}
+.dbadge{font:600 12px ui-monospace,monospace;color:var(--blue);background:var(--wash);border:1px solid #c5d6fa;padding:2px 8px;border-radius:99px}
+.dcard ul{margin:8px 0 0 2px;padding:0 0 0 18px;font-size:14.5px;line-height:1.65;color:#2c3e5d}
+.dcard li{padding:2px 0}
+.darrow{display:flex;justify-content:center;padding:5px 0;color:#6c8ce3}
+.darrow svg{position:static;width:18px;height:18px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.arch-hub{display:flex;flex-direction:column;gap:12px}
+.arch-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.arch-center{background:#eef4ff;border:1.5px solid #9ab4f0;text-align:center;padding:12px 16px;border-radius:9px}
+.arch-center .dhead{justify-content:center}
 article blockquote{border-left:3px solid var(--blue);margin:24px 0;padding-left:18px}
 article footer{border-top:1px solid var(--line);margin-top:36px;padding-top:20px;display:flex;justify-content:space-between;gap:18px;font-size:15px}
 article footer a:last-child{text-align:right}
@@ -136,10 +150,10 @@ header a.joblink:before{display:none}
 <details id="m01" open><summary><i>01</i><strong>深度学习基础</strong><small>4 个专题</small></summary><div class="topic-group"><ol><li data-article="read-01-01"><i>01</i><div><b><a class="read" href="#read-01-01">神经网络如何学习</a></b><p>重点 · 神经元与全连接层、激活函数速查、输出与损失函数选型、反向传播和梯度下降</p></div></li><li data-article="read-01-08"><i>02</i><div><b><a class="read" href="#read-01-08">网络结构与信息传递</a></b><p>重点 · MLP、卷积与池化、循环网络和注意力，初始化、残差与归一化</p></div></li><li data-article="read-01-02"><i>03</i><div><b><a class="read" href="#read-01-02">Transformer 的完整计算过程</a></b><p>重点 · 从翻译读懂编码器与解码器，手算注意力，对比 BERT、GPT、T5，推导参数量与 KV 缓存</p></div></li><li data-article="read-01-03"><i>04</i><div><b><a class="read" href="#read-01-03">训练优化与泛化诊断</a></b><p>重点 · 数据划分、批量与训练轮次、优化器与学习率、正则化、评估指标及故障诊断</p></div></li></ol></div></details>
 <details id="m02"><summary><i>02</i><strong>计算机视觉</strong><small>13 个专题</small></summary><div class="topic-group"><h3>图像识别：判断类别与匹配对象</h3><ol><li data-article="read-02-01"><i>01</i><div><b><a class="read" href="#read-02-01">图像分类</a></b><p>重点 · ResNet、ViT、ConvNeXt 与 DINOv3 自监督骨干的关系，CIFAR、ImageNet、CUB 和 Places365 的评测差异</p></div></li><li><i>02</i><div><b><a class="read" href="#read-02-02">图像检索与重识别</a></b><p>速览 · FaceNet、ArcFace、OSNet、TransReID · 人脸验证、行人检索与角度间隔</p></div></li></ol></div><div class="topic-group"><h3>目标定位：从边界框到像素掩码</h3><ol><li><i>03</i><div><b><a class="read" href="#read-02-03">目标检测</a></b><p>重点 · YOLO v1、DETR、DINO、Grounding DINO · 从候选框去重到开放词汇定位</p></div></li><li><i>04</i><div><b><a class="read" href="#read-02-04">图像分割</a></b><p>重点 · U-Net、Mask2Former、SAM 2、SAM 3 · 从像素分类到概念提示分割</p></div></li></ol></div><div class="topic-group"><h3>OCR 与文档智能：从文字定位到结构还原</h3><ol><li><i>05</i><div><b><a class="read" href="#read-02-05">OCR 文字检测</a></b><p>重点 · EAST、DBNet、PAN、DPText-DETR · 倾斜与弯曲文字的边界建模</p></div></li><li><i>06</i><div><b><a class="read" href="#read-02-06">OCR 文字识别</a></b><p>重点 · CRNN、SVTR、PARSeq、SVTRv2 · CTC 对齐与上下文解码</p></div></li><li><i>07</i><div><b><a class="read" href="#read-02-07">OCR 端到端系统</a></b><p>重点 · ABCNet v2、DeepSolo++、PP-OCRv5、PaddleOCR-VL-1.5 · 检测和识别如何共享信息</p></div></li><li><i>08</i><div><b><a class="read" href="#read-02-08">OCR 文档解析</a></b><p>重点 · Donut、Docling、MinerU2.5、PaddleOCR-VL-1.5 · 版面、阅读顺序与结构还原</p></div></li></ol></div><div class="topic-group"><h3>运动分析：从单帧姿态到视频事件</h3><ol><li><i>09</i><div><b><a class="read" href="#read-02-09">关键点与姿态估计</a></b><p>速览 · OpenPose、HRNet、ViTPose、HaMeR · 多人关节关联与三维手部重建</p></div></li><li><i>10</i><div><b><a class="read" href="#read-02-10">目标跟踪</a></b><p>速览 · ByteTrack、OSTrack、OC-SORT · 单目标匹配、遮挡与身份保持</p></div></li><li><i>11</i><div><b><a class="read" href="#read-02-11">视频理解</a></b><p>重点 · SlowFast、VideoMAE、ActionFormer、InternVideo2 · 动作识别、时序定位与视频问答</p></div></li></ol></div><div class="topic-group"><h3>视觉重建：恢复场景几何与图像细节</h3><ol><li><i>12</i><div><b><a class="read" href="#read-02-12">三维视觉</a></b><p>重点 · NeRF、3D Gaussian Splatting、Depth Anything V2、VGGT · 单目深度、多视图几何与新视角合成</p></div></li><li><i>13</i><div><b><a class="read" href="#read-02-13">图像复原</a></b><p>速览 · SwinIR、Restormer、Real-ESRGAN、SUPIR · 去噪、去模糊与扩散先验超分辨率</p></div></li></ol></div></details>
 <details id="m03"><summary><i>03</i><strong>自然语言处理</strong><small>17 个专题</small></summary><div class="topic-group"><h3>技术演进：语言如何表示与建模</h3><ol><li><i>01</i><div><b>统计语言建模</b><p>速览 · 分词、N-gram、平滑与稀疏表示</p></div></li><li><i>02</i><div><b>分布式词表示</b><p>速览 · Word2Vec、GloVe、FastText 与静态词向量的局限</p></div></li><li><i>03</i><div><b>循环序列建模</b><p>速览 · 从 BiLSTM-CRF 实体识别到 Seq2Seq 翻译，理解序列表示的瓶颈</p></div></li><li><i>04</i><div><b>序列注意力演进</b><p>速览 · 从 Seq2Seq 注意力对齐到全自注意力迁移；完整矩阵推导见 01</p></div></li><li><i>05</i><div><b>预训练语言模型</b><p>重点 · 从 ELMo 到 BERT、T5 与 GPT，用分类、问答和摘要对比训练目标</p></div></li></ol></div><div class="topic-group"><h3>经典任务：词句分析与信息抽取</h3><ol><li><i>06</i><div><b>中文分词与词性标注</b><p>速览 · 词边界、未登录词、HMM 与 CRF</p></div></li><li><i>07</i><div><b>句法分析</b><p>速览 · 成分句法、依存关系与歧义消解</p></div></li><li><i>08</i><div><b>命名实体识别</b><p>速览 · BIO 标注、嵌套实体、BiLSTM-CRF 与实体级 F1</p></div></li><li><i>09</i><div><b>关系与事件抽取</b><p>重点 · 实体对、触发词、论元与结构化生成</p></div></li><li><i>10</i><div><b>指代消解与实体链接</b><p>速览 · 跨句共指、实体消歧与知识库对齐</p></div></li></ol></div><div class="topic-group"><h3>经典任务：语义理解与文本生成</h3><ol><li><i>11</i><div><b>文本分类与情感分析</b><p>速览 · 主题、意图、多标签与细粒度情感</p></div></li><li><i>12</i><div><b>语义匹配与自然语言推断</b><p>重点 · 相似度、复述识别、蕴含与矛盾</p></div></li><li><i>13</i><div><b>阅读理解与问答</b><p>重点 · 抽取式、生成式、多跳推理与不可回答问题</p></div></li><li><i>14</i><div><b>机器翻译</b><p>速览 · 统计翻译、神经翻译、低资源语言与 BLEU</p></div></li><li><i>15</i><div><b>自动摘要</b><p>速览 · 抽取与生成、多文档归纳、ROUGE 与事实一致性</p></div></li><li><i>16</i><div><b>对话系统</b><p>速览 · 意图识别、槽位填充、状态跟踪与多轮响应</p></div></li><li><i>17</i><div><b>文本纠错与改写</b><p>速览 · 拼写、语法、风格迁移与语义保持</p></div></li></ol></div></details>
-<details id="m04"><summary><i>04</i><strong>大语言模型</strong><small>17 个专题</small></summary><div class="topic-group"><h3>架构、训练与对齐</h3><ol><li data-article="read-04-01"><i>01</i><div><b><a class="read" href="#read-04-01">模型家族</a></b><p>速览 · GPT、LLaMA、Qwen、DeepSeek 主线与 GLM、Mistral、Gemma、Phi 等主流谱系对照</p></div></li><li data-article="read-04-02"><i>02</i><div><b><a class="read" href="#read-04-02">现代架构</a></b><p>重点 · Tokenizer、词表扩充边界、RoPE / ALiBi、GQA、MLA、MoE 与混合架构</p></div></li><li data-article="read-04-03"><i>03</i><div><b><a class="read" href="#read-04-03">预训练</a></b><p>重点 · 数据清洗去重、合成数据、FIM 与 MTP 目标、临界批量与 μP 调参、Scaling Laws</p></div></li><li data-article="read-04-04"><i>04</i><div><b><a class="read" href="#read-04-04">后训练</a></b><p>重点 · SFT、PEFT（LoRA / QLoRA / DoRA）、模型合并、知识蒸馏与主流训练框架选型</p></div></li><li data-article="read-04-14"><i>05</i><div><b><a class="read" href="#read-04-14">偏好对齐与强化学习</a></b><p>重点 · 策略梯度基础、RM、PPO-RLHF、DPO、GRPO、R1 四阶段配方与 RL 训推系统</p></div></li><li data-article="read-04-05"><i>06</i><div><b><a class="read" href="#read-04-05">推理模型</a></b><p>重点 · 推理时计算、搜索、验证器与自适应预算；固定成本下长思考与多次采样如何分配</p></div></li><li data-article="read-04-06"><i>07</i><div><b><a class="read" href="#read-04-06">长上下文</a></b><p>重点 · 位置外推、稀疏注意力与有效上下文长度</p></div></li><li data-article="read-04-15"><i>08</i><div><b><a class="read" href="#read-04-15">解码策略与受控生成</a></b><p>重点 · Temperature、Top-p / Top-k / Min-p、重复惩罚与基于状态机的 JSON 结构化约束解码</p></div></li><li data-article="read-04-17"><i>09</i><div><b><a class="read" href="#read-04-17">幻觉机理、校准与可解释性</a></b><p>重点 · 事实性与忠实度幻觉成因、知识边界对齐、语义熵以及 FFN 键值记忆、归纳头与 SAE</p></div></li><li data-article="read-04-07"><i>10</i><div><b><a class="read" href="#read-04-07">能力评测</a></b><p>重点 · 数学、代码、事实性、数据污染与 LLM-as-a-Judge 裁判校准</p></div></li><li data-article="read-04-16"><i>11</i><div><b><a class="read" href="#read-04-16">安全对齐与护栏</a></b><p>重点 · 提示词注入、越狱防御、输入输出护栏、过度拒答校准与红队评测</p></div></li></ol></div><div class="topic-group"><h3>训练与部署工程</h3><ol><li data-article="read-04-08"><i>12</i><div><b><a class="read" href="#read-04-08">工程篇：分布式训练</a></b><p>重点 · GPU 显存与通信拓扑、FSDP、ZeRO、5D 并行与千卡集群容错运维</p></div></li><li data-article="read-04-09"><i>13</i><div><b><a class="read" href="#read-04-09">工程篇：训练优化</a></b><p>重点 · 混合精度（BF16 / FP8）、激活重计算、FlashAttention、通信重叠与 Muon 优化器</p></div></li><li data-article="read-04-10"><i>14</i><div><b><a class="read" href="#read-04-10">工程篇：推理引擎</a></b><p>重点 · KV Cache、PagedAttention、连续批处理、前缀缓存命中机制、vLLM/SGLang 与核心启动参数</p></div></li><li data-article="read-04-11"><i>15</i><div><b><a class="read" href="#read-04-11">工程篇：部署与成本</a></b><p>重点 · 量化、结构化剪枝（Minitron）、推测解码、PD 分离、国产算力适配与容量规划</p></div></li></ol></div><div class="topic-group"><h3>前沿：计算效率与知识更新</h3><ol><li data-article="read-04-12"><i>16</i><div><b><a class="read" href="#read-04-12">高效架构</a></b><p>重点 · 稀疏、线性与混合注意力在何种上下文长度和硬件上占优？</p></div></li><li data-article="read-04-13"><i>17</i><div><b><a class="read" href="#read-04-13">持续学习</a></b><p>重点 · 新知识写入模型参数时如何测量遗忘？检索库更新见 06，任务经验见 07</p></div></li></ol></div></details>
-<details id="m05"><summary><i>05</i><strong>多模态大模型</strong><small>11 个专题</small></summary><div class="topic-group"><h3>架构演进：从图文对齐到视觉语言模型</h3><ol><li><i>01</i><div><b>双编码器对齐</b><p>重点 · InfoNCE 对比学习基础、CLIP 与 SigLIP，理解图文共享表示空间与零样本迁移</p></div></li><li><i>02</i><div><b>跨模态连接</b><p>重点 · 视觉骨干选型（CLIP / SigLIP / DINO）、Q-Former、交叉注意力与 LLaVA 投影层</p></div></li><li><i>03</i><div><b>视觉语言模型训练</b><p>重点 · VLM 预训练、动态高分辨率切块、视觉 Token 压缩与多模态指令微调</p></div></li></ol></div><div class="topic-group"><h3>图像推理：从感知到基于证据的回答</h3><ol><li><i>04</i><div><b>视觉问答与定位</b><p>重点 · VQA、指代表达、区域框定位与物体幻觉抑制</p></div></li><li><i>05</i><div><b>文档与图表推理</b><p>重点 · 跨页证据关联、表格计算、图表比较与引用定位；版面结构还原基础见 02</p></div></li><li><i>06</i><div><b>空间关系推理</b><p>重点 · 相对位置、视角变化与多视图几何一致性</p></div></li></ol></div><div class="topic-group"><h3>时间维度：语音、视频与实时交互</h3><ol><li><i>07</i><div><b>语音输入与输出</b><p>速览 · ASR、Whisper、离散神经音频编码（Audio Tokenizer）与流式 TTS</p></div></li><li><i>08</i><div><b>长视频理解</b><p>重点 · 关键帧采样、跨片段问答与长时记忆；短视频与动作识别基础见 02</p></div></li><li><i>09</i><div><b>视听融合</b><p>重点 · 音画同步、说话人定位与冲突线索评测</p></div></li></ol></div><div class="topic-group"><h3>前沿：原生多模态与统一生成</h3><ol><li><i>10</i><div><b>统一理解与生成</b><p>重点 · 离散视觉词元自回归对比连续扩散 / 流匹配（Diffusion / Flow Matching）生成头，权衡感知与生成质量</p></div></li><li><i>11</i><div><b>实时全模态交互</b><p>重点 · 原生端到端多模态流式输入、语音打断、轮次判断与端到端延迟控制</p></div></li></ol></div></details>
-<details id="m06"><summary><i>06</i><strong>RAG与知识系统</strong><small>16 个专题</small></summary><div class="topic-group"><h3>知识入库：从文档到向量</h3><ol><li><i>01</i><div><b>文档解析与切分</b><p>重点 · 承接 02 的解析结果：结构化切分、滑动窗口、父子块、上下文增强块与来源定位</p></div></li><li><i>02</i><div><b>Embedding 模型</b><p>重点 · 双塔对比学习、InfoNCE 与难负样本挖掘、BGE / Qwen3-Embedding 与领域微调</p></div></li><li><i>03</i><div><b>知识更新</b><p>重点 · 去重、增量写入、权限隔离、版本管理与向量模型平滑迁移</p></div></li></ol></div><div class="topic-group"><h3>检索算法：从精确搜索到近似搜索</h3><ol><li><i>04</i><div><b>稀疏检索</b><p>速览 · 倒排索引、TF-IDF、BM25 与学习式稀疏检索 SPLADE</p></div></li><li><i>05</i><div><b>向量相似度与精确检索</b><p>重点 · 余弦、内积、欧氏距离、归一化与 Flat 基线</p></div></li><li><i>06</i><div><b>聚类索引与压缩</b><p>重点 · IVF、PQ、IVF-PQ；探测分区数对召回率与内存的影响</p></div></li><li><i>07</i><div><b>图索引与磁盘检索</b><p>重点 · HNSW、DiskANN、构建开销与查询延迟权衡</p></div></li></ol></div><div class="topic-group"><h3>存储选型：算法库、向量数据库与扩展</h3><ol><li><i>08</i><div><b>向量检索库</b><p>重点 · FAISS、hnswlib；单机建索引、持久化与内存预算</p></div></li><li><i>09</i><div><b>向量数据库</b><p>重点 · Milvus、Qdrant、Weaviate、Chroma；标量过滤、分片与实时更新</p></div></li><li><i>10</i><div><b>现有数据库与搜索引擎</b><p>重点 · PostgreSQL + pgvector、Elasticsearch、OpenSearch 的混合查询架构</p></div></li></ol></div><div class="topic-group"><h3>在线链路：召回、排序与生成</h3><ol><li><i>11</i><div><b>查询优化</b><p>重点 · 多轮指代消解、Query Rewrite、多查询扩展、问题分解与 HyDE</p></div></li><li><i>12</i><div><b>混合召回与融合</b><p>重点 · 稀疏与稠密双路召回、RRF 倒数秩融合、分数归一化与加权</p></div></li><li><i>13</i><div><b>重排与去冗余</b><p>重点 · Cross-Encoder Reranker、ColBERT 后期交互与 MMR 多样性控制</p></div></li><li><i>14</i><div><b>证据组织与引用</b><p>重点 · 上下文压缩、冲突证据甄别、细粒度引用溯源与诚实拒答</p></div></li><li><i>15</i><div><b>复杂知识检索</b><p>重点 · GraphRAG、Agentic RAG 多跳检索与多模态图文联合检索</p></div></li><li><i>16</i><div><b>分层评测</b><p>重点 · ANN 召回率与 P95 延迟、检索 Recall@K 与 nDCG、生成忠实度与答案相关性</p></div></li></ol></div></details>
-<details id="m07"><summary><i>07</i><strong>智能体</strong><small>17 个专题</small></summary><div class="topic-group"><h3>技术演进：从一次提示到多步执行</h3><ol><li><i>01</i><div><b>提示词工程</b><p>速览 · Prompt Engineering、角色与约束、Few-shot、结构化输出与评测</p></div></li><li><i>02</i><div><b>推理与任务拆解</b><p>速览 · CoT、Self-Consistency、提示链与子任务分解；推理模型训练见 04</p></div></li><li><i>03</i><div><b>工具调用</b><p>重点 · Function Calling、参数约束、并行调用、工具选择与错误结果回传</p></div></li><li><i>04</i><div><b>智能体循环</b><p>重点 · ReAct、Plan-and-Execute、环境反馈、自我反思重试与停止条件</p></div></li><li><i>05</i><div><b>工作流与自主规划</b><p>重点 · 确定性工作流、状态图编排（LangGraph / Dify）、检查点持久化与人工介入（HITL）</p></div></li></ol></div><div class="topic-group"><h3>能力复用：工具接入与技能封装</h3><ol><li><i>06</i><div><b>MCP 工具接入协议</b><p>重点 · Host、Client、Server；工具发现、资源读取、提示模板与安全授权边界</p></div></li><li><i>07</i><div><b>Agent Skills 技能封装</b><p>重点 · SKILL.md、渐进式按需加载、脚本与参考资料；技能如何编排 MCP 工具</p></div></li></ol></div><div class="topic-group"><h3>运行机制：状态、记忆与协作</h3><ol><li><i>08</i><div><b>上下文工程</b><p>重点 · 系统指令层级、工具描述裁剪、历史摘要压缩与上下文预算分配</p></div></li><li><i>09</i><div><b>记忆机制</b><p>重点 · 工作记忆、长期情景/语义记忆、经验检索写入与过期冲突处理</p></div></li><li><i>10</i><div><b>智能体运行环境</b><p>重点 · Agent Harness、代码与终端沙盒隔离、状态快照与故障恢复</p></div></li><li><i>11</i><div><b>多智能体协作</b><p>重点 · 主从编排、子智能体上下文隔离、A2A 通信协议、交接验收与成本控制</p></div></li></ol></div><div class="topic-group"><h3>实际系统：任务执行与效果评测</h3><ol><li><i>12</i><div><b>OpenClaw 系统拆解</b><p>重点 · 跟踪一条聊天消息如何经过 Gateway、渠道路由、会话、技能与工具返回结果</p></div></li><li><i>13</i><div><b>编程智能体 Coding Agent</b><p>重点 · 代码库检索定位、跨文件编辑、测试执行与回归验证闭环</p></div></li><li><i>14</i><div><b>计算机操作 Computer Use</b><p>重点 · 屏幕视觉解析与指令定位，从观察到点击、输入与异常恢复，用最终状态判分</p></div></li><li><i>15</i><div><b>深度研究 Deep Research</b><p>重点 · 研究问题树拆解、多源并行检索、交叉核验，衡量证据覆盖率、引用准确率与成本</p></div></li></ol></div><div class="topic-group"><h3>前沿：智能体如何从执行中学习</h3><ol><li><i>16</i><div><b>Agentic RL</b><p>重点 · 长程多步工具交互中的信用分配、可验证沙盒环境奖励与端到端策略训练；强化学习基础见 04</p></div></li><li><i>17</i><div><b>经验与技能演化</b><p>重点 · 如何将成功/失败执行轨迹提炼成可复用技能并验证跨任务迁移？</p></div></li></ol></div></details>
+<details id="m04"><summary><i>04</i><strong>大语言模型</strong><small>17 个专题</small></summary><div class="topic-group"><h3>架构、训练与对齐</h3><ol><li data-article="read-04-01"><i>01</i><div><b><a class="read" href="#read-04-01">模型家族</a></b><p>速览 · GPT、LLaMA、Qwen、DeepSeek 主线与 GLM、Mistral、Gemma、Phi 等主流谱系对照</p></div></li><li data-article="read-04-02"><i>02</i><div><b><a class="read" href="#read-04-02">现代架构</a></b><p>重点 · Tokenizer、词表扩充边界、RoPE / ALiBi、GQA、MLA、MoE 与混合架构</p></div></li><li data-article="read-04-03"><i>03</i><div><b><a class="read" href="#read-04-03">预训练</a></b><p>重点 · 数据清洗去重、合成数据、FIM 与 MTP 目标、临界批量与 μP 调参、Scaling Laws</p></div></li><li data-article="read-04-04"><i>04</i><div><b><a class="read" href="#read-04-04">后训练</a></b><p>重点 · SFT、PEFT（LoRA / QLoRA / DoRA）、模型合并、知识蒸馏与主流训练框架选型</p></div></li><li data-article="read-04-14"><i>05</i><div><b><a class="read" href="#read-04-14">偏好对齐与强化学习</a></b><p>重点 · 策略梯度基础、RM、PPO-RLHF、DPO、GRPO、R1 四阶段配方与 RL 训推系统</p></div></li><li data-article="read-04-05"><i>06</i><div><b><a class="read" href="#read-04-05">推理模型</a></b><p>重点 · 思维链（CoT）、自洽性投票、思维树（ToT）到 RL 内化长思考；串联/并联推理时扩展与自适应预算</p></div></li><li data-article="read-04-06"><i>07</i><div><b><a class="read" href="#read-04-06">长上下文</a></b><p>重点 · 位置外推、稀疏注意力与有效上下文长度</p></div></li><li data-article="read-04-15"><i>08</i><div><b><a class="read" href="#read-04-15">解码策略与受控生成</a></b><p>重点 · Temperature、Top-p / Top-k / Min-p、重复惩罚与基于状态机的 JSON 结构化约束解码</p></div></li><li data-article="read-04-17"><i>09</i><div><b><a class="read" href="#read-04-17">幻觉机理、校准与可解释性</a></b><p>重点 · 事实性与忠实度幻觉成因、知识边界对齐、语义熵以及 FFN 键值记忆、归纳头与 SAE</p></div></li><li data-article="read-04-07"><i>10</i><div><b><a class="read" href="#read-04-07">能力评测</a></b><p>重点 · 数学、代码、事实性、数据污染与 LLM-as-a-Judge 裁判校准</p></div></li><li data-article="read-04-16"><i>11</i><div><b><a class="read" href="#read-04-16">安全对齐与护栏</a></b><p>重点 · 提示词注入、越狱防御、输入输出护栏、过度拒答校准与红队评测</p></div></li></ol></div><div class="topic-group"><h3>训练与部署工程</h3><ol><li data-article="read-04-08"><i>12</i><div><b><a class="read" href="#read-04-08">工程篇：分布式训练</a></b><p>重点 · GPU 显存与通信拓扑、FSDP、ZeRO、5D 并行与千卡集群容错运维</p></div></li><li data-article="read-04-09"><i>13</i><div><b><a class="read" href="#read-04-09">工程篇：训练优化</a></b><p>重点 · 混合精度（BF16 / FP8）、激活重计算、FlashAttention、通信重叠与 Muon 优化器</p></div></li><li data-article="read-04-10"><i>14</i><div><b><a class="read" href="#read-04-10">工程篇：推理引擎</a></b><p>重点 · KV Cache、PagedAttention、连续批处理、前缀缓存命中机制、vLLM/SGLang 与核心启动参数</p></div></li><li data-article="read-04-11"><i>15</i><div><b><a class="read" href="#read-04-11">工程篇：部署与成本</a></b><p>重点 · 量化、结构化剪枝（Minitron）、推测解码、PD 分离、国产算力适配与容量规划</p></div></li></ol></div><div class="topic-group"><h3>前沿：计算效率与知识更新</h3><ol><li data-article="read-04-12"><i>16</i><div><b><a class="read" href="#read-04-12">高效架构</a></b><p>重点 · 稀疏、线性与混合注意力在何种上下文长度和硬件上占优？</p></div></li><li data-article="read-04-13"><i>17</i><div><b><a class="read" href="#read-04-13">持续学习</a></b><p>重点 · 新知识写入模型参数时如何测量遗忘？检索库更新见 06，任务经验见 07</p></div></li></ol></div></details>
+<details id="m05"><summary><i>05</i><strong>多模态大模型</strong><small>11 个专题</small></summary><div class="topic-group"><h3>架构演进：从图文对齐到视觉语言模型</h3><ol><li><i>01</i><div><b>双编码器对齐</b><p>重点 · InfoNCE 对比学习基础、CLIP 与 SigLIP，理解图文共享表示空间与零样本迁移</p></div></li><li><i>02</i><div><b>跨模态连接</b><p>重点 · 视觉骨干选型（CLIP / SigLIP / DINO）、Q-Former、交叉注意力与 LLaVA 投影层</p></div></li><li><i>03</i><div><b>视觉语言模型训练</b><p>重点 · VLM 预训练、动态高分辨率切块、视觉 Token 压缩与多模态指令微调</p></div></li></ol></div><div class="topic-group"><h3>图像推理：从感知到基于证据的回答</h3><ol><li><i>04</i><div><b>视觉问答与定位</b><p>重点 · VQA、指代表达、区域框定位与物体幻觉抑制</p></div></li><li><i>05</i><div><b>文档与图表推理</b><p>重点 · 跨页证据关联、表格计算、图表比较与引用定位；版面结构还原基础见 02</p></div></li><li><i>06</i><div><b>空间关系推理</b><p>重点 · 相对位置、视角变化与多视图几何一致性</p></div></li></ol></div><div class="topic-group"><h3>时间维度：语音、视频与实时交互</h3><ol><li><i>07</i><div><b>语音输入与输出</b><p>速览 · ASR、Whisper、离散神经音频编码（Audio Tokenizer）与流式 TTS</p></div></li><li><i>08</i><div><b>长视频理解</b><p>重点 · 关键帧采样、跨片段问答与长时记忆；短视频与动作识别基础见 02</p></div></li><li><i>09</i><div><b>视听融合</b><p>重点 · 音画同步、说话人定位与冲突线索评测</p></div></li></ol></div><div class="topic-group"><h3>前沿：原生多模态与统一生成</h3><ol><li><i>10</i><div><b>统一理解与生成</b><p>重点 · 离散视觉词元自回归对比连续扩散 / 流匹配（Diffusion / Flow Matching）生成头，权衡感知与生成质量</p></div></li><li><i>11</i><div><b>实时全模态交互</b><p>重点 · 原生端到端多模态（GPT-4o / 全双工音视频）流式输入、语音打断、轮次判断与延迟控制</p></div></li></ol></div></details>
+<details id="m06"><summary><i>06</i><strong>RAG与知识系统</strong><small>16 个专题</small></summary><div class="topic-group"><h3>知识入库：从文档到向量</h3><ol><li><i>01</i><div><b>文档解析与切分</b><p>重点 · 承接 02 的解析结果：结构化切分、滑动窗口、父子块、上下文增强块与来源定位</p></div></li><li><i>02</i><div><b>Embedding 模型</b><p>重点 · DPR 双塔对比学习、InfoNCE 与难负样本挖掘、BGE / Qwen3-Embedding 与领域微调</p></div></li><li><i>03</i><div><b>知识更新</b><p>重点 · 去重、增量写入、权限隔离、版本管理与向量模型平滑迁移</p></div></li></ol></div><div class="topic-group"><h3>检索算法：从精确搜索到近似搜索</h3><ol><li><i>04</i><div><b>稀疏检索</b><p>速览 · 倒排索引、TF-IDF、BM25 与学习式稀疏检索 SPLADE</p></div></li><li><i>05</i><div><b>向量相似度与精确检索</b><p>重点 · 余弦、内积、欧氏距离、归一化与 Flat 基线</p></div></li><li><i>06</i><div><b>聚类索引与压缩</b><p>重点 · IVF、PQ、IVF-PQ；探测分区数对召回率与内存的影响</p></div></li><li><i>07</i><div><b>图索引与磁盘检索</b><p>重点 · HNSW、DiskANN、构建开销与查询延迟权衡</p></div></li></ol></div><div class="topic-group"><h3>存储选型：算法库、向量数据库与扩展</h3><ol><li><i>08</i><div><b>向量检索库</b><p>重点 · FAISS、hnswlib；单机建索引、持久化与内存预算</p></div></li><li><i>09</i><div><b>向量数据库</b><p>重点 · Milvus、Qdrant、Weaviate、Chroma；标量过滤、分片与实时更新</p></div></li><li><i>10</i><div><b>现有数据库与搜索引擎</b><p>重点 · PostgreSQL + pgvector、Elasticsearch、OpenSearch 的混合查询架构</p></div></li></ol></div><div class="topic-group"><h3>在线链路：召回、排序与生成</h3><ol><li><i>11</i><div><b>查询优化</b><p>重点 · 多轮指代消解、Query Rewrite、多查询扩展、问题分解与 HyDE</p></div></li><li><i>12</i><div><b>混合召回与融合</b><p>重点 · 稀疏与稠密双路召回、RRF 倒数秩融合、分数归一化与加权</p></div></li><li><i>13</i><div><b>重排与去冗余</b><p>重点 · Cross-Encoder Reranker、ColBERT 后期交互与 MMR 多样性控制</p></div></li><li><i>14</i><div><b>证据组织与引用</b><p>重点 · 上下文压缩、冲突证据甄别、细粒度引用溯源与诚实拒答</p></div></li><li><i>15</i><div><b>复杂知识检索</b><p>重点 · GraphRAG、Agentic RAG 多跳检索与多模态图文联合检索</p></div></li><li><i>16</i><div><b>分层评测</b><p>重点 · ANN 召回率与 P95 延迟、检索 Recall@K 与 nDCG、生成忠实度与答案相关性</p></div></li></ol></div></details>
+<details id="m07"><summary><i>07</i><strong>智能体</strong><small>17 个专题</small></summary><div class="topic-group"><h3>技术演进：从一次提示到多步执行</h3><ol><li><i>01</i><div><b>提示词工程</b><p>速览 · Prompt Engineering、角色与约束、Few-shot、结构化输出与评测</p></div></li><li><i>02</i><div><b>推理与任务拆解</b><p>速览 · 提示链、子任务分解与规划树搜索；思维链与推理模型内化训练见 04</p></div></li><li><i>03</i><div><b>工具调用</b><p>重点 · 从 Toolformer 自学调用时机到标准 Function Calling、参数约束、并行调用与错误回传</p></div></li><li><i>04</i><div><b>智能体循环</b><p>重点 · ReAct、Plan-and-Execute、环境反馈、自我反思重试与停止条件</p></div></li><li><i>05</i><div><b>工作流与自主规划</b><p>重点 · 确定性工作流、状态图编排（LangGraph / Dify）、检查点持久化与人工介入（HITL）</p></div></li></ol></div><div class="topic-group"><h3>能力复用：工具接入与技能封装</h3><ol><li><i>06</i><div><b>MCP 工具接入协议</b><p>重点 · Host、Client、Server；工具发现、资源读取、提示模板与安全授权边界</p></div></li><li><i>07</i><div><b>Agent Skills 技能封装</b><p>重点 · SKILL.md、渐进式按需加载、脚本与参考资料；技能如何编排 MCP 工具</p></div></li></ol></div><div class="topic-group"><h3>运行机制：状态、记忆与协作</h3><ol><li><i>08</i><div><b>上下文工程</b><p>重点 · 系统指令层级、工具描述裁剪、历史摘要压缩与上下文预算分配</p></div></li><li><i>09</i><div><b>记忆机制</b><p>重点 · 工作记忆、长期情景/语义记忆、经验检索写入与过期冲突处理</p></div></li><li><i>10</i><div><b>智能体运行环境</b><p>重点 · Agent Harness、代码与终端沙盒隔离、状态快照与故障恢复</p></div></li><li><i>11</i><div><b>多智能体协作</b><p>重点 · 主从编排、子智能体上下文隔离、A2A 通信协议、交接验收与成本控制</p></div></li></ol></div><div class="topic-group"><h3>实际系统：任务执行与效果评测</h3><ol><li><i>12</i><div><b>OpenClaw 系统拆解</b><p>重点 · 跟踪一条聊天消息如何经过 Gateway、渠道路由、会话、技能与工具返回结果</p></div></li><li><i>13</i><div><b>编程智能体 Coding Agent</b><p>重点 · 代码库检索定位、跨文件编辑、沙盒测试执行与 SWE-bench 回归验证闭环</p></div></li><li><i>14</i><div><b>计算机操作 Computer Use</b><p>重点 · 屏幕视觉解析与指令定位，从观察到点击、输入与异常恢复，用 OSWorld 环境最终状态判分</p></div></li><li><i>15</i><div><b>深度研究 Deep Research</b><p>重点 · 研究问题树拆解、多源并行检索、交叉核验，衡量证据覆盖率、引用准确率与成本</p></div></li></ol></div><div class="topic-group"><h3>前沿：智能体如何从执行中学习</h3><ol><li><i>16</i><div><b>Agentic RL</b><p>重点 · 长程多步工具交互中的信用分配、可验证沙盒环境奖励与端到端策略训练；强化学习基础见 04</p></div></li><li><i>17</i><div><b>经验与技能演化</b><p>重点 · Voyager 式技能库积累：如何将执行轨迹提炼成可复用代码/技能并验证跨任务迁移？</p></div></li></ol></div></details>
 <details id="m08"><summary><i>08</i><strong>具身智能</strong><small>17 个专题</small></summary><div class="topic-group"><h3>移动与导航：如何到达目标</h3><ol><li><i>01</i><div><b>运动控制 Locomotion</b><p>重点 · 仿真环境连续动作强化学习（奖励塑形、域随机化与 Sim2Real），双足/四足行走与抗扰恢复</p></div></li><li><i>02</i><div><b>目标点导航 PointNav</b><p>速览 · 给定坐标到达目标，比较路径效率与成功率 SPL</p></div></li><li><i>03</i><div><b>目标物体导航 ObjectNav</b><p>重点 · 在陌生室内寻找指定类别物体，比较语义地图与探索成本</p></div></li><li><i>04</i><div><b>视觉语言导航 VLN</b><p>重点 · 按自然语言路线穿越多个房间，评估指令遵循与到达率</p></div></li></ol></div><div class="topic-group"><h3>基础操作：抓取、移动与改变物体状态</h3><ol><li><i>05</i><div><b>抓取与放置</b><p>重点 · 杂乱场景选物、抓取与定点摆放；模仿学习动作分块 ACT 与连续去噪生成 Diffusion Policy</p></div></li><li><i>06</i><div><b>关节物体操作</b><p>重点 · 开门、拉抽屉、转旋钮；判断目标状态与运动学接触约束</p></div></li></ol></div><div class="topic-group"><h3>复杂操作：精细接触与多点协同</h3><ol><li><i>07</i><div><b>灵巧操作</b><p>重点 · 手内旋转、换指与精细调整；视觉触觉融合与姿态误差</p></div></li><li><i>08</i><div><b>双臂协作</b><p>重点 · 递交物品、协同搬运与双臂时空同步</p></div></li><li><i>09</i><div><b>柔性物体操作</b><p>重点 · 叠衣、布料展开、理线与形变状态评估</p></div></li><li><i>10</i><div><b>工具使用与装配</b><p>重点 · 插接、拧紧、工具操作与力控柔顺精度</p></div></li></ol></div><div class="topic-group"><h3>综合任务：跨场景执行与人机协作</h3><ol><li><i>11</i><div><b>移动操作 Mobile Manipulation</b><p>重点 · 跨房间取物并递送，定位导航与抓取基座配合的失败环节</p></div></li><li><i>12</i><div><b>长程家务与场景重排</b><p>重点 · 整理厨房、恢复指定布局；高层任务规划与低层失败重规划</p></div></li><li><i>13</i><div><b>人机协作</b><p>重点 · 共同搬运、按需交接与意图澄清，评估等待时间与协作安全成功率</p></div></li></ol></div><div class="topic-group"><h3>主动感知：通过行动获取信息</h3><ol><li><i>14</i><div><b>主动探索与建图</b><p>重点 · 在未知房间选择下一最佳观察位置，比较地图覆盖率与移动成本</p></div></li><li><i>15</i><div><b>具身问答 EQA</b><p>速览 · 主动移动采集视角证据，回答遮挡物体与空间关系问题</p></div></li></ol></div><div class="topic-group"><h3>前沿任务：未见环境中的迁移与规划</h3><ol><li><i>16</i><div><b>跨本体操作迁移</b><p>重点 · 同一指令换一台机器人还能执行吗？对照 RT-2、OpenVLA、π0 系列等 VLA 的数据配比与动作表示</p></div></li><li><i>17</i><div><b>基于世界模型的规划</b><p>重点 · 在物理交互预测模型中推演不同动作的未来状态，检验闭环成功率与 Sim2Real 差距</p></div></li></ol></div></details>
 </section></main>
 <article id="read-00-01" hidden><a href="#m00">← 00 技术发展全景</a><h1>人工智能发展时间线</h1><div class="contents"><a href="#read-00-01-1943">1943–1979 年</a><a href="#read-00-01-1980">1980–2005 年</a><a href="#read-00-01-2006">2006–2012 年</a><a href="#read-00-01-2013">2013–2016 年</a><a href="#read-00-01-2017">2017–2019 年</a><a href="#read-00-01-2020">2020–2022 年</a><a href="#read-00-01-2023">2023 年</a><a href="#read-00-01-2024">2024 年</a><a href="#read-00-01-2025">2025 年</a><a href="#read-00-01-2026">2026 年</a></div>
@@ -880,35 +894,22 @@ header a.joblink:before{display:none}
 <tr>
 <td><strong>IO 感知与 KV 压缩 (FlashAttention / GQA / MLA)</strong></td>
 <td>分块在 GPU 片上 SRAM 内算完注意力；多头共享键值或压缩成低维潜向量</td>
-<td>训练注意力显存降为 <code>O(T)</code>；推理 KV Cache 体积压降 <strong>8–50 倍</strong>，大幅拉高并发</td>
+<td><a href="#read-04-09-flash">FlashAttention</a> 将训练注意力显存降为 <code>O(T)</code>；<a href="#read-04-02-kv">GQA 与 MLA</a> 将推理 KV Cache 压降 <strong>8–50 倍</strong></td>
 <td>稠密模型每扩一倍知识容量，单次推理计算量就同步翻一倍，百亿以上推理太贵</td>
 </tr>
 <tr>
 <td><strong>稀疏混合专家与混合序列 (MoE + 线性/块稀疏注意力)</strong></td>
-<td>FFN 拆成上百个细粒度专家每次只激活少数几个；多数层用 <code>O(1)</code> 线性状态配合少数全局注意力层</td>
+<td><a href="#read-04-02-moe">MoE</a> 将 FFN 拆成上百个细粒度专家每次只激活少数几个；<a href="#read-04-12">混合架构</a> 结合 <code>O(1)</code> 线性状态与全局注意力</td>
 <td><strong>总参数容量与单步计算量解耦</strong>（如 671B 总参仅 37B 激活），百万长上下文吞吐提升数倍</td>
 <td>多机多卡 <code>All-to-All</code> 通信与全部专家权重常驻显存门槛高，推动训推分布式系统演进</td>
 </tr>
 </tbody>
 </table>
-<p>记住一条极核心的工程区分：<strong>Transformer 训练并行，不等于生成并行</strong>。训练时答案已知，用下三角因果掩码就能一次矩阵乘算完所有位置（算力受限 Compute-bound）；在线推理吐字时答案未知，必须吐出第 <code>t</code> 个词才能喂进去算第 <code>t+1</code> 个词，每吐 1 个字都要把几百 GB 权重从显存搬一遍（带宽受限 Bandwidth-bound）——现代推理引擎（PagedAttention、连续批处理、推测解码、PD 分离）全部围绕这道物理鸿沟设计。</p>
+<p>记住一条极核心的工程区分：<strong>Transformer 训练并行，不等于生成并行</strong>。训练时答案已知，用下三角因果掩码就能一次矩阵乘算完所有位置（算力受限 Compute-bound）；在线推理吐字时答案未知，必须吐出第 <code>t</code> 个词才能喂进去算第 <code>t+1</code> 个词，每吐 1 个字都要把几百 GB 权重从显存搬一遍（带宽受限 Bandwidth-bound）——现代推理系统中的 <a href="#read-04-10-paged">PagedAttention</a>、<a href="#read-04-10-batching">连续批处理与分块预填充</a>、<a href="#read-04-10-prefix">前缀缓存</a>、<a href="#read-04-11-speculative">推测解码</a> 和 <a href="#read-04-11-disagg">PD 分离</a>，全部围绕这道物理鸿沟设计。</p>
 <h2 id="read-00-02-scaling">第三条主线：训练信号与“三大扩展定律”的接力</h2>
 <p>同样一套 Decoder-only 架构，为什么从“只会顺嘴续写网页的基座”一步步进化成了“能独立解奥数题和修代码仓的推理模型”？核心在于<strong>训练监督信号的四次升级</strong>，以及由此接力的<strong>三大扩展范式（Three Scaling Paradigms）</strong>：</p>
-<pre><code class="language-text">[第一棒：预训练扩展 Pre-training Scaling]
-  信号：海量无标注文本的“下一词预测”
-  作用：注入世界知识、语言语法与基础代码逻辑 ──→ 瓶颈：人类高质量自然语料接近枯竭，只会续写不会听令
-          │
-          ▼
-[第二棒：后训练与强化学习扩展 Post-training &amp; RL Scaling]
-  ├─ 阶段 A：监督微调 (SFT)          ──→ 人工/合成高质量示范问答，对齐对话格式与指令遵循（上限受限于示范者水平）
-  ├─ 阶段 B：偏好对齐 (RLHF / DPO)   ──→ 利用“比较优劣比直接写答案容易”，对齐人类主观文风、有用性与安全边界
-  └─ 阶段 C：可验证奖励 RL (GRPO)    ──→ 接入编译器、单元测试与数学判分器，让模型在亿万次自我试错中学会反思与回溯，突破人类示范上限！
-          │
-          ▼
-[第三棒：推理时计算扩展 Test-Time Compute Scaling]
-  机制：不再要求模型面对所有难题都花固定 1 次前向直觉快答（System 1），
-        允许在输出答案前动态分配数千词元的长思维链草稿纸、多次并行采样与验证器筛选（System 2）
-</code></pre>
+<div class="diagram flow"><div class="dcard"><div class="dhead"><span class="dbadge">第一棒</span><span>预训练扩展 Pre-training Scaling</span></div><ul><li>监督信号：海量无标注文本的“下一词预测”（详见 <a href="#read-04-03">04-03 预训练</a>）</li><li>核心作用：注入广泛世界知识、语言语法与基础代码逻辑</li><li>演进瓶颈：人类高质量自然语料接近枯竭，基座只会顺嘴续写文档、不会遵循用户指令</li></ul></div><div class="darrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v13M5 11.5L10 16.5l5-5"/></svg></div><div class="dcard"><div class="dhead"><span class="dbadge">第二棒</span><span>后训练与强化学习扩展 Post-training &amp; RL Scaling</span></div><ul><li>阶段 A · <a href="#read-04-04-sft">监督微调 SFT</a>：用高质量示范问答对齐对话模板与指令遵循（上限受限于示范者水平）</li><li>阶段 B · <a href="#read-04-14-ppo">偏好对齐 RLHF / DPO</a>：利用“比较优劣比直接写答案容易”，对齐主观文风、有用性与安全边界</li><li>阶段 C · <a href="#read-04-14-grpo">可验证奖励 RL (GRPO)</a>：接入编译器、单元测试与数学判分器，在亿万次自我试错中涌现反思与回溯，突破人类示范上限</li></ul></div><div class="darrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v13M5 11.5L10 16.5l5-5"/></svg></div><div class="dcard"><div class="dhead"><span class="dbadge">第三棒</span><span>推理时计算扩展 Test-Time Compute Scaling</span></div><ul><li>核心机制：告别无论难易都花固定 1 次前向直觉快答（System 1），在输出答案前动态分配 <a href="#read-04-05-cot">长思维链 CoT</a>、多次并行采样与验证器筛选预算（System 2，详见 <a href="#read-04-05">04-05 推理模型</a>）</li></ul></div></div>
+
 <p>看清这三棒接力，就能理解当前行业的主战场转移：当单纯把基座从 100B 堆到 1T 的边际性价比放缓后，<strong>高质量合成数据 + 可验证环境强化学习 + 自适应推理预算分配</strong>成了拉高智能上限的主引擎。</p>
 <h2 id="read-00-02-systems">第四条主线：跨模态与外部系统闭环（全站知识地图坐标）</h2>
 <p>哪怕把单体的纯文本大语言模型训到极致，它依然有三个<strong>靠改模型权重永远解决不了的先天边界</strong>：</p>
@@ -918,16 +919,22 @@ header a.joblink:before{display:none}
 <li><strong>没有手脚与持久状态</strong>：关在对话框里，没法自己查数据库、跑测试验证代码或跨天推进长程任务。</li>
 </ol>
 <p>为了打破这三个边界，技术树从大模型底座向上生长出了四大系统分支——这也正是本站 <strong><code>00</code>–<code>08</code> 九章知识体系</strong>的完整咬合关系：</p>
-<pre><code class="language-text">                        ┌─→ [06 RAG与知识系统] ──→ 挂载动态外部知识库（解析切分→向量/混合召回→重排溯源），解决知识滞后与事实幻觉
-                        │
-[01 深度学习基础]        ├─→ [07 智能体 Agent]  ──→ 赋予手脚与长程循环（工具调用 / MCP / Skills / 沙盒 Harness / Agentic RL）
-       │                │
-       ├─→ [03 NLP] ────┴─→ [04 大语言模型] (推理与语言认知核心底座)
-       │                           ▲
-       └─→ [02 计算机视觉] ─────────┼─→ [05 多模态大模型] ──→ 打通图文音视频感知与统一生成（CLIP/SigLIP 对齐 → VLM → 实时全模态）
-            (识别/检测/OCR/三维)    │          │
-                                   └──────────┴─→ [08 具身智能] ──→ 接入物理世界闭环（连续控制 RL + Diffusion/流匹配动作生成 + VLA）
-</code></pre>
+<div class="diagram arch-hub">
+  <div class="arch-row">
+    <div class="dcard"><div class="dhead"><span class="dbadge">基础与语言</span><a href="#m01">01 深度学习基础</a> · <a href="#m03">03 NLP</a></div><ul><li>神经元、反向传播、Transformer 矩阵推导与序列预训练演进</li></ul></div>
+    <div class="dcard"><div class="dhead"><span class="dbadge">视觉感知</span><a href="#m02">02 计算机视觉</a></div><ul><li>分类、检测分割、OCR 文档结构化解析、视频与三维重建</li></ul></div>
+  </div>
+  <div class="darrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v13M5 11.5L10 16.5l5-5"/></svg></div>
+  <div class="arch-center"><div class="dhead"><span class="dbadge">认知与工程中枢</span><a href="#m04">04 大语言模型</a></div><p style="font-size:14px;margin-top:4px">现代架构 · 预训练 · SFT/RL 对齐 · 思维链与推理扩展 · 解码/幻觉/安全 · 分布式训练与推理引擎</p></div>
+  <div class="darrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v13M5 11.5L10 16.5l5-5"/></svg></div>
+  <div class="arch-row">
+    <div class="dcard"><div class="dhead"><span class="dbadge">全感官交互</span><a href="#m05">05 多模态大模型</a></div><ul><li>CLIP/SigLIP 对齐、VLM 跨页图表/长视频理解与统一生成</li></ul></div>
+    <div class="dcard"><div class="dhead"><span class="dbadge">动态外部记忆</span><a href="#m06">06 RAG与知识系统</a></div><ul><li>文档切分、DPR/双塔向量与混合检索、重排引用与抗幻觉</li></ul></div>
+    <div class="dcard"><div class="dhead"><span class="dbadge">数字世界手脚</span><a href="#m07">07 智能体 Agent</a></div><ul><li>工具调用、ReAct 循环、MCP / Skills / A2A 与沙盒执行</li></ul></div>
+    <div class="dcard"><div class="dhead"><span class="dbadge">物理世界闭环</span><a href="#m08">08 具身智能</a></div><ul><li>Locomotion 连续控制 RL、Diffusion 动作生成与 VLA 迁移</li></ul></div>
+  </div>
+</div>
+
 <table class="table-2">
 <thead>
 <tr>
@@ -2716,14 +2723,8 @@ MQA (Multi-Query)    Q: [q1 q2 q3 q4 q5 q6 q7 q8]   H_q = 8
 </ul>
 <h2 id="read-04-03-data">数据工程流水线：垃圾进，垃圾出</h2>
 <p>公开网页（如 Common Crawl）原始数据超过数百 TB，但直接喂给模型基本训不出可用能力——里面充斥着 SEO 垃圾页、重复模板、乱码、机器翻译水文和低质广告。现代预训练的数据管线通常包含五道关卡：</p>
-<pre><code class="language-text">原始抓取 (WARC/PDF/代码仓库)
-   │
-   ▼ 1. 正文提取与语种识别  (剔除导航栏/HTML样板，保留公式、表格与代码块结构)
-   ▼ 2. 启发式规则过滤      (词长、标点比、重复行比例、乱码率、敏感/有害词)
-   ▼ 3. 多粒度去重          (URL去重 → 精确哈希 → MinHash LSH 模糊去重 → 语义去重)
-   ▼ 4. 模型质量打分过滤    (用轻量分类器/FastText/小LLM 筛选高教育价值样本，如 FineWeb-Edu)
-   ▼ 5. 合成与改写增强      (把高价值教科书/代码/问答改写成多视角讲解或推演过程)
-</code></pre>
+<div class="diagram flow"><div class="dcard"><div class="dhead"><span class="dbadge">第 1 关</span><span>正文提取与语种识别</span></div><ul><li>剔除导航栏与 HTML 样板，完整保留数学公式、Markdown 表格与代码块结构</li></ul></div><div class="darrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v13M5 11.5L10 16.5l5-5"/></svg></div><div class="dcard"><div class="dhead"><span class="dbadge">第 2 关</span><span>启发式规则过滤</span></div><ul><li>过滤异常词长、标点符号比、高重复行比例、乱码率以及违规有害词片段</li></ul></div><div class="darrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v13M5 11.5L10 16.5l5-5"/></svg></div><div class="dcard"><div class="dhead"><span class="dbadge">第 3 关</span><span>多粒度去重（Deduplication）</span></div><ul><li>URL 去重 → 精确哈希 → MinHash LSH 模糊文档去重 → 行/段落级样板去重</li></ul></div><div class="darrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v13M5 11.5L10 16.5l5-5"/></svg></div><div class="dcard"><div class="dhead"><span class="dbadge">第 4 关</span><span>模型质量打分过滤</span></div><ul><li>用 FastText 或轻量小 LLM 筛选高教育价值与高逻辑密度样本（如 FineWeb-Edu 路线）</li></ul></div><div class="darrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v13M5 11.5L10 16.5l5-5"/></svg></div><div class="dcard"><div class="dhead"><span class="dbadge">第 5 关</span><span>合成与多视角改写增强</span></div><ul><li>把高价值教科书、代码与技术文档改写为循序渐进推导或问答对，提升单位词元知识密度</li></ul></div></div>
+
 <h3>为什么去重如此致命</h3>
 <p>研究反复证实：<strong>网页语料中哪怕只有 0.1% 的段落被重复出现上百次，不仅会浪费算力，还会引发严重记忆背诵、隐私泄露，甚至导致模型在多轮训练后期发生“双下降/性能崩塌”</strong>。</p>
 <ul>
@@ -2766,17 +2767,8 @@ MQA (Multi-Query)    Q: [q1 q2 q3 q4 q5 q6 q7 q8]   H_q = 8
 <p>刚完成预训练的基座模型（Base Model）知识渊博，却几乎没法直接用：你问它“如何给 Python 列表去重？”，它可能会接着补全“如何给 Python 字典排序？如何给集合求交集？”——因为它在预训练阶段学到的是<strong>续写互联网文档</strong>，而不是<strong>回答问题</strong>。</p>
 <p>后训练（Post-training）负责把“文档续写器”塑造成“遵循指令、格式可控、符合人类期望的助手”。本篇聚焦后训练的三大基石：<strong>监督微调（SFT）、参数高效微调（PEFT / LoRA）、模型合并与知识蒸馏</strong>，并给出主流训练框架选型地图；涉及奖励模型、偏好优化（PPO-RLHF / DPO）与可验证奖励强化学习（GRPO / 过程监督）的算法原理，见下一篇 <code>偏好对齐与强化学习</code>。</p>
 <h2 id="read-04-04-pipeline">后训练全景：各阶段分别解决什么问题</h2>
-<pre><code class="language-text">预训练基座 (Base)
-   │  拥有知识，但只会续写文本
-   ▼
-1. SFT (监督微调) ────────→ 教会对话模板、指令遵循、工具调用格式与基础推理风格
-   │  受限于标注上限，且容易“背格式不判对错”
-   ▼
-2. 偏好对齐 / RL (下一篇) ─→ 用正负对比与可验证反馈拉高上限，抑制幻觉、啰嗦与不安全输出
-   │  得到强教师模型
-   ▼
-3. 蒸馏 (Distillation) ──→ 把大模型的推理轨迹与分布压缩进更小、更快的部署模型
-</code></pre>
+<div class="diagram flow"><div class="dcard"><div class="dhead"><span class="dbadge">起点</span><span>预训练基座 (Base Model)</span></div><ul><li>已掌握海量世界知识与代码语法，但只会顺嘴续写文档、不懂交互边界</li></ul></div><div class="darrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v13M5 11.5L10 16.5l5-5"/></svg></div><div class="dcard"><div class="dhead"><span class="dbadge">阶段 1</span><span>监督微调 (SFT)</span></div><ul><li>教会对话模板、指令遵循、工具调用格式与基础推理风格；但受限于人类标注上限，易“背格式不判对错”</li></ul></div><div class="darrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v13M5 11.5L10 16.5l5-5"/></svg></div><div class="dcard"><div class="dhead"><span class="dbadge">阶段 2</span><span>偏好对齐与强化学习 (详见下一篇)</span></div><ul><li>用正负偏好对比（RLHF / DPO）与可验证奖励（GRPO）拉高能力上限，抑制幻觉、啰嗦与越界输出</li></ul></div><div class="darrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v13M5 11.5L10 16.5l5-5"/></svg></div><div class="dcard"><div class="dhead"><span class="dbadge">阶段 3</span><span>知识蒸馏 (Distillation)</span></div><ul><li>将强教师大模型的推理轨迹或词表概率分布压缩进更小、更低延迟的线上部署模型</li></ul></div></div>
+
 <p><strong>一个核心认知（Superficial Alignment Hypothesis 的修正版）</strong>：早期 LIMA 实验发现仅用 1000 条高质量样本就能激发很强的对话能力，于是有人误以为“SFT 只需要几千条数据”。事实证明，<strong>激活通用对话格式确实只需数千条，但要覆盖复杂代码、多步推理、长指令约束、多轮工具调用等高难分布，仍需要几十万到数百万条高多样性、高准确率的 SFT 数据</strong>。</p>
 <h2 id="read-04-04-sft">监督微调 SFT：Chat Template、损失掩码与数据工程</h2>
 <p>SFT 的训练目标在形式上和预训练完全一样，还是交叉熵下一词预测，但有三处决定成败的细节差异：</p>
@@ -3010,10 +3002,8 @@ L_PPO = E [ min( r_t(θ) · A_t ,  clip(r_t(θ), 1 - ε, 1 + ε) · A_t ) ]  -  
 <p>它的目标是拉开好回答与坏回答的分数差，经 Sigmoid <code>σ</code> 转成胜率。</p>
 <h3>PPO-RLHF 的四模型显存重负</h3>
 <p>有了 RM 后，经典 PPO-RLHF 在训练集群里必须<strong>同时加载四个大模型</strong>：</p>
-<pre><code class="language-text">Prompt x ─→ [1. Actor 策略模型 π_θ (可训练)] ──采样生成 y──┬─→ [3. Reward 模型 r_φ (冻结)]  ─→ 标量奖励 R
-                                                         └─→ [4. Reference 模型 π_ref (冻结)] ─→ 算逐词 KL 惩罚
-            [2. Critic 价值模型 V_ψ (可训练)] ───────────────→ 预估每个词元位置的期望未来价值 V(s_t)，用 GAE 算优势 A_t
-</code></pre>
+<div class="diagram dgrid"><div class="dcard"><div class="dhead"><span class="dbadge">可训练模型 × 2</span><span>Actor 策略 + Critic 价值</span></div><ul><li><strong>1. Actor (<code>π_θ</code>)</strong>：根据提示词采样生成候选回复 <code>y</code>，并接受策略梯度更新</li><li><strong>2. Critic (<code>V_ψ</code>)</strong>：与基座同尺寸，逐词元预估未来期望总回报 <code>V(s_t)</code>，用于计算低方差优势 <code>A_t</code></li></ul></div><div class="dcard"><div class="dhead"><span class="dbadge">冻结模型 × 2</span><span>Reward 奖励 + Reference 参考</span></div><ul><li><strong>3. Reward (<code>r_φ</code>)</strong>：对生成完毕的整条回复 <code>(x, y)</code> 打出标量偏好质量分 <code>R</code></li><li><strong>4. Reference (<code>π_ref</code>)</strong>：保留初始 SFT 权重，逐词计算 <code>KL(π_θ || π_ref)</code> 防止策略训崩钻空子</li></ul></div></div>
+
 <p><strong>工程代价极高</strong>：训一个 70B 模型，显存里要装两份可训练 70B（Actor + Critic，含各自的 FP32 AdamW 状态）加两份冻结 70B（Ref + RM），显存需求是普通 SFT 的 2.5–3 倍以上；且训练过程交替进行<strong>自回归采样（Rollout，带宽受限）</strong>和<strong>前向反向更新（Training，算力受限）</strong>，系统调度极其复杂（需依赖 <code>verl</code> 或 <code>OpenRLHF</code> 在采样期把权重同步给 vLLM/SGLang，更新期再切回 FSDP/Megatron）。</p>
 <h2 id="read-04-14-dpo">DPO 与直接偏好优化：绕开奖励模型的轻量化路线</h2>
 <p>既然 PPO-RLHF 又贵又难调，<strong>DPO（Direct Preference Optimization）</strong> 做了一个漂亮的数学代换：带 KL 约束的强化学习最优策略 <code>π*</code> 与奖励函数 <code>r(x, y)</code> 之间存在解析对应关系 <code>r(x, y) = β · log(π*(y|x) / π_ref(y|x)) + Z(x)</code>。把这个式子直接代回上面的 Bradley-Terry 损失，<strong>奖励模型直接被消掉了</strong>：</p>
@@ -3039,10 +3029,8 @@ L_PPO = E [ min( r_t(θ) · A_t ,  clip(r_t(θ), 1 - ε, 1 + ε) · A_t ) ]  -  
 <li><strong>不需要神经奖励模型（RM）了</strong>：答案对不对、代码单测过没过、JSON 格式合不合法，用确定性规则或沙盒一跑就出 <code>0/1</code> 硬奖励（<strong>RLVR，基于可验证奖励的强化学习</strong>），彻底免疫神经 RM 被钻空子的问题！</li>
 <li><strong>DeepSeek 提出的 GRPO（Group Relative Policy Optimization）把昂贵的 Critic 模型也砍掉了</strong>！</li>
 </ol>
-<pre><code class="language-text">传统 PPO：  1 个问题 → 采样 1 条回答 → 必须靠庞大的 Critic 模型逐词预测基线 V(s_t)
-GRPO：      1 个问题 → 并行采样一组 G 条回答 (如 G=8 或 16) → 算组内得分 {R_1, ..., R_G}
-            直接用组内均值和标准差算相对优势： A_i = (R_i - mean(R)) / std(R)
-</code></pre>
+<div class="diagram dgrid"><div class="dcard"><div class="dhead"><span class="dbadge">传统 PPO</span><span>依赖独立 Critic 大模型估基线</span></div><ul><li>每道题采样 1 条回答 → 必须额外维护并同步训练一个与 Actor 同尺寸的 <strong>Critic 价值网络</strong> 来预测基线 <code>V(s_t)</code>，显存与通信开销巨大</li></ul></div><div class="dcard"><div class="dhead"><span class="dbadge">GRPO</span><span>组内采样均值天然充当基线</span></div><ul><li>每道题并行采样一组 <code>G</code> 条回答（如 <code>G = 16</code>）→ 算组内得分 <code>{R_1, ..., R_G}</code> → 直接用 <strong><code>A_i = (R_i - mean(R)) / std(R)</code></strong> 算相对优势，<strong>彻底砍掉 Critic 模型</strong></li></ul></div></div>
+
 <p><strong>GRPO 的精妙之处</strong>：同一道题采样 16 条回答，组内平均分天然就是这道题难度的无偏基线！省掉与策略同尺寸的 Critic 模型后，RL 训练显存和计算成本直接砍掉近一半，训练稳定性反而更高（DeepSeek-R1 正是靠基于规则奖励的 GRPO 涌现出自我反思、回溯与长思维链）。</p>
 <h3>工业界改进（以 DAPO 为代表的实战调优细节）</h3>
 <p>直接跑原生 GRPO 在长思维链上仍会遇到熵坍塌和长度偏置，现代开源 RL 框架（如 <code>verl</code> 中的 <strong>DAPO</strong> 配方）普遍引入四项关键修正：</p>
@@ -3086,12 +3074,8 @@ GRPO：      1 个问题 → 并行采样一组 G 条回答 (如 G=8 或 16) →
 </ul>
 <h2 id="read-04-14-r1recipe">DeepSeek-R1 真实四阶段配方：为什么纯 RL 不能直接上线</h2>
 <p>很多人误以为推理模型是拿 Base 基座跑一轮纯 GRPO 就直接发布上线的。实际上，纯 RL 训出来的 <strong>R1-Zero</strong> 虽然数学推理飙升，却有严重的工程硬伤：<strong>可读性差、格式混乱、经常在中文回答的思考过程里突然夹杂大段英文或无意义重复，且非推理的写作/对话能力薄弱</strong>。真正能商用交付的强推理模型，普遍采用 <strong>SFT 与 RL 交替上升的四阶段螺旋配方</strong>：</p>
-<pre><code class="language-text">Base 基座
-  ├─→ 阶段 1：冷启动 SFT (数千条精选可读长 CoT)     ─→ 先锚定清晰的 &lt;think&gt; 格式与人类可读语言习惯，避免初期乱码探索
-  ├─→ 阶段 2：面向推理的大规模 RL (GRPO + 规则奖励)  ─→ 在数学/代码/逻辑上跑透强化学习，叠加“语言一致性奖励”治中英混杂
-  ├─→ 阶段 3：拒绝采样 + 通用数据全量 SFT (~80万条) ─→ 用阶段2模型采样过滤出60万条优质推理轨迹 + 20万条通用写作/问答SFT，从头微调基座把全科能力补齐
-  └─→ 阶段 4：全场景混合 RL (规则奖励 + 偏好 RM)    ─→ 推理题继续走规则校验，开放问答走安全性与有用性 RM，最终交付全能模型
-</code></pre>
+<div class="diagram flow"><div class="dcard"><div class="dhead"><span class="dbadge">阶段 1 · 冷启动 SFT</span><span>数千条精选高可读长思维链微调 Base 基座</span></div><ul><li>先锚定清晰的 <code>&lt;think&gt;</code> 格式与人类可读语言习惯，避免纯 RL 初期陷入乱码与中英混杂探索</li></ul></div><div class="darrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v13M5 11.5L10 16.5l5-5"/></svg></div><div class="dcard"><div class="dhead"><span class="dbadge">阶段 2 · 面向推理的大规模 RL</span><span>GRPO + 确定性规则奖励</span></div><ul><li>在数学、代码与逻辑题上跑透强化学习激发反思回溯，叠加“语言一致性奖励”消除语种混杂</li></ul></div><div class="darrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v13M5 11.5L10 16.5l5-5"/></svg></div><div class="dcard"><div class="dhead"><span class="dbadge">阶段 3 · 拒绝采样 + 通用全量 SFT</span><span>约 80 万条混合高质量样本重训基座</span></div><ul><li>从阶段 2 模型采样筛出 60 万条优质推理轨迹 + 20 万条写作/问答/通用 SFT，把全科非推理能力补齐</li></ul></div><div class="darrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v13M5 11.5L10 16.5l5-5"/></svg></div><div class="dcard"><div class="dhead"><span class="dbadge">阶段 4 · 全场景混合 RL</span><span>规则验证奖励 + 主观偏好 RM 联合对齐</span></div><ul><li>推理题继续用硬规则校验，开放对话用有用性与安全性 RM 收口，最终产出可商用全能模型</li></ul></div></div>
+
 <p>这套配方的工程精髓在于：<strong>用 RL 突破单一高难领域的推理天花板，再用拒绝采样把 RL 探索出的果实转化成干净的 SFT 数据喂回全科模型，最后用第二轮混合 RL 完成对齐收口</strong>。</p>
 <h2 id="read-04-14-rlsys">RL 后训练系统瓶颈：长尾采样与训推重分片</h2>
 <p>自己动手跑起 GRPO 训练后，你会立刻发现它的系统瓶颈和预训练完全不同：<strong>整个训练步里 70%–85% 的时间全花在自回归采样（Rollout）上，而不是反向传播算梯度上！</strong></p>
@@ -3107,7 +3091,7 @@ GRPO：      1 个问题 → 并行采样一组 G 条回答 (如 G=8 或 16) →
 </ul>
 </li>
 </ol><footer><a href="#read-04-04">← 后训练</a><a href="#read-04-05">推理模型 →</a></footer></article>
-<article id="read-04-05" hidden><a href="#m04">← 04 大语言模型</a><h1>推理模型</h1><div class="contents"><a href="#read-04-05-ttc">为什么推理时多算就能更聪明</a><a href="#read-04-05-axes">推理时扩展的两条路线：串联 vs 并联</a><a href="#read-04-05-search">搜索与验证器：Best-of-N、PRM 与树搜索</a><a href="#read-04-05-budget">固定成本下，如何分配推理预算</a><a href="#read-04-05-adaptive">自适应预算与工程落地陷阱</a></div>
+<article id="read-04-05" hidden><a href="#m04">← 04 大语言模型</a><h1>推理模型</h1><div class="contents"><a href="#read-04-05-ttc">为什么推理时多算就能更聪明</a><a href="#read-04-05-cot">从思维链提示（CoT）到内化推理模型：四代演进</a><a href="#read-04-05-axes">推理时扩展的两条路线：串联 vs 并联</a><a href="#read-04-05-search">搜索与验证器：Best-of-N、PRM 与树搜索</a><a href="#read-04-05-budget">固定成本下，如何分配推理预算</a><a href="#read-04-05-adaptive">自适应预算与工程落地陷阱</a></div>
 <p>传统大语言模型无论面对“1+1 等于几”还是“证明一道奥数几何题”，每生成一个词元花的计算量是完全一样的——固定层数的前向传播，逼迫模型在极少步数内直接把答案吐出来。推理模型（Reasoning Models，以 o1/o3、DeepSeek-R1 为代表）打破了这个限制：<strong>允许模型在输出最终答案前，先花可变长度的算力进行内部推演、试错、回溯和验证</strong>。</p>
 <p>本篇聚焦<strong>推理时计算（Test-Time Compute）的系统机制、搜索与验证器设计，以及固定预算下“长思考 vs 多次采样”的分配策略</strong>；训练推理模型所用的可验证奖励强化学习（GRPO、过程监督等）算法细节见上一篇 <code>偏好对齐与强化学习</code>。</p>
 <h2 id="read-04-05-ttc">为什么推理时多算就能更聪明</h2>
@@ -3118,15 +3102,43 @@ GRPO：      1 个问题 → 并行采样一组 G 条回答 (如 G=8 或 16) →
 <li>从理论上说，只要允许足够长的中间草稿纸，固定大小的 Transformer 甚至能模拟任意图灵机计算；</li>
 <li>更重要的是，<strong>验证答案往往比直接想出答案容易得多</strong>（例如解一道方程或找一段代码的边界 Bug，检查一个候选解是否成立远比凭空写出正解简单）。推理模型的核心，就是把“生成 + 验证 + 修正”内化到推理过程中。</li>
 </ul>
+<h2 id="read-04-05-cot">从思维链提示（CoT）到内化推理模型：四代演进</h2>
+<p>“让模型把中间思考步骤写出来”并不是一步到位的，而是经历了从<strong>外部提示技巧</strong>到<strong>强化学习原生内化</strong>的四代演进：</p>
+<table class="table-3">
+<thead>
+<tr>
+<th>演进代际</th>
+<th>核心机制</th>
+<th>突破了什么 / 卡在了什么瓶颈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. 思维链提示 (CoT Prompting)</strong></td>
+<td>在提示词里给几个带解题步骤的示例（Few-shot CoT），或直接加一句“让我们一步步思考”（Zero-shot CoT）</td>
+<td>零训练成本解锁多步推理；但模型只是模仿“分步形式”，<strong>一旦某一步算错不会主动回溯，只能顺着错步硬圆到底</strong></td>
+</tr>
+<tr>
+<td><strong>2. 自洽性投票 (Self-Consistency)</strong></td>
+<td>对同一问题开温度采样 <code>N</code> 条独立思维链，提取最终答案做多数投票</td>
+<td>大幅降低单次采样走偏的随机错误；但 <code>N</code> 条路径彼此隔离，遇到系统性盲区只会“少数服从多数地投出同一个常见错解”</td>
+</tr>
+<tr>
+<td><strong>3. 思维树搜索 (Tree of Thoughts, ToT)</strong></td>
+<td>把推理拆成显式树节点，每步展开多个候选思路，由外部提示或验证器评估打分，走不通就<strong>剪枝回退</strong></td>
+<td>引入真正的搜索与回退能力；但每解一题都要由外部框架反复发起数十次大模型调用，<strong>延迟极高且难以复用连续批处理</strong></td>
+</tr>
+<tr>
+<td><strong>4. RL 内化推理模型 (o1 / DeepSeek-R1)</strong></td>
+<td>通过大规模可验证奖励强化学习（GRPO），让模型在单条 <code>&lt;think&gt;</code> 流里自主学会假设、验算、发现矛盾并<strong>线性回溯改口</strong></td>
+<td><strong>把显式树搜索内化成了单次流式生成</strong>：天然兼容 KV Cache 增量解码，且探索深度突破人类手写 CoT 示范上限</td>
+</tr>
+</tbody>
+</table>
 <h2 id="read-04-05-axes">推理时扩展的两条路线：串联 vs 并联</h2>
 <p>给模型额外 10 倍的推理预算（Token 预算或算力预算），有两种截然不同的花法：</p>
-<pre><code class="language-text">路线 A：并联扩展 (Parallel Scaling)         路线 B：串联扩展 (Sequential Scaling)
-  问题 x                                       问题 x
-   ├─→ 采样路径 1 ─┐                             │
-   ├─→ 采样路径 2 ─┼─→ 投票 / 验证器选优          ▼ 思考 1 → 发现矛盾 → 回溯修正
-   ├─→ ...       ─┤                             ▼ 思考 2 → 换方法验证 → 交叉核对
-   └─→ 采样路径 N ─┘                             ▼ 最终答案 y
-</code></pre>
+<div class="diagram dgrid"><div class="dcard"><div class="dhead"><span class="dbadge">路线 A</span><span>并联扩展 (Parallel Scaling)</span></div><ul><li>执行方式：同一问题并行独立采样 <code>N</code> 条候选回答路径</li><li>筛选机制：靠多数投票（Self-Consistency）或外部验证器（Best-of-N）挑出最优解</li><li>核心特征：<code>N</code> 条路径可拼成单个 Batch 并行算，<strong>端到端延迟低</strong>，但路径间无法吸取彼此教训</li></ul></div><div class="dcard"><div class="dhead"><span class="dbadge">路线 B</span><span>串联扩展 (Sequential Scaling)</span></div><ul><li>执行方式：把预算全砸在 1 条深度长思维链（数千至数万思考词元）上</li><li>演化机制：思考 1 → 自我验算发现矛盾 → 回溯换方法 2 → 交叉核对 → 输出最终答案</li><li>核心特征：后文能直接看到前文的失败尝试并做定向修正，<strong>能力上限更高，但串行吐字延迟长</strong></li></ul></div></div>
+
 <table class="table-3">
 <thead>
 <tr>
@@ -3361,14 +3373,8 @@ GRPO：      1 个问题 → 并行采样一组 G 条回答 (如 G=8 或 16) →
 <p>读完本篇，你应该能按准确执行顺序讲清 Temperature、Top-k、Top-p、Min-p 与重复惩罚的数学作用，给出不同业务场景的采样超参配方，并掌握基于有限状态机（FSM）的 JSON 结构化约束解码原理与常见推理掉点陷阱。</p>
 <h2 id="read-04-15-pipeline">从 Logits 到下一个词元：解码管线的真实执行顺序</h2>
 <p>模型每次前向传播在最后一个位置输出词表大小的未归一化分数向量 <code>z = [z_1, ..., z_V]</code>（Logits）。现代推理引擎（vLLM / SGLang）通常按以下<strong>严格顺序</strong>加工 <code>z</code> 并采样（顺序搞反会直接改变分布特性）：</p>
-<pre><code class="language-text">原始 Logits z [词表大小 V]
-   │
-   ▼ 1. 语法掩码 (Grammar / FSM Mask) ──→ 当前语法位置非法的词元直接置为 -∞
-   ▼ 2. 重复与频率惩罚                 ──→ 压低上下文中已出现词元的 Logit
-   ▼ 3. 温度缩放 (Temperature T)      ──→ z_i ← z_i / T ，再算 Softmax 得概率 p
-   ▼ 4. 尾部截断 (Top-k → Top-p → Min-p) → 砍掉低概率长尾噪声词元，重新归一化概率
-   ▼ 5. 多项式随机采样 (或 T=0 直接取 argmax) → 选出最终词元 y_t
-</code></pre>
+<div class="diagram flow"><div class="dcard"><div class="dhead"><span class="dbadge">1. 语法状态机掩码</span><span>Grammar / FSM Mask</span></div><ul><li>根据当前 JSON Schema 或正则所处状态，将所有破坏合法语法的词元 Logit 直接置为 <code>-∞</code></li></ul></div><div class="darrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v13M5 11.5L10 16.5l5-5"/></svg></div><div class="dcard"><div class="dhead"><span class="dbadge">2. 重复与频率惩罚</span><span>Repetition / Presence / Frequency Penalty</span></div><ul><li>对提示词或已生成上文中出现过的词元扣减分数，抑制复读死循环</li></ul></div><div class="darrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v13M5 11.5L10 16.5l5-5"/></svg></div><div class="dcard"><div class="dhead"><span class="dbadge">3. 温度缩放与归一化</span><span>Temperature <code>T</code></span></div><ul><li>执行 <code>z_i ← z_i / T</code>（<code>T &lt; 1</code> 拉尖分布更确定，<code>T &gt; 1</code> 压平分布更发散），经 Softmax 转为概率 <code>p</code></li></ul></div><div class="darrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v13M5 11.5L10 16.5l5-5"/></svg></div><div class="dcard"><div class="dhead"><span class="dbadge">4. 尾部噪声截断</span><span>Top-k → Top-p → Min-p</span></div><ul><li>砍掉十几万个低概率长尾胡言乱语词元，对幸存候选集重新归一化概率总和为 <code>1</code></li></ul></div><div class="darrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v13M5 11.5L10 16.5l5-5"/></svg></div><div class="dcard"><div class="dhead"><span class="dbadge">5. 最终词元产出</span><span>多项式采样（或 <code>T = 0</code> 直接取 <code>argmax</code>）</span></div></div></div>
+
 <h2 id="read-04-15-sampling">确定性搜索 vs 随机采样：为什么生成任务几乎不用 Beam Search</h2>
 <h3>1. Greedy（贪心，<code>T = 0</code>）与 Beam Search（束搜索）</h3>
 <ul>
@@ -3721,15 +3727,8 @@ GRPO：      1 个问题 → 并行采样一组 G 条回答 (如 G=8 或 16) →
 </ol>
 <h2 id="read-04-16-guardrails">系统层纵深护栏架构（Guardrails）：绝不裸奔大模型</h2>
 <p>再强的模型对齐也不可能做到 100% 不被绕过（理论上只要长尾分布存在，足够多步的对抗搜索总能找到盲区）。生产级大模型系统必须采用<strong>模型外围纵深防御</strong>：</p>
-<pre><code class="language-text">用户输入 ─→ [1. 输入护栏: 注入检测 / PII 脱敏 / 敏感分类]
-               │ (放行)
-               ▼
-          [2. 核心 LLM: 严格角色隔离 + 结构化分隔符包裹外部 RAG 数据]
-               │
-               ├─→ 若调用工具 ─→ [3. 工具沙盒与权限网关: 参数白名单校验 / 写操作人工确认 HITL]
-               ▼
-          [4. 输出护栏: 流式分块审查 / 隐私正则脱敏 / 事实引用核验] ─→ 返回用户
-</code></pre>
+<div class="diagram flow"><div class="dcard"><div class="dhead"><span class="dbadge">第 1 道防线 · 输入护栏</span><span>提示词注入检测 + PII 隐私占位符脱敏 + 轻量分类模型（10–30ms 并行拦截）</span></div></div><div class="darrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v13M5 11.5L10 16.5l5-5"/></svg></div><div class="dcard"><div class="dhead"><span class="dbadge">第 2 道防线 · 核心大模型</span><span>指令层级对齐（System &gt; User &gt; Tool/RAG）+ 结构化边界符隔离外部不可信文档</span></div></div><div class="darrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v13M5 11.5L10 16.5l5-5"/></svg></div><div class="dcard"><div class="dhead"><span class="dbadge">第 3 道防线 · 工具沙盒与权限网关</span><span>参数白名单与类型校验；凡涉及写库、删除、外发的高危动作强制人工确认（HITL）</span></div></div><div class="darrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v13M5 11.5L10 16.5l5-5"/></svg></div><div class="dcard"><div class="dhead"><span class="dbadge">第 4 道防线 · 流式输出护栏</span><span>20–50 字滑窗缓冲实时扫描 + 隐私脱敏还原 + 引用依据核验后推流至前端</span></div></div></div>
+
 <h3>工程落地的四个关键实现细节</h3>
 <ol>
 <li><strong>轻量专用护栏模型路由（低延迟拦截）</strong>：不要用 70B 主模型自己审自己（又慢又贵且容易被同一句注入一起骗过）。在入口并联一个极快的专用安全分类小模型（如 0.5B–8B 级别的 <strong>Llama Guard / Qwen3Guard</strong> 或微调 DeBERTa/FastText + AC 自动机词库），输入审查耗时控制在 <strong>10–30ms</strong> 以内，与主模型 Prefill 或 RAG 检索并行执行，几乎不增加用户感知的首字延迟 TTFT。</li>
@@ -3803,11 +3802,8 @@ GRPO：      1 个问题 → 并行采样一组 G 条回答 (如 G=8 或 16) →
 <p>还没算前向传播为了反向求导必须留存的<strong>激活值（Activations）</strong>和 CUDA 框架预留空间，7B 模型的静态状态就已经 112GB 了。这就是为什么必须跨卡切分。</p>
 <h2 id="read-04-08-topology">硬件通信拓扑：决定并行策略的物理前提</h2>
 <p>切分策略不能脱离集群硬件谈，因为<strong>机内带宽和机间带宽相差一个数量级</strong>：</p>
-<pre><code class="language-text">单机 8 卡内部 (NVLink / NVSwitch)    单向 450 GB/s (H100，双向 900 GB/s)  ← 放高频重通信并行 (TP / EP)
-            │
-            ▼
-跨机网络 (InfiniBand / RoCE)        每卡 50 GB/s (400Gbps IB)             ← 放低频/可重叠并行 (DP / PP / ZeRO)
-</code></pre>
+<div class="diagram dgrid"><div class="dcard"><div class="dhead"><span class="dbadge">机内高速域</span><span>单机 8 卡 NVLink / NVSwitch</span></div><ul><li>物理带宽：单向 <code>450 GB/s</code>（H100 双向 <code>900 GB/s</code>）</li><li>承载策略：放每层都要同步等待的<strong>高频重通信并行（TP 张量并行 / 机内 EP）</strong></li></ul></div><div class="dcard"><div class="dhead"><span class="dbadge">跨机网络域</span><span>多机 InfiniBand / RoCE RDMA</span></div><ul><li>物理带宽：每卡约 <code>50 GB/s</code>（400Gbps IB，比机内慢近 10 倍）</li><li>承载策略：放<strong>低频或可与计算异步重叠的并行（DP / PP 流水线 / ZeRO 分片）</strong></li></ul></div></div>
+
 <ul>
 <li><strong>高频同步通信</strong>（每层前向/反向都要等结果，比如张量并行 TP）<strong>绝对不要跨机</strong>，必须锁在单机 8 卡 NVLink 域内；</li>
 <li><strong>可异步重叠或通信量小</strong>的并行（数据并行 DP、流水线并行 PP、ZeRO/FSDP）可以跨机扩展到数千张卡。</li>
@@ -3861,9 +3857,8 @@ GRPO：      1 个问题 → 并行采样一组 G 条回答 (如 G=8 或 16) →
 <p>当模型大到连单层权重或超长序列激活都塞不进单卡时，需要把<strong>计算图本身</strong>切开。</p>
 <h3>1. 张量并行（Tensor Parallelism, TP）</h3>
 <p>把单层的大矩阵乘法沿行或列拆到 <code>TP</code> 张卡上并行算（以 Megatron-LM 方案为例）：</p>
-<pre><code class="language-text">MLP 两个线性层 (柱切 + 行切，省去中间通信！):
-  输入 X ─→ [列切分 W₁: 每卡算部分输出通道] ─→ 逐元素激活 SiLU ─→ [行切分 W₂: 每卡算局部和] ─→ 1次 All-Reduce 得完整 Y
-</code></pre>
+<div class="diagram flow"><div class="dcard"><div class="dhead"><span class="dbadge">步骤 1 · 列切分 W₁</span><span>每卡独立计算部分输出通道，紧接逐元素 SiLU 激活（全程零跨卡通信）</span></div></div><div class="darrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v13M5 11.5L10 16.5l5-5"/></svg></div><div class="dcard"><div class="dhead"><span class="dbadge">步骤 2 · 行切分 W₂</span><span>每卡用通道切片算出局部和，末尾仅需 <strong>1 次 All-Reduce</strong> 即可拼回完整输出 Y</span></div></div></div>
+
 <ul>
 <li><strong>设计精妙处</strong>：第一层按列切，输出在通道维独立，激活函数逐元素执行无需通信；第二层按行切，乘完直接做一次 <code>All-Reduce</code> 合并。整个 MLP 只需 1 次前向 <code>All-Reduce</code> + 1 次反向 <code>All-Reduce</code>（注意力层按注意力头数切分，同样只需 1 次）。</li>
 <li><strong>序列并行（Sequence Parallelism, SP）</strong>：LayerNorm 和 Dropout 不在 TP 切分范围内，原本每卡会重复存整份激活。SP 把这两处的激活沿序列维 <code>T</code> 切分，将 TP 的 <code>All-Reduce</code> 拆成 <code>Reduce-Scatter</code> + <code>All-Gather</code>，总通信量不变，激活显存再降 <code>TP</code> 倍。</li>
@@ -3879,8 +3874,8 @@ GRPO：      1 个问题 → 并行采样一组 G 条回答 (如 G=8 或 16) →
 <p>面对 128K–1M 超长序列，即使开了 TP 和激活重计算，单条样本的序列激活依然撑爆显存。<strong>CP 沿序列长度 <code>T</code> 把输入切分到多卡</strong>：FFN、LayerNorm、投影层天然按 token 独立计算；只有注意力层需要跨卡交换 K/V 块（典型实现如 <strong>Ring Attention</strong>，各卡组成环形，一边算本地 Q 与当前 K/V 块的注意力，一边异步把下一块 K/V 传给邻居，用计算完全掩盖通信）。</p>
 <h2 id="read-04-08-ep">专家并行（EP）：MoE 训练的通信核心</h2>
 <p>MoE 模型动辄 64–256 个专家，单卡放不下所有专家，也无需每卡都存全量专家。<strong>专家并行（Expert Parallelism, EP）</strong>把不同专家放到不同卡上（例如 256 个专家分到 32 张卡，每卡 8 个专家）。</p>
-<pre><code class="language-text">各卡拿到本地 token ─→ 路由器决定目标专家 ─→ All-to-All 分发(Dispatch) ─→ 各卡算本地专家 FFN ─→ All-to-All 回收(Combine)
-</code></pre>
+<div class="diagram flow"><div class="dcard"><div class="dhead"><span class="dbadge">1. 本地路由</span><span>各卡对本地批次词元运行 Router，算出每个词元该去哪张卡上的哪个专家</span></div></div><div class="darrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v13M5 11.5L10 16.5l5-5"/></svg></div><div class="dcard"><div class="dhead"><span class="dbadge">2. All-to-All 分发 (Dispatch)</span><span>跨卡交换词元激活，把词元送到目标专家所在 GPU</span></div></div><div class="darrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v13M5 11.5L10 16.5l5-5"/></svg></div><div class="dcard"><div class="dhead"><span class="dbadge">3. 专家并行计算 + All-to-All 回收 (Combine)</span><span>各卡并发算完本地专家 FFN，再将输出按原路径送回原卡加权合并</span></div></div></div>
+
 <p><strong>EP 的两大工程难点</strong>：</p>
 <ol>
 <li><strong>All-to-All 通信密集且易受长尾拖累</strong>：每张卡都要给其他所有卡发不同长度的 token 切片。如果路由器负载不均，某张卡分到 3 倍 token，整个集群都得干等这一张“木桶短板卡”（这就是 <code>02-现代架构</code> 里负载均衡对系统吞吐同样致命的原因）。</li>
@@ -3969,17 +3964,8 @@ GRPO：      1 个问题 → 并行采样一组 G 条回答 (如 G=8 或 16) →
 <li><strong>SRAM（片上高速缓存）</strong>：容量极小（每 SM 仅约 256KB），但带宽高达 <code>~20+ TB/s</code>，快一个数量级。</li>
 </ul>
 <p>标准注意力的致命伤不是乘法多，而是 <strong>HBM 反复读写 <code>T × T</code> 的巨大中间矩阵</strong>：</p>
-<pre><code class="language-text">标准注意力 (HBM 往返 3 次巨大矩阵):
-  从 HBM 读 Q, K → 算 S = QKᵀ 写回 HBM [T×T]
-  从 HBM 读 S    → 算 P = softmax(S) 写回 HBM [T×T]
-  从 HBM 读 P, V → 算 O = PV 写回 HBM
+<div class="diagram dgrid"><div class="dcard"><div class="dhead"><span class="dbadge">旧方案</span><span>标准注意力（HBM 往返读写 3 次巨型矩阵）</span></div><ul><li>第 1 趟：从 HBM 读 <code>Q, K</code> → 算出 <code>S = QKᵀ</code> 写回 HBM（形状 <code>[T × T]</code>）</li><li>第 2 趟：从 HBM 读 <code>S</code> → 算出 <code>P = Softmax(S)</code> 写回 HBM（形状 <code>[T × T]</code>）</li><li>第 3 趟：从 HBM 读 <code>P, V</code> → 算出 <code>O = PV</code> 写回 HBM（显存随 <code>T²</code> 爆炸）</li></ul></div><div class="dcard"><div class="dhead"><span class="dbadge">新方案</span><span>FlashAttention（片上 Tiling + Online Softmax）</span></div><ul><li>分块加载：把 <code>Q, K, V</code> 切成能塞进片上高速 SRAM 的小块（如 <code>128 × 128</code>）</li><li>片上闭环：在 SRAM 内一气呵成算完 <code>Q_i K_jᵀ</code> → 在线修正局部 Softmax 统计量 <code>(m_i, l_i)</code> → 累加 <code>O_i</code></li><li>核心收益：<strong>全程绝不把 <code>T × T</code> 矩阵写回 HBM</strong>，零近似误差，显存降为 <code>O(T)</code>、提速 2–4 倍</li></ul></div></div>
 
-FlashAttention (Tiling 分块 + Online Softmax):
-  把 Q, K, V 切成能塞进 SRAM 的小块 (如 128×128)
-  外循环加载 K_j, V_j 到 SRAM，内循环加载 Q_i 到 SRAM
-  在片上直接完成 Q_i K_jᵀ → 在线更新局部 Softmax 统计量 (m_i, l_i) → 累加 O_i
-  全程绝不把完整的 T×T 注意力矩阵写入 HBM！
-</code></pre>
 <h3>Online Softmax 怎么在不看全局的情况下算精确 Softmax</h3>
 <p>传统 Softmax 需要先扫完一整行才能拿到全局最大值 <code>m</code> 和分母和 <code>l</code>。<strong>Online Softmax</strong> 维护当前已看块的局部最大值 <code>m_old</code> 和局部归一化分母 <code>l_old</code>；当新来一块 <code>K_j, V_j</code> 时，算出新块最大值 <code>m_new = max(m_old, m_block)</code>，只需给之前累加的输出 <code>O_old</code> 乘上一个修正系数 <code>exp(m_old - m_new)</code>，再叠加新块贡献即可。</p>
 <p><strong>结果是数学完全等价（零近似误差）</strong>，同时：</p>
@@ -4034,15 +4020,8 @@ FlashAttention (Tiling 分块 + Online Softmax):
 <p>读完本篇，你应该能讲清 Prefill 与 Decode 为什么一个是算力瓶颈、一个是带宽瓶颈，理解 PagedAttention、Continuous Batching 和 Prefix Caching（RadixAttention）各自解决什么问题，并分清 vLLM 与 SGLang 的设计侧重。</p>
 <h2 id="read-04-10-roofline">推理的两面性：Prefill 算力受限，Decode 带宽受限</h2>
 <p>用硬件 Roofline 模型看一次完整推理请求：</p>
-<pre><code class="language-text">阶段 1：Prefill (预填充，处理输入 Prompt，长度 T_in)
-  输入形状: [B, T_in, d] × 权重 [d, d]  → 大矩阵乘大矩阵 (GEMM)
-  算术强度极高 → Compute-bound (算力受限)，决定首字延迟 TTFT
+<div class="diagram dgrid"><div class="dcard"><div class="dhead"><span class="dbadge">阶段 1 · 算力受限</span><span>Prefill 预填充（处理输入 Prompt）</span></div><ul><li>矩阵形状：<code>[B, T_in, d] × 权重 [d, d]</code> → 大矩阵乘大矩阵（GEMM）</li><li>硬件瓶颈：算术强度极高，属于 <strong>Compute-bound</strong>，吃满 Tensor Core，决定首字延迟 <strong>TTFT</strong></li></ul></div><div class="dcard"><div class="dhead"><span class="dbadge">阶段 2 · 带宽受限</span><span>Decode 自回归解码（逐词生成）</span></div><ul><li>矩阵形状：<code>[B, 1, d] × 权重 [d, d]</code> → 窄向量乘大矩阵（GEMV）</li><li>硬件瓶颈：每吐 1 个字都要把整套模型权重 + 历史 KV 从显存重搬一遍，属于 <strong>Memory-bandwidth-bound</strong>，决定每字延迟 <strong>TPOT</strong></li></ul></div></div>
 
-阶段 2：Decode (自回归解码，每步只吐 1 个词元)
-  输入形状: [B, 1, d] × 权重 [d, d]     → 小向量乘大矩阵 (GEMV)
-  每生成 1 个词元，都要把整套模型权重 + 全部历史 KV Cache 从 HBM 完整搬一遍！
-  算术强度极低 → Memory-bandwidth-bound (显存带宽受限)，决定每字延迟 TPOT
-</code></pre>
 <p><strong>手算单请求 Decode 的物理速度极限</strong>：</p>
 <ul>
 <li>假设用单张 H100（HBM 带宽 <code>3.35 TB/s</code>）跑 BF16 的 70B 模型（忽略跨卡，假设 140GB 权重分布到 2 张卡，每卡 70GB 权重）。</li>
@@ -4083,12 +4062,8 @@ FlashAttention (Tiling 分块 + Online Softmax):
 <h2 id="read-04-10-prefix">前缀缓存（Prefix Caching）：到底什么是“命中缓存”</h2>
 <p>不管是自己用 vLLM / SGLang 部署，还是调 DeepSeek、Claude、OpenAI 的商业 API（账单里常看到 <code>cache_hit_tokens</code>），都会频繁遇到<strong>“命中缓存（Prefix Cache Hit）”</strong>这个核心概念。</p>
 <p><strong>底层物理原因</strong>：因果注意力决定了<strong>第 <code>t</code> 个词元的 Key 和 Value 向量，只取决于第 <code>1</code> 到第 <code>t</code> 个词元本身，完全不受后面词元的影响</strong>。因此，只要两次请求的<strong>开头一段文本（前缀）逐字完全相同</strong>，这段开头在每一层算出来的 KV Cache 就是 100% 一模一样的！</p>
-<pre><code class="language-text">第 1 次请求：[10,000 字固定系统指令与参考文档] + [问题 A：总结第三章]
-            └────────── 未命中 (Cache Miss)：老老实实算完 10,000 字 KV 并存入显存缓存池 ──────────┘
+<div class="diagram dgrid"><div class="dcard"><div class="dhead"><span class="dbadge">第 1 次请求</span><span>未命中 (Cache Miss)</span></div><ul><li>输入组成：<code>[10,000 字固定系统指令与参考文档]</code> + <code>[问题 A：总结第三章]</code></li><li>引擎动作：完整计算前 10,000 字每一层的 KV 向量，按固定大小物理块存入显存缓存池并记录前缀哈希</li></ul></div><div class="dcard"><div class="dhead"><span class="dbadge">第 2 次请求</span><span>命中缓存 (Cache Hit)</span></div><ul><li>输入组成：<code>[同 10,000 字固定系统指令与参考文档]</code> + <code>[问题 B：对比附表数据]</code></li><li>引擎动作：<strong>前 10,000 字零重算</strong>，页表直接挂载已有物理 KV 块，GPU 只算末尾新增的几十个词元</li></ul></div></div>
 
-第 2 次请求：[10,000 字固定系统指令与参考文档] + [问题 B：对比附表数据]
-            └────────── 命中缓存 (Cache Hit)！零重算，直接挂载已有物理块 ──────────┘ └─ 只算最后几十个新词 ─┘
-</code></pre>
 <ul>
 <li><strong>命中缓存的三大直接收益</strong>：① 首字延迟（TTFT）从几秒骤降到几十毫秒；② 省下 90%+ 的 Prefill GPU 算力；③ 商业 API 对命中缓存的输入 Token 通常直接打 <strong>1 折到 2.5 折</strong>。</li>
 <li><strong>vLLM APC vs SGLang RadixAttention</strong>：vLLM 按固定满额 Block（如每 16/64 词元一块）算前缀内容哈希，新请求逐块匹配命中即复用；SGLang 把所有历史 KV 组织成<strong>基数树（Radix Tree）</strong>按 LRU 淘汰，天然支持多轮对话增量追加、Agent 循环与树状分叉采样的最长公共前缀复用。</li>
@@ -4275,16 +4250,8 @@ FlashAttention (Tiling 分块 + Online Softmax):
 <li>简单词元（标点、常见搭配、代码样板）不需要 70B 大模型也能猜对；</li>
 <li>对大模型来说，<strong>并行验证 5 个候选词元的前向耗时，和串行生成 1 个词元几乎一模一样</strong>（因为都在带宽受限区，权重只需从 HBM 读一次）。</li>
 </ol>
-<pre><code class="language-text">1. 草稿模型 (Draft，如 1B 小模型 / EAGLE 头 / MTP 头) 快速连猜 γ=5 个词元:
-     &quot;for&quot; → &quot;i&quot; → &quot;in&quot; → &quot;range&quot; → &quot;(&quot;
+<div class="diagram flow"><div class="dcard"><div class="dhead"><span class="dbadge">步骤 1 · 草稿快猜</span><span>轻量草稿模型（1B 小模型 / EAGLE 头 / MTP 头）低成本快速连猜 <code>γ = 5</code> 个词元</span></div><ul><li>例如猜出：<code>"for" → "i" → "in" → "range" → "("</code></li></ul></div><div class="darrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v13M5 11.5L10 16.5l5-5"/></svg></div><div class="dcard"><div class="dhead"><span class="dbadge">步骤 2 · 大模型单次并行校验</span><span>目标 70B 大模型只读 1 次权重，单步并行算出这 5 个位置的真实概率分布</span></div><ul><li>比对结果：<code>"for" ✓</code> <code>"i" ✓</code> <code>"in" ✓</code> <code>"range" ✓</code> <code>"(" ✗</code>（大模型此处更倾向 <code>"len"</code>）</li></ul></div><div class="darrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v13M5 11.5L10 16.5l5-5"/></svg></div><div class="dcard"><div class="dhead"><span class="dbadge">步骤 3 · 拒绝采样保分布无损</span><span>保留前 4 个通过词元 + 用大模型分布直接纠正第 5 个词元为 <code>"len"</code></span></div><ul><li>最终效果：仅花 <strong>1 次大模型前向耗时</strong>一次性吐出 5 个词元，且输出分布与纯大模型逐词生成<strong>严格数学等价</strong></li></ul></div></div>
 
-2. 目标大模型 (Target，70B) 一次性并行前向计算这 5 个位置的概率分布:
-     校验结果: &quot;for&quot; ✓  &quot;i&quot; ✓  &quot;in&quot; ✓  &quot;range&quot; ✓  &quot;(&quot; ✗ (大模型想写 &quot;len&quot;)
-
-3. 拒绝采样 (Rejection Sampling):
-     保留前 4 个已接受词元 + 直接采样纠正第 5 个词元 &quot;len&quot;
-     结果：只花 1 次大模型前向，一次性吐出 5 个词元，且输出分布与纯大模型严格数学等价！
-</code></pre>
 <h3>现代推测解码的三种主流形态</h3>
 <ol>
 <li><strong>独立小模型草稿（Draft Model）</strong>：如 70B 配同家族 1B/3B 小模型。缺点是小模型仍需单独部署维护，且必须严格共享同一套词表。</li>
@@ -4304,12 +4271,8 @@ FlashAttention (Tiling 分块 + Online Softmax):
 <li><strong>硬件错配</strong>：Prefill 极吃算力（适合 H100/B200），Decode 吃显存带宽与容量（有时中端大显存高带宽卡性价比更高）。</li>
 </ol>
 <p><strong>Prefill-Decode 分离架构（PD Disaggregation，如 DistServe、Mooncake、DeepSeek 线上集群）</strong> 把集群拆成两个独立池子：</p>
-<pre><code class="language-text">用户请求 ─→ [Prefill 节点池]  (专攻首字延迟，算完首词 + 生成全部历史 KV Cache)
-                  │
-                  │  通过 RDMA / NVLink 高速传输 KV Cache (零重算)
-                  ▼
-            [Decode 节点池]   (专攻高并发大 Batch 流畅吐字，按 SLA 独立扩缩容)
-</code></pre>
+<div class="diagram flow"><div class="dcard"><div class="dhead"><span class="dbadge">1. Prefill 节点池（算力密集型配置）</span><span></span></div><ul><li>接收用户长 Prompt，用高算力并行度一次算完首词并生成全部历史层的 KV Cache（专保极低 TTFT）</li></ul></div><div class="darrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v13M5 11.5L10 16.5l5-5"/></svg></div><div class="dcard"><div class="dhead"><span class="dbadge">2. 高速 KV 传输层（RDMA / NVLink）</span><span></span></div><ul><li>将生成好的 KV Cache（MLA 模型下体积仅数十分之一）零重算高速推送至解码池</li></ul></div><div class="darrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v13M5 11.5L10 16.5l5-5"/></svg></div><div class="dcard"><div class="dhead"><span class="dbadge">3. Decode 节点池（带宽与大 Batch 配置）</span><span></span></div><ul><li>专职承接高并发大 Batch 自回归吐字（配合大 EP 专家并行），完全不受突发长输入干扰，稳定守住 TPOT</li></ul></div></div>
+
 <ul>
 <li><strong>收益</strong>：TTFT 和 TPOT 彻底解耦，双方各自采用最优的并行度、Batch Size 甚至异构机型，综合 Goodput 提升显著；</li>
 <li><strong>代价与前提</strong>：必须具备高速互联网络（InfiniBand / RoCE RDMA）把计算好的 KV Cache 快速搬运到 Decode 节点；对于采用 <strong>MLA</strong>（DeepSeek）或小头数 GQA 的模型，由于 KV Cache 体积被压缩了数十倍，PD 分离的传输开销几乎可以忽略，性价比极高。</li>
