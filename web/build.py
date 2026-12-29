@@ -171,22 +171,6 @@ assert "{{" not in page
 assert set(re.findall('href="#(m[0-9]+)"', page)) == set(re.findall('id="(m[0-9]+)"', page))
 assert not set(re.findall(r'href="#([^"]+)"', page)).difference(re.findall(r' id="([^"]+)"', page))
 (root / "index.html").write_text(page, encoding="utf8")
-def build_resume():
-    # Only read the reviewed public document, never enumerate private drafts.
-    source = (root / "03-简历/公开版.md").read_text(encoding="utf8")
-    pages = []
-    for page_source in source.split("<!-- page -->"):
-        intro, *sections = page_source.split("\n## ")
-        blocks = [markdown.markdown(intro)]
-        for section in sections:
-            heading, *projects = section.split("\n### ")
-            body = markdown.markdown("## " + heading, extensions=["tables"])
-            for project in projects:
-                body += "<article>" + markdown.markdown("### " + project) + "</article>"
-            blocks.append(f"<section>{body}</section>")
-        pages.append('<div class="sheet">' + "".join(blocks) + "</div>")
-    html = "".join(pages)
-    return (root / "web/resume.html").read_text(encoding="utf8").replace("{{resume}}", html)
 
 
 def build_jd_skills(template, source, snapshot, scope, vocabulary):
@@ -235,9 +219,6 @@ def build_jd_skills(template, source, snapshot, scope, vocabulary):
 if "--site" in sys.argv:
     output = root / "_site"
     output.mkdir(exist_ok=True)
-    (output / "resume").mkdir(exist_ok=True)
-    (output / "resume/index.html").write_text(build_resume(), encoding="utf8")
-    shutil.copyfile(root / "03-简历/公开版.pdf", output / "resume/resume.pdf")
     jobs = root / "web/jobs"
     snapshot = json.loads((jobs / "data.json").read_text(encoding="utf8"))
     assert all(j["loc"].startswith("北京") and "后端" not in j["title"]
@@ -327,7 +308,7 @@ if "--site" in sys.argv:
             (' aria-current="page"' if route == path else '') + f'>{name}</a>'
             for route, name in routes.items())
         header = (f'<header><div class="wrap"><a class="brand" href="{base}../">Know</a>'
-                  f'<span>职位分析</span><a href="{base}../resume/">个人简历</a>'
+                  '<span>职位分析</span>'
                   f'<a href="{base}../">学习地图 ↗</a></div></header>'
                   f'<nav aria-label="北京岗位分析"><div class="wrap">{nav}</div></nav>')
         template = {"": "index.html", "map": "map.html", "jd-skills": "jd-skills.html"}.get(path, "reports.html")

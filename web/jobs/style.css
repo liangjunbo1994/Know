@@ -79,8 +79,6 @@ footer{margin:24px 0;border-top:1px solid var(--rule);padding-top:18px}
 @media(max-width:460px){.heading small{font-size:11px}.heading{gap:4px}.coverage{text-align:left;margin-right:0}.count{flex-wrap:wrap;gap:6px}.matrix small{font-size:10px}}
 
 @media(max-width:480px){header span{display:none}header a{font-size:13px}}
-header .wrap a:nth-last-child(2){margin-left:auto}
-header .wrap a:last-child{margin-left:2px}
 .audit,.lens,.pairs{display:flex;align-items:center;flex-wrap:wrap}
 .audit{font-size:14px;gap:14px;padding:15px 0 0}
 .audit strong{margin-right:7px}
