@@ -73,10 +73,31 @@ li p{font-size:14px;margin-top:2px;overflow-wrap:anywhere}
 .read,article a{color:var(--blue)}
 .read:hover,article a:hover{text-decoration:underline;text-underline-offset:4px}
 body.reading :is(.cover,main,header input){display:none}
-article{width:min(740px,90%);margin:36px auto 80px;line-height:1.85;overflow-wrap:anywhere}
-article h1{font-size:clamp(29px,4vw,40px);margin:22px 0}
-.contents{display:grid;gap:5px;padding:14px 18px;background:var(--wash);font-size:15px;counter-reset:part}
+article{width:min(1080px,92%);margin:32px auto 80px;display:grid;grid-template-columns:230px minmax(0,740px);gap:48px;justify-content:center;line-height:1.85;overflow-wrap:anywhere}
+.abody{min-width:0}
+.mobile-back,.contents{display:none}
+aside.toc{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow-y:auto;padding:4px 8px 16px 0;scrollbar-width:thin}
+aside.toc .back-link{display:inline-block;font-size:13.5px;margin:0 0 12px 10px;color:var(--muted)}
+aside.toc .back-link:hover{color:var(--blue);text-decoration:none}
+aside.toc .toc-h1{display:block;font-weight:700;font-size:15px;line-height:1.4;color:var(--ink);padding:0 10px 10px;border-bottom:1px solid var(--line);margin-bottom:10px}
+aside.toc .toc-h1:hover{color:var(--blue);text-decoration:none}
+aside.toc .toc-title{font:600 12px ui-monospace,monospace;color:var(--muted);letter-spacing:.12em;padding:0 10px 6px}
+.toc-list{display:flex;flex-direction:column;gap:2px}
+.toc-list a{display:flex;align-items:baseline;gap:8px;padding:6px 10px;border-radius:6px;border-left:2px solid transparent;font-size:13.5px;line-height:1.45;color:#3b4d6b;transition:background .15s,color .15s}
+.toc-list a i{font:500 12px ui-monospace,monospace;color:#8a9bb5;flex-shrink:0}
+.toc-list a:hover{background:var(--wash);color:var(--blue);text-decoration:none}
+.toc-list a.active{background:var(--wash);color:var(--blue);font-weight:600;border-left-color:var(--blue)}
+.toc-list a.active i{color:var(--blue)}
+article h1{font-size:clamp(29px,4vw,40px);margin:8px 0 20px}
+.contents{gap:5px;padding:14px 18px;background:var(--wash);font-size:15px;counter-reset:part;border-radius:8px;margin-bottom:18px}
 .contents a:before{counter-increment:part;content:counter(part,decimal-leading-zero);margin-right:12px;font:13px monospace;color:var(--muted)}
+@media(max-width:960px){
+ article{display:block;width:min(740px,90%)}
+ aside.toc{display:none}
+ .mobile-back{display:block;margin-bottom:8px}
+ .contents{display:grid}
+ article h1{margin:16px 0 18px}
+}
 article h3{font-size:17px;margin:24px 0 8px}
 article h2{scroll-margin-top:24px;font-size:21px;margin:34px 0 12px}
 article p{color:var(--ink);margin:14px 0}
@@ -148,7 +169,7 @@ header a.joblink:before{display:none}
 <p id="empty" role="status" hidden>没有匹配的专题。请更换关键词或切回全部大纲。</p>
 <details id="m00" open><summary><i>00</i><strong>技术发展全景</strong><small>2 个专题</small></summary><div class="topic-group"><ol><li data-article="read-00-01"><i>01</i><div><b><a class="read" href="#read-00-01">人工智能发展时间线</a></b><p>速览 · 1943–2026，按年代追踪神经网络、生成模型、大语言模型与智能体，2023 年起逐年展开</p></div></li><li data-article="read-00-02"><i>02</i><div><b><a class="read" href="#read-00-02">核心技术演进关系</a></b><p>重点 · 从特征学习、硬件驱动架构、三大扩展范式到多模态、RAG 与智能体系统的全景脉络</p></div></li></ol></div></details>
 <details id="m01" open><summary><i>01</i><strong>深度学习基础</strong><small>4 个专题</small></summary><div class="topic-group"><ol><li data-article="read-01-01"><i>01</i><div><b><a class="read" href="#read-01-01">神经网络如何学习</a></b><p>重点 · 神经元与全连接层、激活函数速查、输出与损失函数选型、反向传播和梯度下降</p></div></li><li data-article="read-01-08"><i>02</i><div><b><a class="read" href="#read-01-08">网络结构与信息传递</a></b><p>重点 · MLP、卷积与池化、循环网络和注意力，初始化、残差与归一化</p></div></li><li data-article="read-01-02"><i>03</i><div><b><a class="read" href="#read-01-02">Transformer 的完整计算过程</a></b><p>重点 · 从翻译读懂编码器与解码器，手算注意力，对比 BERT、GPT、T5，推导参数量与 KV 缓存</p></div></li><li data-article="read-01-03"><i>04</i><div><b><a class="read" href="#read-01-03">训练优化与泛化诊断</a></b><p>重点 · 数据划分、批量与训练轮次、优化器与学习率、正则化、评估指标及故障诊断</p></div></li></ol></div></details>
-<details id="m02"><summary><i>02</i><strong>计算机视觉</strong><small>13 个专题</small></summary><div class="topic-group"><h3>图像识别：判断类别与匹配对象</h3><ol><li data-article="read-02-01"><i>01</i><div><b><a class="read" href="#read-02-01">图像分类</a></b><p>重点 · ResNet、ViT、ConvNeXt 与 DINOv3 自监督骨干的关系，CIFAR、ImageNet、CUB 和 Places365 的评测差异</p></div></li><li><i>02</i><div><b><a class="read" href="#read-02-02">图像检索与重识别</a></b><p>速览 · FaceNet、ArcFace、OSNet、TransReID · 人脸验证、行人检索与角度间隔</p></div></li></ol></div><div class="topic-group"><h3>目标定位：从边界框到像素掩码</h3><ol><li><i>03</i><div><b><a class="read" href="#read-02-03">目标检测</a></b><p>重点 · YOLO v1、DETR、DINO、Grounding DINO · 从候选框去重到开放词汇定位</p></div></li><li><i>04</i><div><b><a class="read" href="#read-02-04">图像分割</a></b><p>重点 · U-Net、Mask2Former、SAM 2、SAM 3 · 从像素分类到概念提示分割</p></div></li></ol></div><div class="topic-group"><h3>OCR 与文档智能：从文字定位到结构还原</h3><ol><li><i>05</i><div><b><a class="read" href="#read-02-05">OCR 文字检测</a></b><p>重点 · EAST、DBNet、PAN、DPText-DETR · 倾斜与弯曲文字的边界建模</p></div></li><li><i>06</i><div><b><a class="read" href="#read-02-06">OCR 文字识别</a></b><p>重点 · CRNN、SVTR、PARSeq、SVTRv2 · CTC 对齐与上下文解码</p></div></li><li><i>07</i><div><b><a class="read" href="#read-02-07">OCR 端到端系统</a></b><p>重点 · ABCNet v2、DeepSolo++、PP-OCRv5、PaddleOCR-VL-1.5 · 检测和识别如何共享信息</p></div></li><li><i>08</i><div><b><a class="read" href="#read-02-08">OCR 文档解析</a></b><p>重点 · Donut、Docling、MinerU2.5、PaddleOCR-VL-1.5 · 版面、阅读顺序与结构还原</p></div></li></ol></div><div class="topic-group"><h3>运动分析：从单帧姿态到视频事件</h3><ol><li><i>09</i><div><b><a class="read" href="#read-02-09">关键点与姿态估计</a></b><p>速览 · OpenPose、HRNet、ViTPose、HaMeR · 多人关节关联与三维手部重建</p></div></li><li><i>10</i><div><b><a class="read" href="#read-02-10">目标跟踪</a></b><p>速览 · ByteTrack、OSTrack、OC-SORT · 单目标匹配、遮挡与身份保持</p></div></li><li><i>11</i><div><b><a class="read" href="#read-02-11">视频理解</a></b><p>重点 · SlowFast、VideoMAE、ActionFormer、InternVideo2 · 动作识别、时序定位与视频问答</p></div></li></ol></div><div class="topic-group"><h3>视觉重建：恢复场景几何与图像细节</h3><ol><li><i>12</i><div><b><a class="read" href="#read-02-12">三维视觉</a></b><p>重点 · NeRF、3D Gaussian Splatting、Depth Anything V2、VGGT · 单目深度、多视图几何与新视角合成</p></div></li><li><i>13</i><div><b><a class="read" href="#read-02-13">图像复原</a></b><p>速览 · SwinIR、Restormer、Real-ESRGAN、SUPIR · 去噪、去模糊与扩散先验超分辨率</p></div></li></ol></div></details>
+<details id="m02"><summary><i>02</i><strong>计算机视觉</strong><small>13 个专题</small></summary><div class="topic-group"><h3>图像识别：判断类别与匹配对象</h3><ol><li data-article="read-02-01"><i>01</i><div><b><a class="read" href="#read-02-01">图像分类</a></b><p>重点 · ResNet、ViT、ConvNeXt 与 DINOv3 自监督骨干的关系，CIFAR、ImageNet、CUB 和 Places365 的评测差异</p></div></li><li data-article="read-02-02"><i>02</i><div><b><a class="read" href="#read-02-02">图像检索与重识别</a></b><p>速览 · FaceNet、ArcFace、OSNet、TransReID · 人脸验证、行人检索与角度间隔</p></div></li></ol></div><div class="topic-group"><h3>目标定位：从边界框到像素掩码</h3><ol><li data-article="read-02-03"><i>03</i><div><b><a class="read" href="#read-02-03">目标检测</a></b><p>重点 · YOLO v1、DETR、DINO、Grounding DINO · 从候选框去重到开放词汇定位</p></div></li><li data-article="read-02-04"><i>04</i><div><b><a class="read" href="#read-02-04">图像分割</a></b><p>重点 · U-Net、Mask2Former、SAM 2、SAM 3 · 从像素分类到概念提示分割</p></div></li></ol></div><div class="topic-group"><h3>OCR 与文档智能：从文字定位到结构还原</h3><ol><li data-article="read-02-05"><i>05</i><div><b><a class="read" href="#read-02-05">OCR 文字检测</a></b><p>重点 · EAST、DBNet、PAN、DPText-DETR · 倾斜与弯曲文字的边界建模</p></div></li><li data-article="read-02-06"><i>06</i><div><b><a class="read" href="#read-02-06">OCR 文字识别</a></b><p>重点 · CRNN、SVTR、PARSeq、SVTRv2 · CTC 对齐与上下文解码</p></div></li><li data-article="read-02-07"><i>07</i><div><b><a class="read" href="#read-02-07">OCR 端到端系统</a></b><p>重点 · ABCNet v2、DeepSolo++、PP-OCRv5、PaddleOCR-VL-1.5 · 检测和识别如何共享信息</p></div></li><li data-article="read-02-08"><i>08</i><div><b><a class="read" href="#read-02-08">OCR 文档解析</a></b><p>重点 · Donut、Docling、MinerU2.5、PaddleOCR-VL-1.5 · 版面、阅读顺序与结构还原</p></div></li></ol></div><div class="topic-group"><h3>运动分析：从单帧姿态到视频事件</h3><ol><li data-article="read-02-09"><i>09</i><div><b><a class="read" href="#read-02-09">关键点与姿态估计</a></b><p>速览 · OpenPose、HRNet、ViTPose、HaMeR · 多人关节关联与三维手部重建</p></div></li><li data-article="read-02-10"><i>10</i><div><b><a class="read" href="#read-02-10">目标跟踪</a></b><p>速览 · ByteTrack、OSTrack、OC-SORT · 单目标匹配、遮挡与身份保持</p></div></li><li data-article="read-02-11"><i>11</i><div><b><a class="read" href="#read-02-11">视频理解</a></b><p>重点 · SlowFast、VideoMAE、ActionFormer、InternVideo2 · 动作识别、时序定位与视频问答</p></div></li></ol></div><div class="topic-group"><h3>视觉重建：恢复场景几何与图像细节</h3><ol><li data-article="read-02-12"><i>12</i><div><b><a class="read" href="#read-02-12">三维视觉</a></b><p>重点 · NeRF、3D Gaussian Splatting、Depth Anything V2、VGGT · 单目深度、多视图几何与新视角合成</p></div></li><li data-article="read-02-13"><i>13</i><div><b><a class="read" href="#read-02-13">图像复原</a></b><p>速览 · SwinIR、Restormer、Real-ESRGAN、SUPIR · 去噪、去模糊与扩散先验超分辨率</p></div></li></ol></div></details>
 <details id="m03"><summary><i>03</i><strong>自然语言处理</strong><small>17 个专题</small></summary><div class="topic-group"><h3>技术演进：语言如何表示与建模</h3><ol><li><i>01</i><div><b>统计语言建模</b><p>速览 · 分词、N-gram、平滑与稀疏表示</p></div></li><li><i>02</i><div><b>分布式词表示</b><p>速览 · Word2Vec、GloVe、FastText 与静态词向量的局限</p></div></li><li><i>03</i><div><b>循环序列建模</b><p>速览 · 从 BiLSTM-CRF 实体识别到 Seq2Seq 翻译，理解序列表示的瓶颈</p></div></li><li><i>04</i><div><b>序列注意力演进</b><p>速览 · 从 Seq2Seq 注意力对齐到全自注意力迁移；完整矩阵推导见 01</p></div></li><li><i>05</i><div><b>预训练语言模型</b><p>重点 · 从 ELMo 到 BERT、T5 与 GPT，用分类、问答和摘要对比训练目标</p></div></li></ol></div><div class="topic-group"><h3>经典任务：词句分析与信息抽取</h3><ol><li><i>06</i><div><b>中文分词与词性标注</b><p>速览 · 词边界、未登录词、HMM 与 CRF</p></div></li><li><i>07</i><div><b>句法分析</b><p>速览 · 成分句法、依存关系与歧义消解</p></div></li><li><i>08</i><div><b>命名实体识别</b><p>速览 · BIO 标注、嵌套实体、BiLSTM-CRF 与实体级 F1</p></div></li><li><i>09</i><div><b>关系与事件抽取</b><p>重点 · 实体对、触发词、论元与结构化生成</p></div></li><li><i>10</i><div><b>指代消解与实体链接</b><p>速览 · 跨句共指、实体消歧与知识库对齐</p></div></li></ol></div><div class="topic-group"><h3>经典任务：语义理解与文本生成</h3><ol><li><i>11</i><div><b>文本分类与情感分析</b><p>速览 · 主题、意图、多标签与细粒度情感</p></div></li><li><i>12</i><div><b>语义匹配与自然语言推断</b><p>重点 · 相似度、复述识别、蕴含与矛盾</p></div></li><li><i>13</i><div><b>阅读理解与问答</b><p>重点 · 抽取式、生成式、多跳推理与不可回答问题</p></div></li><li><i>14</i><div><b>机器翻译</b><p>速览 · 统计翻译、神经翻译、低资源语言与 BLEU</p></div></li><li><i>15</i><div><b>自动摘要</b><p>速览 · 抽取与生成、多文档归纳、ROUGE 与事实一致性</p></div></li><li><i>16</i><div><b>对话系统</b><p>速览 · 意图识别、槽位填充、状态跟踪与多轮响应</p></div></li><li><i>17</i><div><b>文本纠错与改写</b><p>速览 · 拼写、语法、风格迁移与语义保持</p></div></li></ol></div></details>
 <details id="m04"><summary><i>04</i><strong>大语言模型</strong><small>17 个专题</small></summary><div class="topic-group"><h3>架构、训练与对齐</h3><ol><li data-article="read-04-01"><i>01</i><div><b><a class="read" href="#read-04-01">模型家族</a></b><p>速览 · GPT、LLaMA、Qwen、DeepSeek 主线与 GLM、Mistral、Gemma、Phi 等主流谱系对照</p></div></li><li data-article="read-04-02"><i>02</i><div><b><a class="read" href="#read-04-02">现代架构</a></b><p>重点 · Tokenizer、词表扩充边界、RoPE / ALiBi、GQA、MLA、MoE 与混合架构</p></div></li><li data-article="read-04-03"><i>03</i><div><b><a class="read" href="#read-04-03">预训练</a></b><p>重点 · 数据清洗去重、合成数据、FIM 与 MTP 目标、临界批量与 μP 调参、Scaling Laws</p></div></li><li data-article="read-04-04"><i>04</i><div><b><a class="read" href="#read-04-04">后训练</a></b><p>重点 · SFT、PEFT（LoRA / QLoRA / DoRA）、模型合并、知识蒸馏与主流训练框架选型</p></div></li><li data-article="read-04-14"><i>05</i><div><b><a class="read" href="#read-04-14">偏好对齐与强化学习</a></b><p>重点 · 策略梯度基础、RM、PPO-RLHF、DPO、GRPO、R1 四阶段配方与 RL 训推系统</p></div></li><li data-article="read-04-05"><i>06</i><div><b><a class="read" href="#read-04-05">推理模型</a></b><p>重点 · 思维链（CoT）、自洽性投票、思维树（ToT）到 RL 内化长思考；串联/并联推理时扩展与自适应预算</p></div></li><li data-article="read-04-06"><i>07</i><div><b><a class="read" href="#read-04-06">长上下文</a></b><p>重点 · 位置外推、稀疏注意力与有效上下文长度</p></div></li><li data-article="read-04-15"><i>08</i><div><b><a class="read" href="#read-04-15">解码策略与受控生成</a></b><p>重点 · Temperature、Top-p / Top-k / Min-p、重复惩罚与基于状态机的 JSON 结构化约束解码</p></div></li><li data-article="read-04-17"><i>09</i><div><b><a class="read" href="#read-04-17">幻觉机理、校准与可解释性</a></b><p>重点 · 事实性与忠实度幻觉成因、知识边界对齐、语义熵以及 FFN 键值记忆、归纳头与 SAE</p></div></li><li data-article="read-04-07"><i>10</i><div><b><a class="read" href="#read-04-07">能力评测</a></b><p>重点 · 数学、代码、事实性、数据污染与 LLM-as-a-Judge 裁判校准</p></div></li><li data-article="read-04-16"><i>11</i><div><b><a class="read" href="#read-04-16">安全对齐与护栏</a></b><p>重点 · 提示词注入、越狱防御、输入输出护栏、过度拒答校准与红队评测</p></div></li></ol></div><div class="topic-group"><h3>训练与部署工程</h3><ol><li data-article="read-04-08"><i>12</i><div><b><a class="read" href="#read-04-08">工程篇：分布式训练</a></b><p>重点 · GPU 显存与通信拓扑、FSDP、ZeRO、5D 并行与千卡集群容错运维</p></div></li><li data-article="read-04-09"><i>13</i><div><b><a class="read" href="#read-04-09">工程篇：训练优化</a></b><p>重点 · 混合精度（BF16 / FP8）、激活重计算、FlashAttention、通信重叠与 Muon 优化器</p></div></li><li data-article="read-04-10"><i>14</i><div><b><a class="read" href="#read-04-10">工程篇：推理引擎</a></b><p>重点 · KV Cache、PagedAttention、连续批处理、前缀缓存命中机制、vLLM/SGLang 与核心启动参数</p></div></li><li data-article="read-04-11"><i>15</i><div><b><a class="read" href="#read-04-11">工程篇：部署与成本</a></b><p>重点 · 量化、结构化剪枝（Minitron）、推测解码、PD 分离、国产算力适配与容量规划</p></div></li></ol></div><div class="topic-group"><h3>前沿：计算效率与知识更新</h3><ol><li data-article="read-04-12"><i>16</i><div><b><a class="read" href="#read-04-12">高效架构</a></b><p>重点 · 稀疏、线性与混合注意力在何种上下文长度和硬件上占优？</p></div></li><li data-article="read-04-13"><i>17</i><div><b><a class="read" href="#read-04-13">持续学习</a></b><p>重点 · 新知识写入模型参数时如何测量遗忘？检索库更新见 06，任务经验见 07</p></div></li></ol></div></details>
 <details id="m05"><summary><i>05</i><strong>多模态大模型</strong><small>11 个专题</small></summary><div class="topic-group"><h3>架构演进：从图文对齐到视觉语言模型</h3><ol><li><i>01</i><div><b>双编码器对齐</b><p>重点 · InfoNCE 对比学习基础、CLIP 与 SigLIP，理解图文共享表示空间与零样本迁移</p></div></li><li><i>02</i><div><b>跨模态连接</b><p>重点 · 视觉骨干选型（CLIP / SigLIP / DINO）、Q-Former、交叉注意力与 LLaVA 投影层</p></div></li><li><i>03</i><div><b>视觉语言模型训练</b><p>重点 · VLM 预训练、动态高分辨率切块、视觉 Token 压缩与多模态指令微调</p></div></li></ol></div><div class="topic-group"><h3>图像推理：从感知到基于证据的回答</h3><ol><li><i>04</i><div><b>视觉问答与定位</b><p>重点 · VQA、指代表达、区域框定位与物体幻觉抑制</p></div></li><li><i>05</i><div><b>文档与图表推理</b><p>重点 · 跨页证据关联、表格计算、图表比较与引用定位；版面结构还原基础见 02</p></div></li><li><i>06</i><div><b>空间关系推理</b><p>重点 · 相对位置、视角变化与多视图几何一致性</p></div></li></ol></div><div class="topic-group"><h3>时间维度：语音、视频与实时交互</h3><ol><li><i>07</i><div><b>语音输入与输出</b><p>速览 · ASR、Whisper、离散神经音频编码（Audio Tokenizer）与流式 TTS</p></div></li><li><i>08</i><div><b>长视频理解</b><p>重点 · 关键帧采样、跨片段问答与长时记忆；短视频与动作识别基础见 02</p></div></li><li><i>09</i><div><b>视听融合</b><p>重点 · 音画同步、说话人定位与冲突线索评测</p></div></li></ol></div><div class="topic-group"><h3>前沿：原生多模态与统一生成</h3><ol><li><i>10</i><div><b>统一理解与生成</b><p>重点 · 离散视觉词元自回归对比连续扩散 / 流匹配（Diffusion / Flow Matching）生成头，权衡感知与生成质量</p></div></li><li><i>11</i><div><b>实时全模态交互</b><p>重点 · 原生端到端多模态（GPT-4o / 全双工音视频）流式输入、语音打断、轮次判断与延迟控制</p></div></li></ol></div></details>
@@ -156,7 +177,7 @@ header a.joblink:before{display:none}
 <details id="m07"><summary><i>07</i><strong>智能体</strong><small>17 个专题</small></summary><div class="topic-group"><h3>技术演进：从一次提示到多步执行</h3><ol><li><i>01</i><div><b>提示词工程</b><p>速览 · Prompt Engineering、角色与约束、Few-shot、结构化输出与评测</p></div></li><li><i>02</i><div><b>推理与任务拆解</b><p>速览 · 提示链、子任务分解与规划树搜索；思维链与推理模型内化训练见 04</p></div></li><li><i>03</i><div><b>工具调用</b><p>重点 · 从 Toolformer 自学调用时机到标准 Function Calling、参数约束、并行调用与错误回传</p></div></li><li><i>04</i><div><b>智能体循环</b><p>重点 · ReAct、Plan-and-Execute、环境反馈、自我反思重试与停止条件</p></div></li><li><i>05</i><div><b>工作流与自主规划</b><p>重点 · 确定性工作流、状态图编排（LangGraph / Dify）、检查点持久化与人工介入（HITL）</p></div></li></ol></div><div class="topic-group"><h3>能力复用：工具接入与技能封装</h3><ol><li><i>06</i><div><b>MCP 工具接入协议</b><p>重点 · Host、Client、Server；工具发现、资源读取、提示模板与安全授权边界</p></div></li><li><i>07</i><div><b>Agent Skills 技能封装</b><p>重点 · SKILL.md、渐进式按需加载、脚本与参考资料；技能如何编排 MCP 工具</p></div></li></ol></div><div class="topic-group"><h3>运行机制：状态、记忆与协作</h3><ol><li><i>08</i><div><b>上下文工程</b><p>重点 · 系统指令层级、工具描述裁剪、历史摘要压缩与上下文预算分配</p></div></li><li><i>09</i><div><b>记忆机制</b><p>重点 · 工作记忆、长期情景/语义记忆、经验检索写入与过期冲突处理</p></div></li><li><i>10</i><div><b>智能体运行环境</b><p>重点 · Agent Harness、代码与终端沙盒隔离、状态快照与故障恢复</p></div></li><li><i>11</i><div><b>多智能体协作</b><p>重点 · 主从编排、子智能体上下文隔离、A2A 通信协议、交接验收与成本控制</p></div></li></ol></div><div class="topic-group"><h3>实际系统：任务执行与效果评测</h3><ol><li><i>12</i><div><b>OpenClaw 系统拆解</b><p>重点 · 跟踪一条聊天消息如何经过 Gateway、渠道路由、会话、技能与工具返回结果</p></div></li><li><i>13</i><div><b>编程智能体 Coding Agent</b><p>重点 · 代码库检索定位、跨文件编辑、沙盒测试执行与 SWE-bench 回归验证闭环</p></div></li><li><i>14</i><div><b>计算机操作 Computer Use</b><p>重点 · 屏幕视觉解析与指令定位，从观察到点击、输入与异常恢复，用 OSWorld 环境最终状态判分</p></div></li><li><i>15</i><div><b>深度研究 Deep Research</b><p>重点 · 研究问题树拆解、多源并行检索、交叉核验，衡量证据覆盖率、引用准确率与成本</p></div></li></ol></div><div class="topic-group"><h3>前沿：智能体如何从执行中学习</h3><ol><li><i>16</i><div><b>Agentic RL</b><p>重点 · 长程多步工具交互中的信用分配、可验证沙盒环境奖励与端到端策略训练；强化学习基础见 04</p></div></li><li><i>17</i><div><b>经验与技能演化</b><p>重点 · Voyager 式技能库积累：如何将执行轨迹提炼成可复用代码/技能并验证跨任务迁移？</p></div></li></ol></div></details>
 <details id="m08"><summary><i>08</i><strong>具身智能</strong><small>17 个专题</small></summary><div class="topic-group"><h3>移动与导航：如何到达目标</h3><ol><li><i>01</i><div><b>运动控制 Locomotion</b><p>重点 · 仿真环境连续动作强化学习（奖励塑形、域随机化与 Sim2Real），双足/四足行走与抗扰恢复</p></div></li><li><i>02</i><div><b>目标点导航 PointNav</b><p>速览 · 给定坐标到达目标，比较路径效率与成功率 SPL</p></div></li><li><i>03</i><div><b>目标物体导航 ObjectNav</b><p>重点 · 在陌生室内寻找指定类别物体，比较语义地图与探索成本</p></div></li><li><i>04</i><div><b>视觉语言导航 VLN</b><p>重点 · 按自然语言路线穿越多个房间，评估指令遵循与到达率</p></div></li></ol></div><div class="topic-group"><h3>基础操作：抓取、移动与改变物体状态</h3><ol><li><i>05</i><div><b>抓取与放置</b><p>重点 · 杂乱场景选物、抓取与定点摆放；模仿学习动作分块 ACT 与连续去噪生成 Diffusion Policy</p></div></li><li><i>06</i><div><b>关节物体操作</b><p>重点 · 开门、拉抽屉、转旋钮；判断目标状态与运动学接触约束</p></div></li></ol></div><div class="topic-group"><h3>复杂操作：精细接触与多点协同</h3><ol><li><i>07</i><div><b>灵巧操作</b><p>重点 · 手内旋转、换指与精细调整；视觉触觉融合与姿态误差</p></div></li><li><i>08</i><div><b>双臂协作</b><p>重点 · 递交物品、协同搬运与双臂时空同步</p></div></li><li><i>09</i><div><b>柔性物体操作</b><p>重点 · 叠衣、布料展开、理线与形变状态评估</p></div></li><li><i>10</i><div><b>工具使用与装配</b><p>重点 · 插接、拧紧、工具操作与力控柔顺精度</p></div></li></ol></div><div class="topic-group"><h3>综合任务：跨场景执行与人机协作</h3><ol><li><i>11</i><div><b>移动操作 Mobile Manipulation</b><p>重点 · 跨房间取物并递送，定位导航与抓取基座配合的失败环节</p></div></li><li><i>12</i><div><b>长程家务与场景重排</b><p>重点 · 整理厨房、恢复指定布局；高层任务规划与低层失败重规划</p></div></li><li><i>13</i><div><b>人机协作</b><p>重点 · 共同搬运、按需交接与意图澄清，评估等待时间与协作安全成功率</p></div></li></ol></div><div class="topic-group"><h3>主动感知：通过行动获取信息</h3><ol><li><i>14</i><div><b>主动探索与建图</b><p>重点 · 在未知房间选择下一最佳观察位置，比较地图覆盖率与移动成本</p></div></li><li><i>15</i><div><b>具身问答 EQA</b><p>速览 · 主动移动采集视角证据，回答遮挡物体与空间关系问题</p></div></li></ol></div><div class="topic-group"><h3>前沿任务：未见环境中的迁移与规划</h3><ol><li><i>16</i><div><b>跨本体操作迁移</b><p>重点 · 同一指令换一台机器人还能执行吗？对照 RT-2、OpenVLA、π0 系列等 VLA 的数据配比与动作表示</p></div></li><li><i>17</i><div><b>基于世界模型的规划</b><p>重点 · 在物理交互预测模型中推演不同动作的未来状态，检验闭环成功率与 Sim2Real 差距</p></div></li></ol></div></details>
 </section></main>
-<article id="read-00-01" hidden><a href="#m00">← 00 技术发展全景</a><h1>人工智能发展时间线</h1><div class="contents"><a href="#read-00-01-1943">1943–1979 年</a><a href="#read-00-01-1980">1980–2005 年</a><a href="#read-00-01-2006">2006–2012 年</a><a href="#read-00-01-2013">2013–2016 年</a><a href="#read-00-01-2017">2017–2019 年</a><a href="#read-00-01-2020">2020–2022 年</a><a href="#read-00-01-2023">2023 年</a><a href="#read-00-01-2024">2024 年</a><a href="#read-00-01-2025">2025 年</a><a href="#read-00-01-2026">2026 年</a></div>
+<article id="read-00-01" hidden><aside class="toc" aria-label="本篇目录"><a class="back-link" href="#m00">← 00 技术发展全景</a><a class="toc-h1" href="#read-00-01">人工智能发展时间线</a><div class="toc-title">本篇目录</div><div class="toc-list"><a href="#read-00-01-1943"><i>01</i><span>1943–1979 年</span></a><a href="#read-00-01-1980"><i>02</i><span>1980–2005 年</span></a><a href="#read-00-01-2006"><i>03</i><span>2006–2012 年</span></a><a href="#read-00-01-2013"><i>04</i><span>2013–2016 年</span></a><a href="#read-00-01-2017"><i>05</i><span>2017–2019 年</span></a><a href="#read-00-01-2020"><i>06</i><span>2020–2022 年</span></a><a href="#read-00-01-2023"><i>07</i><span>2023 年</span></a><a href="#read-00-01-2024"><i>08</i><span>2024 年</span></a><a href="#read-00-01-2025"><i>09</i><span>2025 年</span></a><a href="#read-00-01-2026"><i>10</i><span>2026 年</span></a></div></aside><div class="abody"><div class="mobile-back"><a class="back-link" href="#m00">← 00 技术发展全景</a></div><h1>人工智能发展时间线</h1><div class="contents"><a href="#read-00-01-1943">1943–1979 年</a><a href="#read-00-01-1980">1980–2005 年</a><a href="#read-00-01-2006">2006–2012 年</a><a href="#read-00-01-2013">2013–2016 年</a><a href="#read-00-01-2017">2017–2019 年</a><a href="#read-00-01-2020">2020–2022 年</a><a href="#read-00-01-2023">2023 年</a><a href="#read-00-01-2024">2024 年</a><a href="#read-00-01-2025">2025 年</a><a href="#read-00-01-2026">2026 年</a></div>
 <p>时间线按公开事件排序，更新至 <strong>2026 年 12 月 18 日</strong>。研究成果优先标注预印本或论文首次公开的时间，产品、模型权重与协议按发布或预览时间记录。同一思想可能经过多年积累，表中日期对应具体成果。</p>
 <p>读大模型史可以先抓住三个问题。<strong>模型从哪里学知识？怎样让它遵循指令？怎样判断它把事情做对了？</strong> 词向量和预训练回答第一个问题，示范与偏好学习回答第二个，搜索、工具反馈与可验证奖励把第三个问题带进训练和推理。</p>
 <h2 id="read-00-01-1943">1943–1979 年</h2>
@@ -834,8 +855,8 @@ header a.joblink:before{display:none}
 <td><strong>GPT-Live-1.2</strong> 发布全双工视频交互能力。模型可在回应的同时持续接收用户语音与共享画面，对话从轮流发言扩展到同步观察和回应。</td>
 </tr>
 </tbody>
-</table><footer><a href="#top">← 学习地图</a><a href="#read-00-02">核心技术演进关系 →</a></footer></article>
-<article id="read-00-02" hidden><a href="#m00">← 00 技术发展全景</a><h1>核心技术演进关系</h1><div class="contents"><a href="#read-00-02-repr">第一条主线：从手工特征到自监督预训练底座</a><a href="#read-00-02-arch">第二条主线：信息传递与硬件瓶颈如何塑造网络架构</a><a href="#read-00-02-scaling">第三条主线：训练信号与“三大扩展定律”的接力</a><a href="#read-00-02-systems">第四条主线：跨模态与外部系统闭环（全站知识地图坐标）</a></div>
+</table><footer><a href="#top">← 学习地图</a><a href="#read-00-02">核心技术演进关系 →</a></footer></div></article>
+<article id="read-00-02" hidden><aside class="toc" aria-label="本篇目录"><a class="back-link" href="#m00">← 00 技术发展全景</a><a class="toc-h1" href="#read-00-02">核心技术演进关系</a><div class="toc-title">本篇目录</div><div class="toc-list"><a href="#read-00-02-repr"><i>01</i><span>第一条主线：从手工特征到自监督预训练底座</span></a><a href="#read-00-02-arch"><i>02</i><span>第二条主线：信息传递与硬件瓶颈如何塑造网络架构</span></a><a href="#read-00-02-scaling"><i>03</i><span>第三条主线：训练信号与“三大扩展定律”的接力</span></a><a href="#read-00-02-systems"><i>04</i><span>第四条主线：跨模态与外部系统闭环（全站知识地图坐标）</span></a></div></aside><div class="abody"><div class="mobile-back"><a class="back-link" href="#m00">← 00 技术发展全景</a></div><h1>核心技术演进关系</h1><div class="contents"><a href="#read-00-02-repr">第一条主线：从手工特征到自监督预训练底座</a><a href="#read-00-02-arch">第二条主线：信息传递与硬件瓶颈如何塑造网络架构</a><a href="#read-00-02-scaling">第三条主线：训练信号与“三大扩展定律”的接力</a><a href="#read-00-02-systems">第四条主线：跨模态与外部系统闭环（全站知识地图坐标）</a></div>
 <p>人工智能近二十年的技术爆发看着眼花缭乱，但底层其实只围绕四个核心矛盾层层递进：<strong>特征从哪里来？信息与算力怎么受制于硬件？监督与奖励信号怎么突破人类上限？单个冻结模型的固有边界靠什么外部系统补齐？</strong></p>
 <p>读完本篇，你应该能把深度学习、大语言模型、多模态、RAG、智能体与具身智能放进同一张因果演进图里，看清每一代新技术到底是在给上一代的哪个瓶颈“打补丁”。</p>
 <h2 id="read-00-02-repr">第一条主线：从手工特征到自监督预训练底座</h2>
@@ -973,8 +994,8 @@ header a.joblink:before{display:none}
 </tr>
 </tbody>
 </table>
-<p><strong>读任何一篇新论文或新框架时的定位口诀</strong>：先问它改的是<strong>底层信息传递结构</strong>（<code>01/02/04</code>）、<strong>训练监督与奖励信号</strong>（<code>04/05</code>）、<strong>外部知识存取链路</strong>（<code>06</code>），还是<strong>环境交互与执行编排闭环</strong>（<code>07/08</code>）——坐标一定，来龙去脉和工程代价就清楚了一半。</p><footer><a href="#read-00-01">← 人工智能发展时间线</a><a href="#read-01-01">神经网络如何学习 →</a></footer></article>
-<article id="read-01-01" hidden><a href="#m01">← 01 深度学习基础</a><h1>神经网络如何学习</h1><div class="contents"><a href="#read-01-map">全章地图：从数据到能用的模型</a><a href="#read-01-04">神经元、网络层与参数</a><a href="#read-01-05">激活函数：隐藏层如何表达非线性</a><a href="#read-01-06">损失函数：怎样定义一次预测的代价</a><a href="#read-01-07">反向传播：误差怎样分配给每一层</a><a href="#read-01-01-step">梯度下降：从算出梯度到更新权重</a></div>
+<p><strong>读任何一篇新论文或新框架时的定位口诀</strong>：先问它改的是<strong>底层信息传递结构</strong>（<code>01/02/04</code>）、<strong>训练监督与奖励信号</strong>（<code>04/05</code>）、<strong>外部知识存取链路</strong>（<code>06</code>），还是<strong>环境交互与执行编排闭环</strong>（<code>07/08</code>）——坐标一定，来龙去脉和工程代价就清楚了一半。</p><footer><a href="#read-00-01">← 人工智能发展时间线</a><a href="#read-01-01">神经网络如何学习 →</a></footer></div></article>
+<article id="read-01-01" hidden><aside class="toc" aria-label="本篇目录"><a class="back-link" href="#m01">← 01 深度学习基础</a><a class="toc-h1" href="#read-01-01">神经网络如何学习</a><div class="toc-title">本篇目录</div><div class="toc-list"><a href="#read-01-map"><i>01</i><span>全章地图：从数据到能用的模型</span></a><a href="#read-01-04"><i>02</i><span>神经元、网络层与参数</span></a><a href="#read-01-05"><i>03</i><span>激活函数：隐藏层如何表达非线性</span></a><a href="#read-01-06"><i>04</i><span>损失函数：怎样定义一次预测的代价</span></a><a href="#read-01-07"><i>05</i><span>反向传播：误差怎样分配给每一层</span></a><a href="#read-01-01-step"><i>06</i><span>梯度下降：从算出梯度到更新权重</span></a></div></aside><div class="abody"><div class="mobile-back"><a class="back-link" href="#m01">← 01 深度学习基础</a></div><h1>神经网络如何学习</h1><div class="contents"><a href="#read-01-map">全章地图：从数据到能用的模型</a><a href="#read-01-04">神经元、网络层与参数</a><a href="#read-01-05">激活函数：隐藏层如何表达非线性</a><a href="#read-01-06">损失函数：怎样定义一次预测的代价</a><a href="#read-01-07">反向传播：误差怎样分配给每一层</a><a href="#read-01-01-step">梯度下降：从算出梯度到更新权重</a></div>
 <p>一张手写数字图片有 28×28 个像素，答案是 0 到 9 中的一个。我们只给网络看像素和答案，没有标注哪一笔是横、哪一笔是弧。<strong>网络怎样学会把像素变成能区分数字的特征？</strong></p>
 <h2 id="read-01-map">全章地图：从数据到能用的模型</h2>
 <p>先把一个神经网络拆成两部分。<strong>模型</strong>给出从输入到预测的计算规则。<strong>训练过程</strong>利用数据调整规则中的参数。部署时保留学到的参数，通常只执行前向计算和输出处理。</p>
@@ -1225,8 +1246,8 @@ with torch.no_grad():
 </code></pre>
 <p>一次 CPU 验算中，同一批输入的平均交叉熵从约 2.258 降到 2.173。这个变化只说明本次更新降低了当前批次的损失。要知道模型能否识别没见过的图片，需要第四篇的验证方法。</p>
 <p><strong>检验理解</strong>：如果明天任务变成判断图片里分别有没有 0 到 9，每张图允许出现多个数字，哪些地方要改？</p>
-<p>仍可输出 10 个分数。把整数类别换成 10 个独立的 0/1 标签，训练改用 BCEWithLogitsLoss，推理将各分数经 Sigmoid 后分别判断。若还要求指出每个数字的位置，光改损失就不够了，模型还得输出空间信息。这正是下一篇要讨论的结构问题。</p><footer><a href="#read-00-02">← 核心技术演进关系</a><a href="#read-01-08">网络结构与信息传递 →</a></footer></article>
-<article id="read-01-08" hidden><a href="#m01">← 01 深度学习基础</a><h1>网络结构与信息传递</h1><div class="contents"><a href="#read-01-08-layers">先读懂网络结构图</a><a href="#read-01-08-cnn">空间上的连接：卷积怎样利用局部结构</a><a href="#read-01-08-rnn">时间上的连接：循环状态能记住多久</a><a href="#read-01-08-init">深度方向的困难：梯度与初始化</a><a href="#read-01-09">残差和归一化分别控制什么</a></div>
+<p>仍可输出 10 个分数。把整数类别换成 10 个独立的 0/1 标签，训练改用 BCEWithLogitsLoss，推理将各分数经 Sigmoid 后分别判断。若还要求指出每个数字的位置，光改损失就不够了，模型还得输出空间信息。这正是下一篇要讨论的结构问题。</p><footer><a href="#read-00-02">← 核心技术演进关系</a><a href="#read-01-08">网络结构与信息传递 →</a></footer></div></article>
+<article id="read-01-08" hidden><aside class="toc" aria-label="本篇目录"><a class="back-link" href="#m01">← 01 深度学习基础</a><a class="toc-h1" href="#read-01-08">网络结构与信息传递</a><div class="toc-title">本篇目录</div><div class="toc-list"><a href="#read-01-08-layers"><i>01</i><span>先读懂网络结构图</span></a><a href="#read-01-08-cnn"><i>02</i><span>空间上的连接：卷积怎样利用局部结构</span></a><a href="#read-01-08-rnn"><i>03</i><span>时间上的连接：循环状态能记住多久</span></a><a href="#read-01-08-init"><i>04</i><span>深度方向的困难：梯度与初始化</span></a><a href="#read-01-09"><i>05</i><span>残差和归一化分别控制什么</span></a></div></aside><div class="abody"><div class="mobile-back"><a class="back-link" href="#m01">← 01 深度学习基础</a></div><h1>网络结构与信息传递</h1><div class="contents"><a href="#read-01-08-layers">先读懂网络结构图</a><a href="#read-01-08-cnn">空间上的连接：卷积怎样利用局部结构</a><a href="#read-01-08-rnn">时间上的连接：循环状态能记住多久</a><a href="#read-01-08-init">深度方向的困难：梯度与初始化</a><a href="#read-01-09">残差和归一化分别控制什么</a></div>
 <p><strong>设计网络时有两个方向要同时考虑。</strong> 横向看，一个位置能读取哪些其他位置？纵向看，经过几十层以后，输入的差异和反向的梯度还能保留多少？</p>
 <p>上一篇把 28×28 的图像展平成 784 个数。展平仍能保留所有像素值，但全连接层没有规定相邻像素应该一起处理。一个笔画从左上角移到右下角，就会落到另一组权重上。怎样让同一组权重在整幅图上寻找笔画？</p>
 <h2 id="read-01-08-layers">先读懂网络结构图</h2>
@@ -1354,8 +1375,8 @@ hₜ = oₜ ⊙ tanh(cₜ)
 <h3>Pre-Norm 与 Post-Norm</h3>
 <p>Pre-Norm 写成 <code>x + F(Norm(x))</code>，直接路径保留恒等项，常在整个堆叠末尾再做一次归一化。Post-Norm 写成 <code>Norm(x + F(x))</code>，两条路径的梯度都要经过归一化导数。前者通常更容易训练深层网络，主路幅度仍可能随深度增长。选择 LN 或 RMSNorm 与选择放置位置是两个独立决定。</p>
 <p>把这两个方向合起来看，卷积、循环和注意力决定信息的来源，残差和归一化决定它怎样穿过深度。下一篇用翻译任务把这些选择串起来。编码器需要同时读完整个原句，解码器只能看已生成的译文。两个序列怎样交换信息，又怎样避免提前看到答案？</p>
-<p><strong>检验理解</strong>：为什么把图像边长翻倍后，同一个卷积层仍能运行，直接接在展平像素后的全连接层却需要改动？卷积核只依赖局部窗口和通道数，可以在更多位置重复使用。展平后的输入宽度变为四倍，原权重矩阵的第一维已经不匹配。用全局池化后接分类头，分类头只依赖通道数。</p><footer><a href="#read-01-01">← 神经网络如何学习</a><a href="#read-01-02">Transformer 的完整计算过程 →</a></footer></article>
-<article id="read-01-02" hidden><a href="#m01">← 01 深度学习基础</a><h1>Transformer 的完整计算过程</h1><div class="contents"><a href="#read-01-02-block">先看全图：编码器读原文，解码器写译文</a><a href="#read-01-02-input">输入表示：从词元编号到上下文向量</a><a href="#read-01-10">注意力：从 Q、K、V 手算一行输出</a><a href="#read-01-02-mask">三种注意力与三种掩码</a><a href="#read-01-11">位置编码：顺序在计算的哪一步进入</a><a href="#read-01-02-ffn">前馈网络与残差：一层如何完成计算</a><a href="#read-01-02-family">从原始 Transformer 到 BERT、GPT 和 T5</a><a href="#read-01-02-target">训练、生成与 KV Cache</a><a href="#read-01-02-review">学完后，试着独立读一层网络</a></div>
+<p><strong>检验理解</strong>：为什么把图像边长翻倍后，同一个卷积层仍能运行，直接接在展平像素后的全连接层却需要改动？卷积核只依赖局部窗口和通道数，可以在更多位置重复使用。展平后的输入宽度变为四倍，原权重矩阵的第一维已经不匹配。用全局池化后接分类头，分类头只依赖通道数。</p><footer><a href="#read-01-01">← 神经网络如何学习</a><a href="#read-01-02">Transformer 的完整计算过程 →</a></footer></div></article>
+<article id="read-01-02" hidden><aside class="toc" aria-label="本篇目录"><a class="back-link" href="#m01">← 01 深度学习基础</a><a class="toc-h1" href="#read-01-02">Transformer 的完整计算过程</a><div class="toc-title">本篇目录</div><div class="toc-list"><a href="#read-01-02-block"><i>01</i><span>先看全图：编码器读原文，解码器写译文</span></a><a href="#read-01-02-input"><i>02</i><span>输入表示：从词元编号到上下文向量</span></a><a href="#read-01-10"><i>03</i><span>注意力：从 Q、K、V 手算一行输出</span></a><a href="#read-01-02-mask"><i>04</i><span>三种注意力与三种掩码</span></a><a href="#read-01-11"><i>05</i><span>位置编码：顺序在计算的哪一步进入</span></a><a href="#read-01-02-ffn"><i>06</i><span>前馈网络与残差：一层如何完成计算</span></a><a href="#read-01-02-family"><i>07</i><span>从原始 Transformer 到 BERT、GPT 和 T5</span></a><a href="#read-01-02-target"><i>08</i><span>训练、生成与 KV Cache</span></a><a href="#read-01-02-review"><i>09</i><span>学完后，试着独立读一层网络</span></a></div></aside><div class="abody"><div class="mobile-back"><a class="back-link" href="#m01">← 01 深度学习基础</a></div><h1>Transformer 的完整计算过程</h1><div class="contents"><a href="#read-01-02-block">先看全图：编码器读原文，解码器写译文</a><a href="#read-01-02-input">输入表示：从词元编号到上下文向量</a><a href="#read-01-10">注意力：从 Q、K、V 手算一行输出</a><a href="#read-01-02-mask">三种注意力与三种掩码</a><a href="#read-01-11">位置编码：顺序在计算的哪一步进入</a><a href="#read-01-02-ffn">前馈网络与残差：一层如何完成计算</a><a href="#read-01-02-family">从原始 Transformer 到 BERT、GPT 和 T5</a><a href="#read-01-02-target">训练、生成与 KV Cache</a><a href="#read-01-02-review">学完后，试着独立读一层网络</a></div>
 <p>把“我爱猫”翻译成 “I love cats”。当模型已经写出 “I love”，它既要知道<strong>目标句写到了哪里</strong>，又要知道<strong>原句里还有什么需要表达</strong>。原始 Transformer 在解码器里安排了两次不同的注意力计算，分别回答这两个问题。</p>
 <p>读完本篇，你应该能画出原始 Transformer，指出每次注意力的 Q、K、V 来自哪里，并解释为什么 BERT 能利用后文，GPT 训练时能并行、生成时却要逐词进行。</p>
 <h2 id="read-01-02-block">先看全图：编码器读原文，解码器写译文</h2>
@@ -1693,8 +1714,8 @@ y = h + (SiLU(vWg) ⊙ vWu) Wd
 </tr>
 </tbody>
 </table>
-<p>读新的 Transformer 变体时，先找出每个子层的输入、可见范围和输出形状，再追踪训练目标与推理时可以复用的状态。这样就能分辨它改动的是模型学到的信息，还是计算这些信息的方式。</p><footer><a href="#read-01-08">← 网络结构与信息传递</a><a href="#read-01-03">训练优化与泛化诊断 →</a></footer></article>
-<article id="read-01-03" hidden><a href="#m01">← 01 深度学习基础</a><h1>训练优化与泛化诊断</h1><div class="contents"><a href="#read-01-03-data">训练前先设计验证方式</a><a href="#read-01-13">先确定一次更新代表多少数据</a><a href="#read-01-12">优化器如何决定方向与步长</a><a href="#read-01-03-general">训练损失与验证损失为什么分开</a><a href="#read-01-03-eval">怎样从指标定位训练问题</a><a href="#read-01-03-review">全章回顾：换一个任务，哪些部分需要改变</a></div>
+<p>读新的 Transformer 变体时，先找出每个子层的输入、可见范围和输出形状，再追踪训练目标与推理时可以复用的状态。这样就能分辨它改动的是模型学到的信息，还是计算这些信息的方式。</p><footer><a href="#read-01-08">← 网络结构与信息传递</a><a href="#read-01-03">训练优化与泛化诊断 →</a></footer></div></article>
+<article id="read-01-03" hidden><aside class="toc" aria-label="本篇目录"><a class="back-link" href="#m01">← 01 深度学习基础</a><a class="toc-h1" href="#read-01-03">训练优化与泛化诊断</a><div class="toc-title">本篇目录</div><div class="toc-list"><a href="#read-01-03-data"><i>01</i><span>训练前先设计验证方式</span></a><a href="#read-01-13"><i>02</i><span>先确定一次更新代表多少数据</span></a><a href="#read-01-12"><i>03</i><span>优化器如何决定方向与步长</span></a><a href="#read-01-03-general"><i>04</i><span>训练损失与验证损失为什么分开</span></a><a href="#read-01-03-eval"><i>05</i><span>怎样从指标定位训练问题</span></a><a href="#read-01-03-review"><i>06</i><span>全章回顾：换一个任务，哪些部分需要改变</span></a></div></aside><div class="abody"><div class="mobile-back"><a class="back-link" href="#m01">← 01 深度学习基础</a></div><h1>训练优化与泛化诊断</h1><div class="contents"><a href="#read-01-03-data">训练前先设计验证方式</a><a href="#read-01-13">先确定一次更新代表多少数据</a><a href="#read-01-12">优化器如何决定方向与步长</a><a href="#read-01-03-general">训练损失与验证损失为什么分开</a><a href="#read-01-03-eval">怎样从指标定位训练问题</a><a href="#read-01-03-review">全章回顾：换一个任务，哪些部分需要改变</a></div>
 <p><strong>一条训练曲线背后有三个决定。</strong> 哪些样本共同贡献一次梯度，优化器如何把它转换成参数变化，验证指标能否反映真正关心的效果。沿着一次更新的顺序看，才能分清变化来自哪里。</p>
 <pre><code class="language-text">微批次前向 → 按有效标签计算损失 → 反传和累积
           → 还原梯度尺度 → 裁剪 → 优化器更新
@@ -1864,8 +1885,8 @@ v̂ₜ = vₜ / (1−β₂ᵗ)
 </tr>
 </tbody>
 </table>
-<p>读一个新模型时，先标出输入、信息流、输出和监督信号，再判断论文改动的是哪一环。能说清一处改动怎样影响下一环，就能开始独立读懂网络结构图。</p><footer><a href="#read-01-02">← Transformer 的完整计算过程</a><a href="#read-02-01">图像分类 →</a></footer></article>
-<article id="read-02-01" hidden><a href="#m02">← 02 计算机视觉</a><h1>图像分类</h1><div class="contents"><a href="#read-02-01-task">从一张图片到一个类别</a><a href="#read-02-01-data">常用数据集分别考什么</a><a href="#read-02-01-family">四个模型之间有什么关系</a><a href="#read-02-01-resnet">ResNet：深度增加为什么反而更难学</a><a href="#read-02-01-vit">ViT：让任意两个图块直接交换信息</a><a href="#read-02-01-convnext">ConvNeXt：保留卷积，重新设计残差块</a><a href="#read-02-01-dino">DINOv3：没有人工类别标签，特征怎样学出来</a><a href="#read-02-01-eval">怎样判断模型的分类能力</a></div>
+<p>读一个新模型时，先标出输入、信息流、输出和监督信号，再判断论文改动的是哪一环。能说清一处改动怎样影响下一环，就能开始独立读懂网络结构图。</p><footer><a href="#read-01-02">← Transformer 的完整计算过程</a><a href="#read-02-01">图像分类 →</a></footer></div></article>
+<article id="read-02-01" hidden><aside class="toc" aria-label="本篇目录"><a class="back-link" href="#m02">← 02 计算机视觉</a><a class="toc-h1" href="#read-02-01">图像分类</a><div class="toc-title">本篇目录</div><div class="toc-list"><a href="#read-02-01-task"><i>01</i><span>从一张图片到一个类别</span></a><a href="#read-02-01-data"><i>02</i><span>常用数据集分别考什么</span></a><a href="#read-02-01-family"><i>03</i><span>四个模型之间有什么关系</span></a><a href="#read-02-01-resnet"><i>04</i><span>ResNet：深度增加为什么反而更难学</span></a><a href="#read-02-01-vit"><i>05</i><span>ViT：让任意两个图块直接交换信息</span></a><a href="#read-02-01-convnext"><i>06</i><span>ConvNeXt：保留卷积，重新设计残差块</span></a><a href="#read-02-01-dino"><i>07</i><span>DINOv3：没有人工类别标签，特征怎样学出来</span></a><a href="#read-02-01-eval"><i>08</i><span>怎样判断模型的分类能力</span></a></div></aside><div class="abody"><div class="mobile-back"><a class="back-link" href="#m02">← 02 计算机视觉</a></div><h1>图像分类</h1><div class="contents"><a href="#read-02-01-task">从一张图片到一个类别</a><a href="#read-02-01-data">常用数据集分别考什么</a><a href="#read-02-01-family">四个模型之间有什么关系</a><a href="#read-02-01-resnet">ResNet：深度增加为什么反而更难学</a><a href="#read-02-01-vit">ViT：让任意两个图块直接交换信息</a><a href="#read-02-01-convnext">ConvNeXt：保留卷积，重新设计残差块</a><a href="#read-02-01-dino">DINOv3：没有人工类别标签，特征怎样学出来</a><a href="#read-02-01-eval">怎样判断模型的分类能力</a></div>
 <p>一张鸟的照片，在 ImageNet 上可能要判断它是哪类动物，在 CUB 上要辨认鸟种，在 Places365 上却要判断它身处森林还是湿地。<strong>同一张图，标签定义不同，模型需要保留的证据也不同。</strong> 先理解数据集要求模型区分什么，再看网络怎样提取证据。</p>
 <h2 id="read-02-01-task">从一张图片到一个类别</h2>
 <p>单标签分类给整张图片指定一个类别。以 1000 类任务为例，模型通常分成三部分。</p>
@@ -2021,150 +2042,150 @@ v̂ₜ = vₜ / (1−β₂ᵗ)
 </tbody>
 </table>
 <p>假设一个模型先在 ImageNet-21K 上预训练，再以 384 分辨率微调；另一个模型只用 ImageNet-1K，以 224 分辨率从头训练。即使前者 Top-1 更高，也无法据此判断它的网络结构更好。比较架构要尽量固定数据、训练预算和分辨率。比较预训练方法则应尽量固定骨干、下游数据和微调方式。</p>
-<p><strong>读完应能解释</strong>：为什么“DINOv3 和 ViT 哪个强”缺少条件？因为一个分类器完全可以同时使用 ViT 架构、DINOv3 预训练权重和 CUB 的 200 类分类头。把这三个选择写清楚，才知道实验究竟改变了哪一项。</p><footer><a href="#read-01-03">← 训练优化与泛化诊断</a><a href="#read-02-02">图像检索与重识别 →</a></footer></article>
-<article id="read-02-02" hidden><a href="#m02">← 02 计算机视觉</a><h1>图像检索与重识别</h1>
+<p><strong>读完应能解释</strong>：为什么“DINOv3 和 ViT 哪个强”缺少条件？因为一个分类器完全可以同时使用 ViT 架构、DINOv3 预训练权重和 CUB 的 200 类分类头。把这三个选择写清楚，才知道实验究竟改变了哪一项。</p><footer><a href="#read-01-03">← 训练优化与泛化诊断</a><a href="#read-02-02">图像检索与重识别 →</a></footer></div></article>
+<article id="read-02-02" hidden><aside class="toc" aria-label="本篇目录"><a class="back-link" href="#m02">← 02 计算机视觉</a><a class="toc-h1" href="#read-02-02">图像检索与重识别</a><div class="toc-title">本篇目录</div><div class="toc-list"><a href="#read-02-02-s01"><i>01</i><span>FaceNet · 直接优化样本间距</span></a><a href="#read-02-02-s02"><i>02</i><span>ArcFace · 把类别边界变成角度间隔</span></a><a href="#read-02-02-s03"><i>03</i><span>OSNet · 同时看局部纹理和全身轮廓</span></a><a href="#read-02-02-s04"><i>04</i><span>TransReID · 缓解跨摄像头差异</span></a><a href="#read-02-02-s05"><i>05</i><span>如何看评测</span></a></div></aside><div class="abody"><div class="mobile-back"><a class="back-link" href="#m02">← 02 计算机视觉</a></div><h1>图像检索与重识别</h1><div class="contents"><a href="#read-02-02-s01">FaceNet · 直接优化样本间距</a><a href="#read-02-02-s02">ArcFace · 把类别边界变成角度间隔</a><a href="#read-02-02-s03">OSNet · 同时看局部纹理和全身轮廓</a><a href="#read-02-02-s04">TransReID · 缓解跨摄像头差异</a><a href="#read-02-02-s05">如何看评测</a></div>
 <p>检索将图片映射成可比较的向量。向量归一化后，平方欧氏距离等于 <code>2 − 2cosθ</code>，按距离从小到大和按余弦相似度从大到小排序等价。</p>
-<h2>FaceNet · 直接优化样本间距</h2>
+<h2 id="read-02-02-s01">FaceNet · 直接优化样本间距</h2>
 <p>给定锚点 a、同一人的 p 和不同人的 n，三元组损失为 <code>max(0, d(a,p) − d(a,n) + m)</code>，d 为平方距离。负样本太容易时损失为零，选择接近决策边界的负样本直接影响训练效率。</p>
-<h2>ArcFace · 把类别边界变成角度间隔</h2>
+<h2 id="read-02-02-s02">ArcFace · 把类别边界变成角度间隔</h2>
 <p>归一化特征和分类权重，将真实类别的分数从 s·cosθ 换为 s·cos(θ+m)。模型要更靠近自己的类别方向才能取得同样置信度。部署时去掉分类头，仍可比对训练时没见过的身份。</p>
-<h2>OSNet · 同时看局部纹理和全身轮廓</h2>
+<h2 id="read-02-02-s03">OSNet · 同时看局部纹理和全身轮廓</h2>
 <p>多条卷积分支覆盖不同感受野，再用输入相关的通道权重融合。行人跨镜头时，衣服纹理和整体轮廓的可靠性随遮挡变化，固定尺度很难兼顾两者。</p>
-<h2>TransReID · 缓解跨摄像头差异</h2>
+<h2 id="read-02-02-s04">TransReID · 缓解跨摄像头差异</h2>
 <p>在图块表示里加入相机或视角信息，并对图块重排、分组，训练局部特征。这样即使全局轮廓相似，模型也能利用分散的细节。论文在行人和车辆重识别基准上都报告了当时领先的结果。</p>
-<h2>如何看评测</h2>
-<p>人脸验证看固定误接受率下的真接受率。行人检索看 Rank-1 和 mAP，前者只关心首位是否正确，后者还惩罚其余正确结果排得太靠后。跨库比较要核对查询集、图库和重排序设置。</p><footer><a href="#read-02-01">← 图像分类</a><a href="#read-02-03">目标检测 →</a></footer></article>
-<article id="read-02-03" hidden><a href="#m02">← 02 计算机视觉</a><h1>目标检测</h1>
+<h2 id="read-02-02-s05">如何看评测</h2>
+<p>人脸验证看固定误接受率下的真接受率。行人检索看 Rank-1 和 mAP，前者只关心首位是否正确，后者还惩罚其余正确结果排得太靠后。跨库比较要核对查询集、图库和重排序设置。</p><footer><a href="#read-02-01">← 图像分类</a><a href="#read-02-03">目标检测 →</a></footer></div></article>
+<article id="read-02-03" hidden><aside class="toc" aria-label="本篇目录"><a class="back-link" href="#m02">← 02 计算机视觉</a><a class="toc-h1" href="#read-02-03">目标检测</a><div class="toc-title">本篇目录</div><div class="toc-list"><a href="#read-02-03-s01"><i>01</i><span>YOLO v1 · 网格负责预测</span></a><a href="#read-02-03-s02"><i>02</i><span>DETR · 把检测写成集合预测</span></a><a href="#read-02-03-s03"><i>03</i><span>DINO · 给查询更好的起点</span></a><a href="#read-02-03-s04"><i>04</i><span>Grounding DINO · 把固定类别换成文字条件</span></a><a href="#read-02-03-s05"><i>05</i><span>如何看评测</span></a></div></aside><div class="abody"><div class="mobile-back"><a class="back-link" href="#m02">← 02 计算机视觉</a></div><h1>目标检测</h1><div class="contents"><a href="#read-02-03-s01">YOLO v1 · 网格负责预测</a><a href="#read-02-03-s02">DETR · 把检测写成集合预测</a><a href="#read-02-03-s03">DINO · 给查询更好的起点</a><a href="#read-02-03-s04">Grounding DINO · 把固定类别换成文字条件</a><a href="#read-02-03-s05">如何看评测</a></div>
 <p>检测要同时回答类别和位置。四个模型的分水岭是：同一个目标产生多个候选框时，由谁决定哪个框负责它？</p>
-<h2>YOLO v1 · 网格负责预测</h2>
+<h2 id="read-02-03-s01">YOLO v1 · 网格负责预测</h2>
 <p>目标中心落入哪个网格，就由该单元负责预测。一次前向给出框、置信度和类别概率，推理时通过非极大值抑制（NMS）去掉重复框。原版同一单元共享类别分布，密集小物体尤其容易冲突。后续 YOLO 版本已改变分配方式。</p>
-<h2>DETR · 把检测写成集合预测</h2>
+<h2 id="read-02-03-s02">DETR · 把检测写成集合预测</h2>
 <p>固定数量的查询并行预测。训练时用分类代价、框的 L1 距离和广义 IoU 做匈牙利匹配，每个标注只配一个查询，其余学习“无目标”。一对一监督抑制重复框，原版收敛慢，小目标表现也受限。</p>
-<h2>DINO · 给查询更好的起点</h2>
+<h2 id="read-02-03-s03">DINO · 给查询更好的起点</h2>
 <p>从编码器高分位置初始化参考框，再给真实框和标签加噪。近处扰动学习还原目标，偏离过大的扰动学习拒绝。去噪分支有已知对应关系，训练早期不必完全依赖反复变化的匹配结果。</p>
-<h2>Grounding DINO · 把固定类别换成文字条件</h2>
+<h2 id="read-02-03-s04">Grounding DINO · 把固定类别换成文字条件</h2>
 <p>图像与文本先交换特征，随后根据文本相关性挑选候选区域，解码器输出边界框及其与词元的对应分数。改写提示词会改变召回率，短语定位还要求区分同类目标。</p>
-<h2>如何看评测</h2>
-<p>DINO 使用 Swin-L 骨干并在 Objects365 预训练后，在 COCO val2017 达到 63.2 AP。COCO AP 对 0.50 到 0.95 的多个 IoU 阈值取平均。开放词汇检测还要说明测试类别是否出现在训练标注里。</p><footer><a href="#read-02-02">← 图像检索与重识别</a><a href="#read-02-04">图像分割 →</a></footer></article>
-<article id="read-02-04" hidden><a href="#m02">← 02 计算机视觉</a><h1>图像分割</h1>
+<h2 id="read-02-03-s05">如何看评测</h2>
+<p>DINO 使用 Swin-L 骨干并在 Objects365 预训练后，在 COCO val2017 达到 63.2 AP。COCO AP 对 0.50 到 0.95 的多个 IoU 阈值取平均。开放词汇检测还要说明测试类别是否出现在训练标注里。</p><footer><a href="#read-02-02">← 图像检索与重识别</a><a href="#read-02-04">图像分割 →</a></footer></div></article>
+<article id="read-02-04" hidden><aside class="toc" aria-label="本篇目录"><a class="back-link" href="#m02">← 02 计算机视觉</a><a class="toc-h1" href="#read-02-04">图像分割</a><div class="toc-title">本篇目录</div><div class="toc-list"><a href="#read-02-04-s01"><i>01</i><span>U-Net · 用浅层特征找回边界</span></a><a href="#read-02-04-s02"><i>02</i><span>Mask2Former · 一个查询预测一个区域</span></a><a href="#read-02-04-s03"><i>03</i><span>SAM 2 · 让提示跨帧传播</span></a><a href="#read-02-04-s04"><i>04</i><span>SAM 3 · 由概念找出所有匹配实例</span></a><a href="#read-02-04-s05"><i>05</i><span>如何看评测</span></a></div></aside><div class="abody"><div class="mobile-back"><a class="back-link" href="#m02">← 02 计算机视觉</a></div><h1>图像分割</h1><div class="contents"><a href="#read-02-04-s01">U-Net · 用浅层特征找回边界</a><a href="#read-02-04-s02">Mask2Former · 一个查询预测一个区域</a><a href="#read-02-04-s03">SAM 2 · 让提示跨帧传播</a><a href="#read-02-04-s04">SAM 3 · 由概念找出所有匹配实例</a><a href="#read-02-04-s05">如何看评测</a></div>
 <p>语义分割给像素分类，实例分割还要分开同类个体，全景分割再把道路、天空等背景区域纳入结果。提示分割则由用户指定目标。</p>
-<h2>U-Net · 用浅层特征找回边界</h2>
+<h2 id="read-02-04-s01">U-Net · 用浅层特征找回边界</h2>
 <p>编码器下采样扩大感受野，解码器逐级上采样。每一级都拼接对应分辨率的编码器特征，让深层语义决定分什么、浅层纹理帮助定位边界。相邻同类个体仍可能连成一片。</p>
-<h2>Mask2Former · 一个查询预测一个区域</h2>
+<h2 id="read-02-04-s02">Mask2Former · 一个查询预测一个区域</h2>
 <p>每个查询输出类别分数和掩码向量，后者与逐像素特征点积生成掩码。下一层交叉注意力只读取当前掩码覆盖的区域，减少无关背景干扰。改变输出合并方式，可以支持语义、实例和全景分割。</p>
-<h2>SAM 2 · 让提示跨帧传播</h2>
+<h2 id="read-02-04-s03">SAM 2 · 让提示跨帧传播</h2>
 <p>对一帧给出点或框，掩码解码器生成目标区域，记忆模块保存与目标相关的历史特征。后续帧读取记忆来延续目标身份。遮挡后若掩码漂移，补充提示就能更新记忆。</p>
-<h2>SAM 3 · 由概念找出所有匹配实例</h2>
+<h2 id="read-02-04-s04">SAM 3 · 由概念找出所有匹配实例</h2>
 <p>文字短语或示例图指定概念，检测器定位所有匹配实例，跟踪器维持视频中的身份。独立的存在性判断帮助模型在画面里没有该概念时拒绝输出，避免强行选一个最像的区域。</p>
-<h2>如何看评测</h2>
-<p>Mask2Former 原论文在 COCO 报告全景分割 57.8 PQ、实例分割 50.1 AP，在 ADE20K 报告语义分割 57.7 mIoU。三项分别衡量区域匹配与质量、实例排序、逐类像素重叠，不能直接比较大小。</p><footer><a href="#read-02-03">← 目标检测</a><a href="#read-02-05">OCR 文字检测 →</a></footer></article>
-<article id="read-02-05" hidden><a href="#m02">← 02 计算机视觉</a><h1>OCR 文字检测</h1>
+<h2 id="read-02-04-s05">如何看评测</h2>
+<p>Mask2Former 原论文在 COCO 报告全景分割 57.8 PQ、实例分割 50.1 AP，在 ADE20K 报告语义分割 57.7 mIoU。三项分别衡量区域匹配与质量、实例排序、逐类像素重叠，不能直接比较大小。</p><footer><a href="#read-02-03">← 目标检测</a><a href="#read-02-05">OCR 文字检测 →</a></footer></div></article>
+<article id="read-02-05" hidden><aside class="toc" aria-label="本篇目录"><a class="back-link" href="#m02">← 02 计算机视觉</a><a class="toc-h1" href="#read-02-05">OCR 文字检测</a><div class="toc-title">本篇目录</div><div class="toc-list"><a href="#read-02-05-s01"><i>01</i><span>EAST · 直接回归几何形状</span></a><a href="#read-02-05-s02"><i>02</i><span>DBNet · 把二值化放进训练</span></a><a href="#read-02-05-s03"><i>03</i><span>PAN · 先找到核心，再归并像素</span></a><a href="#read-02-05-s04"><i>04</i><span>DPText-DETR · 直接预测轮廓点</span></a><a href="#read-02-05-s05"><i>05</i><span>如何看评测</span></a></div></aside><div class="abody"><div class="mobile-back"><a class="back-link" href="#m02">← 02 计算机视觉</a></div><h1>OCR 文字检测</h1><div class="contents"><a href="#read-02-05-s01">EAST · 直接回归几何形状</a><a href="#read-02-05-s02">DBNet · 把二值化放进训练</a><a href="#read-02-05-s03">PAN · 先找到核心，再归并像素</a><a href="#read-02-05-s04">DPText-DETR · 直接预测轮廓点</a><a href="#read-02-05-s05">如何看评测</a></div>
 <p>文字检测只输出文字区域。长文本容易被切断，相邻文本容易粘连，弯曲文本又难用矩形包住。模型的主要差异在于怎样表示边界。</p>
-<h2>EAST · 直接回归几何形状</h2>
+<h2 id="read-02-05-s01">EAST · 直接回归几何形状</h2>
 <p>融合多尺度特征，每个文本位置预测置信度和旋转矩形或四边形，再合并重叠结果。四边形能处理透视倾斜，遇到弧形长行会包入大量背景。</p>
-<h2>DBNet · 把二值化放进训练</h2>
+<h2 id="read-02-05-s02">DBNet · 把二值化放进训练</h2>
 <p>网络同时预测文字概率 P 和局部阈值 T，用 <code>sigmoid(k(P−T))</code> 近似硬阈值。边界附近也能传回梯度。训练目标向内收缩以分隔相邻文本，推理可只保留概率图，提取轮廓后再向外扩张。扩张过大会重新粘连。</p>
-<h2>PAN · 先找到核心，再归并像素</h2>
+<h2 id="read-02-05-s03">PAN · 先找到核心，再归并像素</h2>
 <p>模型预测文本区域、较小的文本核心和像素特征。不同核心标记不同实例，外围像素依据特征相似度向核心聚合。只要两个核心分得开，外缘相接也有机会分成两行。</p>
-<h2>DPText-DETR · 直接预测轮廓点</h2>
+<h2 id="read-02-05-s04">DPText-DETR · 直接预测轮廓点</h2>
 <p>沿候选框初始化点查询，逐层更新到真实边界。轮廓标注按空间位置组织，减少对阅读方向的依赖。倒置文字即使暂时无法读出，仍可定位。论文在任意形状文本检测上报告了领先结果。</p>
-<h2>如何看评测</h2>
-<p>PAN 原论文在弯曲文本集 CTW1500 报告 79.9% F1。检测 F1 同时受漏检和误检影响，比较前应统一多边形匹配规则和标注粒度。四边形可做透视矫正，弯曲文本通常需要沿上下边界分段展开。</p><footer><a href="#read-02-04">← 图像分割</a><a href="#read-02-06">OCR 文字识别 →</a></footer></article>
-<article id="read-02-06" hidden><a href="#m02">← 02 计算机视觉</a><h1>OCR 文字识别</h1>
+<h2 id="read-02-05-s05">如何看评测</h2>
+<p>PAN 原论文在弯曲文本集 CTW1500 报告 79.9% F1。检测 F1 同时受漏检和误检影响，比较前应统一多边形匹配规则和标注粒度。四边形可做透视矫正，弯曲文本通常需要沿上下边界分段展开。</p><footer><a href="#read-02-04">← 图像分割</a><a href="#read-02-06">OCR 文字识别 →</a></footer></div></article>
+<article id="read-02-06" hidden><aside class="toc" aria-label="本篇目录"><a class="back-link" href="#m02">← 02 计算机视觉</a><a class="toc-h1" href="#read-02-06">OCR 文字识别</a><div class="toc-title">本篇目录</div><div class="toc-list"><a href="#read-02-06-s01"><i>01</i><span>CRNN · 让 CTC 对齐图像与字符</span></a><a href="#read-02-06-s02"><i>02</i><span>SVTR · 在二维图块上建模</span></a><a href="#read-02-06-s03"><i>03</i><span>PARSeq · 改变字符预测顺序</span></a><a href="#read-02-06-s04"><i>04</i><span>SVTRv2 · 改善 CTC 的输入表示</span></a><a href="#read-02-06-s05"><i>05</i><span>如何看评测</span></a></div></aside><div class="abody"><div class="mobile-back"><a class="back-link" href="#m02">← 02 计算机视觉</a></div><h1>OCR 文字识别</h1><div class="contents"><a href="#read-02-06-s01">CRNN · 让 CTC 对齐图像与字符</a><a href="#read-02-06-s02">SVTR · 在二维图块上建模</a><a href="#read-02-06-s03">PARSeq · 改变字符预测顺序</a><a href="#read-02-06-s04">SVTRv2 · 改善 CTC 的输入表示</a><a href="#read-02-06-s05">如何看评测</a></div>
 <p>识别器输入一块文字图像，输出有序字符串。核心难点是训练集通常只有整行转写，没有每个字符在图中的位置。</p>
-<h2>CRNN · 让 CTC 对齐图像与字符</h2>
+<h2 id="read-02-06-s01">CRNN · 让 CTC 对齐图像与字符</h2>
 <p>卷积提取特征，按宽度展开成序列，双向 LSTM 编码上下文。CTC 对所有能还原目标串的路径求概率和。解码时先合并连续重复，再删除空白符，所以 A A 变成 A，而 A 空白 A 保留为 AA。过度压缩宽度会让长串缺少可行路径。</p>
-<h2>SVTR · 在二维图块上建模</h2>
+<h2 id="read-02-06-s02">SVTR · 在二维图块上建模</h2>
 <p>局部混合提取笔画与字形，全局混合建立跨字符关系。逐步压缩高度并保留横向次序，最后用并行分类头读取字符。上下文在视觉编码器内形成，省去循环网络的逐步计算。</p>
-<h2>PARSeq · 改变字符预测顺序</h2>
+<h2 id="read-02-06-s03">PARSeq · 改变字符预测顺序</h2>
 <p>训练时用不同排列生成注意力掩码，让同一解码器学习利用左侧、右侧或双侧上下文。推理可从左到右生成，也可并行预测后再修正。规则性强的自然词受益较大，随机编号要警惕语言先验改写原文。</p>
-<h2>SVTRv2 · 改善 CTC 的输入表示</h2>
+<h2 id="read-02-06-s04">SVTRv2 · 改善 CTC 的输入表示</h2>
 <p>按长宽比选择输入尺寸，重排二维特征以缓解弯曲、倾斜文字与一维序列的错位。训练时增加语义引导，推理时移除辅助模块，保留 CTC 的并行解码效率。</p>
-<h2>如何看评测</h2>
-<p>PARSeq 论文在常用英文场景文字基准上报告合成数据训练 91.9%、真实数据训练 96.0% 的准确率。中文长行、多语种和手写体应单独评测。字符错误率 CER =（替换数 + 删除数 + 插入数）/ 标注字符数，整行准确率则要求一个字都不错。</p><footer><a href="#read-02-05">← OCR 文字检测</a><a href="#read-02-07">OCR 端到端系统 →</a></footer></article>
-<article id="read-02-07" hidden><a href="#m02">← 02 计算机视觉</a><h1>OCR 端到端系统</h1>
+<h2 id="read-02-06-s05">如何看评测</h2>
+<p>PARSeq 论文在常用英文场景文字基准上报告合成数据训练 91.9%、真实数据训练 96.0% 的准确率。中文长行、多语种和手写体应单独评测。字符错误率 CER =（替换数 + 删除数 + 插入数）/ 标注字符数，整行准确率则要求一个字都不错。</p><footer><a href="#read-02-05">← OCR 文字检测</a><a href="#read-02-07">OCR 端到端系统 →</a></footer></div></article>
+<article id="read-02-07" hidden><aside class="toc" aria-label="本篇目录"><a class="back-link" href="#m02">← 02 计算机视觉</a><a class="toc-h1" href="#read-02-07">OCR 端到端系统</a><div class="toc-title">本篇目录</div><div class="toc-list"><a href="#read-02-07-s01"><i>01</i><span>ABCNet v2 · 在特征图上拉直弯曲文字</span></a><a href="#read-02-07-s02"><i>02</i><span>DeepSolo++ · 一组点同时负责定位与转写</span></a><a href="#read-02-07-s03"><i>03</i><span>PP-OCRv5 · 保留轻量两阶段流水线</span></a><a href="#read-02-07-s04"><i>04</i><span>PaddleOCR-VL-1.5 · 按区域类型选择输出格式</span></a><a href="#read-02-07-s05"><i>05</i><span>如何看评测</span></a></div></aside><div class="abody"><div class="mobile-back"><a class="back-link" href="#m02">← 02 计算机视觉</a></div><h1>OCR 端到端系统</h1><div class="contents"><a href="#read-02-07-s01">ABCNet v2 · 在特征图上拉直弯曲文字</a><a href="#read-02-07-s02">DeepSolo++ · 一组点同时负责定位与转写</a><a href="#read-02-07-s03">PP-OCRv5 · 保留轻量两阶段流水线</a><a href="#read-02-07-s04">PaddleOCR-VL-1.5 · 按区域类型选择输出格式</a><a href="#read-02-07-s05">如何看评测</a></div>
 <p>端到端评测从原图一直算到文字和位置。系统可以分阶段运行，也可以联合训练。关键在于检测和识别之间传递的是裁剪图像、共享特征，还是一组查询。</p>
-<h2>ABCNet v2 · 在特征图上拉直弯曲文字</h2>
+<h2 id="read-02-07-s01">ABCNet v2 · 在特征图上拉直弯曲文字</h2>
 <p>用两条三次贝塞尔曲线拟合上下边界，BezierAlign 沿曲线采样规则网格，送入识别头。识别器看到的是展开后的特征，边界估计偏移仍会造成笔画丢失。</p>
-<h2>DeepSolo++ · 一组点同时负责定位与转写</h2>
+<h2 id="read-02-07-s02">DeepSolo++ · 一组点同时负责定位与转写</h2>
 <p>每个文本实例用有序点查询描述。共享解码器更新各点的位置和语义，再并行预测中心线、边界、字符及文字系统。字符顺序与几何位置共享表示，减少独立裁剪造成的信息损失。</p>
-<h2>PP-OCRv5 · 保留轻量两阶段流水线</h2>
+<h2 id="read-02-07-s03">PP-OCRv5 · 保留轻量两阶段流水线</h2>
 <p>PaddleOCR 先定位文本，按区域裁剪和校正后批量识别。检测器与识别器可分别调优。PP-OCRv5 研究强调难例覆盖、标注准确性和数据多样性。论文中的 5M 参数指识别模型，整页成本还包括检测、预处理与所有文本行。</p>
-<h2>PaddleOCR-VL-1.5 · 按区域类型选择输出格式</h2>
+<h2 id="read-02-07-s04">PaddleOCR-VL-1.5 · 按区域类型选择输出格式</h2>
 <p>版面模型划分区域，视觉语言模型按任务生成文本、公式或表格结构。复杂页面可以保留结构，但生成式识别可能增删字符。对纯文本页，要把生成耗时与结构收益分开衡量。</p>
-<h2>如何看评测</h2>
-<p>判断误差来源时，对同一识别器分别输入标注框和预测框。前者 CER 已高，先查字形与字符集。前者好、后者差，查漏检、裁剪和方向。场景文字联合 F1 要求位置和转写同时正确。测速要固定每页像素、行数、批量和硬件，报告整页延迟。</p><footer><a href="#read-02-06">← OCR 文字识别</a><a href="#read-02-08">OCR 文档解析 →</a></footer></article>
-<article id="read-02-08" hidden><a href="#m02">← 02 计算机视觉</a><h1>OCR 文档解析</h1>
+<h2 id="read-02-07-s05">如何看评测</h2>
+<p>判断误差来源时，对同一识别器分别输入标注框和预测框。前者 CER 已高，先查字形与字符集。前者好、后者差，查漏检、裁剪和方向。场景文字联合 F1 要求位置和转写同时正确。测速要固定每页像素、行数、批量和硬件，报告整页延迟。</p><footer><a href="#read-02-06">← OCR 文字识别</a><a href="#read-02-08">OCR 文档解析 →</a></footer></div></article>
+<article id="read-02-08" hidden><aside class="toc" aria-label="本篇目录"><a class="back-link" href="#m02">← 02 计算机视觉</a><a class="toc-h1" href="#read-02-08">OCR 文档解析</a><div class="toc-title">本篇目录</div><div class="toc-list"><a href="#read-02-08-s01"><i>01</i><span>Donut · 把页面映射成结构化序列</span></a><a href="#read-02-08-s02"><i>02</i><span>Docling · 保留 PDF 原生信息</span></a><a href="#read-02-08-s03"><i>03</i><span>MinerU2.5 · 低分辨率看布局，高分辨率读细节</span></a><a href="#read-02-08-s04"><i>04</i><span>PaddleOCR-VL-1.5 · 针对真实拍摄条件优化</span></a><a href="#read-02-08-s05"><i>05</i><span>如何看评测</span></a></div></aside><div class="abody"><div class="mobile-back"><a class="back-link" href="#m02">← 02 计算机视觉</a></div><h1>OCR 文档解析</h1><div class="contents"><a href="#read-02-08-s01">Donut · 把页面映射成结构化序列</a><a href="#read-02-08-s02">Docling · 保留 PDF 原生信息</a><a href="#read-02-08-s03">MinerU2.5 · 低分辨率看布局，高分辨率读细节</a><a href="#read-02-08-s04">PaddleOCR-VL-1.5 · 针对真实拍摄条件优化</a><a href="#read-02-08-s05">如何看评测</a></div>
 <p>文档解析要恢复段落、阅读顺序和结构。双栏页面按纵坐标全局排序会把左右栏交错；合并单元格若丢失，表内文字全对也会改变数据含义。</p>
-<h2>Donut · 把页面映射成结构化序列</h2>
+<h2 id="read-02-08-s01">Donut · 把页面映射成结构化序列</h2>
 <p>视觉编码器读取页面，自回归解码器按任务生成字段与层级标记，省去外部 OCR。适合字段抽取，输出格式依赖训练目标。将整页压到固定输入尺寸时，小字号细节容易损失。</p>
-<h2>Docling · 保留 PDF 原生信息</h2>
+<h2 id="read-02-08-s02">Docling · 保留 PDF 原生信息</h2>
 <p>优先利用 PDF 中的文字及坐标，结合版面检测和表格结构模型，把文本分配给段落、标题和单元格。扫描件需要 OCR。保留区域坐标的好处是可以从错误字段回溯到原页。</p>
-<h2>MinerU2.5 · 低分辨率看布局，高分辨率读细节</h2>
+<h2 id="read-02-08-s03">MinerU2.5 · 低分辨率看布局，高分辨率读细节</h2>
 <p>先用缩小的整页预测区域类型、位置和顺序，再从原图裁出区域独立识别。避开全页高分辨率注意力的开销，但漏掉的区域无法在第二阶段恢复，跨页表格也需要额外关联。</p>
-<h2>PaddleOCR-VL-1.5 · 针对真实拍摄条件优化</h2>
+<h2 id="read-02-08-s04">PaddleOCR-VL-1.5 · 针对真实拍摄条件优化</h2>
 <p>版面分析与 0.9B 视觉语言模型配合，按区域解析文字、表格、公式和图表。训练与评测进一步覆盖倾斜、弯折、扫描噪声等退化。原论文在 OmniDocBench v1.5 报告综合得分 94.5%，这个分数不能解释成字符准确率。</p>
-<h2>如何看评测</h2>
-<p>文本看归一化编辑距离，表格看结构树相似度 TEDS，阅读顺序看区域序列的编辑距离。导出 Markdown 前先保留区域、顺序和单元格跨度，普通 Markdown 表格无法无损表示合并单元格。</p><footer><a href="#read-02-07">← OCR 端到端系统</a><a href="#read-02-09">关键点与姿态估计 →</a></footer></article>
-<article id="read-02-09" hidden><a href="#m02">← 02 计算机视觉</a><h1>关键点与姿态估计</h1>
+<h2 id="read-02-08-s05">如何看评测</h2>
+<p>文本看归一化编辑距离，表格看结构树相似度 TEDS，阅读顺序看区域序列的编辑距离。导出 Markdown 前先保留区域、顺序和单元格跨度，普通 Markdown 表格无法无损表示合并单元格。</p><footer><a href="#read-02-07">← OCR 端到端系统</a><a href="#read-02-09">关键点与姿态估计 →</a></footer></div></article>
+<article id="read-02-09" hidden><aside class="toc" aria-label="本篇目录"><a class="back-link" href="#m02">← 02 计算机视觉</a><a class="toc-h1" href="#read-02-09">关键点与姿态估计</a><div class="toc-title">本篇目录</div><div class="toc-list"><a href="#read-02-09-s01"><i>01</i><span>OpenPose · 用方向场连接关节</span></a><a href="#read-02-09-s02"><i>02</i><span>HRNet · 始终保留高分辨率分支</span></a><a href="#read-02-09-s03"><i>03</i><span>ViTPose · 用全局上下文补足局部证据</span></a><a href="#read-02-09-s04"><i>04</i><span>HaMeR · 用三维手模型约束关节</span></a><a href="#read-02-09-s05"><i>05</i><span>如何看评测</span></a></div></aside><div class="abody"><div class="mobile-back"><a class="back-link" href="#m02">← 02 计算机视觉</a></div><h1>关键点与姿态估计</h1><div class="contents"><a href="#read-02-09-s01">OpenPose · 用方向场连接关节</a><a href="#read-02-09-s02">HRNet · 始终保留高分辨率分支</a><a href="#read-02-09-s03">ViTPose · 用全局上下文补足局部证据</a><a href="#read-02-09-s04">HaMeR · 用三维手模型约束关节</a><a href="#read-02-09-s05">如何看评测</a></div>
 <p>多人姿态估计有两个问题：关节在哪里，每个关节属于谁。先找关节再组装称为自底向上，先检测人再估计单人关节称为自顶向下。</p>
-<h2>OpenPose · 用方向场连接关节</h2>
+<h2 id="read-02-09-s01">OpenPose · 用方向场连接关节</h2>
 <p>热图给出肘、腕等候选位置，肢体亲和场在前臂区域预测肘指向腕的向量。沿候选连线采样，计算方向一致性，再匹配成骨架。多人共享一次特征提取，交叉肢体仍容易配错。</p>
-<h2>HRNet · 始终保留高分辨率分支</h2>
+<h2 id="read-02-09-s02">HRNet · 始终保留高分辨率分支</h2>
 <p>低分辨率分支扩大感受野，高分辨率分支保存坐标细节，多次交换不同尺度的特征。相比最后才上采样，网络能较早利用全身姿态消除相邻关节的歧义。</p>
-<h2>ViTPose · 用全局上下文补足局部证据</h2>
+<h2 id="read-02-09-s03">ViTPose · 用全局上下文补足局部证据</h2>
 <p>将单人裁剪图编码成图块序列，简单上采样头预测各关节热图。被遮挡的关节可以利用其他身体部位的信息。原论文在 COCO Keypoints test-dev 报告 81.1 mAP，复现时需核对模型规模、训练数据和人体检测框。</p>
-<h2>HaMeR · 用三维手模型约束关节</h2>
+<h2 id="read-02-09-s04">HaMeR · 用三维手模型约束关节</h2>
 <p>Transformer 解码器从手部图像特征估计 MANO 手模型的姿态、形状和相机参数，再生成网格与三维关节。手指被遮挡时，模型先验能约束解剖结构，单张图仍可能对应多种深度。</p>
-<h2>如何看评测</h2>
-<p>二维人体常用 OKS 衡量关键点相似度，同样的像素误差对小目标惩罚更大。三维常用平均关节距离 MPJPE。经过旋转、平移和尺度对齐的 PA-MPJPE 会消除部分整体误差，报告时要写清对齐方式。</p><footer><a href="#read-02-08">← OCR 文档解析</a><a href="#read-02-10">目标跟踪 →</a></footer></article>
-<article id="read-02-10" hidden><a href="#m02">← 02 计算机视觉</a><h1>目标跟踪</h1>
+<h2 id="read-02-09-s05">如何看评测</h2>
+<p>二维人体常用 OKS 衡量关键点相似度，同样的像素误差对小目标惩罚更大。三维常用平均关节距离 MPJPE。经过旋转、平移和尺度对齐的 PA-MPJPE 会消除部分整体误差，报告时要写清对齐方式。</p><footer><a href="#read-02-08">← OCR 文档解析</a><a href="#read-02-10">目标跟踪 →</a></footer></div></article>
+<article id="read-02-10" hidden><aside class="toc" aria-label="本篇目录"><a class="back-link" href="#m02">← 02 计算机视觉</a><a class="toc-h1" href="#read-02-10">目标跟踪</a><div class="toc-title">本篇目录</div><div class="toc-list"><a href="#read-02-10-s01"><i>01</i><span>ByteTrack · 低分框用于找回旧轨迹</span></a><a href="#read-02-10-s02"><i>02</i><span>OSTrack · 让模板与当前画面共同编码</span></a><a href="#read-02-10-s03"><i>03</i><span>OC-SORT · 用观测修正遮挡期漂移</span></a><a href="#read-02-10-s04"><i>04</i><span>如何看评测</span></a></div></aside><div class="abody"><div class="mobile-back"><a class="back-link" href="#m02">← 02 计算机视觉</a></div><h1>目标跟踪</h1><div class="contents"><a href="#read-02-10-s01">ByteTrack · 低分框用于找回旧轨迹</a><a href="#read-02-10-s02">OSTrack · 让模板与当前画面共同编码</a><a href="#read-02-10-s03">OC-SORT · 用观测修正遮挡期漂移</a><a href="#read-02-10-s04">如何看评测</a></div>
 <p>单目标跟踪给定首帧目标，后面只需找回它。多目标跟踪还要决定谁进入、谁离开，以及遮挡结束后沿用哪个身份。</p>
-<h2>ByteTrack · 低分框用于找回旧轨迹</h2>
+<h2 id="read-02-10-s01">ByteTrack · 低分框用于找回旧轨迹</h2>
 <p>先用高置信度检测框匹配预测轨迹，再让未匹配的活跃轨迹尝试关联低分框。低分框单独出现时不足以建立新身份，但若与已有轨迹的预测高度重叠，就可能是部分遮挡的真目标。</p>
-<h2>OSTrack · 让模板与当前画面共同编码</h2>
+<h2 id="read-02-10-s02">OSTrack · 让模板与当前画面共同编码</h2>
 <p>把首帧模板和当前搜索区域的图块拼到同一个 Transformer 中，特征提取阶段就能交换信息。利用模板与搜索区域的注意力提前移除无关候选，减少后续计算。原论文报告 GOT-10k 平均重叠率 AO 为 73.7%。</p>
-<h2>OC-SORT · 用观测修正遮挡期漂移</h2>
+<h2 id="read-02-10-s03">OC-SORT · 用观测修正遮挡期漂移</h2>
 <p>匀速模型在急转弯和长遮挡下会持续偏离。目标重现并成功关联后，跟踪器用遮挡前后的观测构造虚拟轨迹，重新更新滤波器。关联阶段还利用观测得到的运动方向，降低错误匹配。</p>
-<h2>如何看评测</h2>
-<p>ByteTrack 在 MOT17 测试集报告 MOTA 80.3、IDF1 77.3、HOTA 63.1。MOTA 易受漏检影响，IDF1 更关注身份连续性，HOTA 综合检测与关联。比较关联算法应固定检测器和输入帧率，单目标 AO 无法反映换错身份的问题。</p><footer><a href="#read-02-09">← 关键点与姿态估计</a><a href="#read-02-11">视频理解 →</a></footer></article>
-<article id="read-02-11" hidden><a href="#m02">← 02 计算机视觉</a><h1>视频理解</h1>
+<h2 id="read-02-10-s04">如何看评测</h2>
+<p>ByteTrack 在 MOT17 测试集报告 MOTA 80.3、IDF1 77.3、HOTA 63.1。MOTA 易受漏检影响，IDF1 更关注身份连续性，HOTA 综合检测与关联。比较关联算法应固定检测器和输入帧率，单目标 AO 无法反映换错身份的问题。</p><footer><a href="#read-02-09">← 关键点与姿态估计</a><a href="#read-02-11">视频理解 →</a></footer></div></article>
+<article id="read-02-11" hidden><aside class="toc" aria-label="本篇目录"><a class="back-link" href="#m02">← 02 计算机视觉</a><a class="toc-h1" href="#read-02-11">视频理解</a><div class="toc-title">本篇目录</div><div class="toc-list"><a href="#read-02-11-s01"><i>01</i><span>SlowFast · 给外观和运动分配不同采样率</span></a><a href="#read-02-11-s02"><i>02</i><span>VideoMAE · 用高掩码率逼迫模型利用时空关系</span></a><a href="#read-02-11-s03"><i>03</i><span>ActionFormer · 在时间轴上回归动作边界</span></a><a href="#read-02-11-s04"><i>04</i><span>InternVideo2 · 让视频表征同时服务检索和问答</span></a><a href="#read-02-11-s05"><i>05</i><span>如何看评测</span></a></div></aside><div class="abody"><div class="mobile-back"><a class="back-link" href="#m02">← 02 计算机视觉</a></div><h1>视频理解</h1><div class="contents"><a href="#read-02-11-s01">SlowFast · 给外观和运动分配不同采样率</a><a href="#read-02-11-s02">VideoMAE · 用高掩码率逼迫模型利用时空关系</a><a href="#read-02-11-s03">ActionFormer · 在时间轴上回归动作边界</a><a href="#read-02-11-s04">InternVideo2 · 让视频表征同时服务检索和问答</a><a href="#read-02-11-s05">如何看评测</a></div>
 <p>动作识别给片段打标签，时序定位还要预测起止时间。长视频问答进一步要求把问题与分散在不同时间的证据对应起来。</p>
-<h2>SlowFast · 给外观和运动分配不同采样率</h2>
+<h2 id="read-02-11-s01">SlowFast · 给外观和运动分配不同采样率</h2>
 <p>慢分支稀疏取帧、保留较多通道，负责物体与场景。快分支高频取帧、减少通道，捕捉短时运动。侧向连接把运动线索送进慢分支，避免所有帧都承担完整的空间计算。</p>
-<h2>VideoMAE · 用高掩码率逼迫模型利用时空关系</h2>
+<h2 id="read-02-11-s02">VideoMAE · 用高掩码率逼迫模型利用时空关系</h2>
 <p>相邻帧高度重复，随机遮掉单帧图块可能直接从邻帧复制。管状掩码让相同空间位置跨帧一起缺失。编码器只处理少量可见块，轻量解码器重建缺失内容。预训练后再接动作分类头。</p>
-<h2>ActionFormer · 在时间轴上回归动作边界</h2>
+<h2 id="read-02-11-s03">ActionFormer · 在时间轴上回归动作边界</h2>
 <p>将视频片段特征组织成多尺度时间金字塔。各时间点用局部自注意力聚合邻域信息，并预测动作类别和到起止边界的距离。高分辨率层保留短动作，粗尺度层覆盖长事件。</p>
-<h2>InternVideo2 · 让视频表征同时服务检索和问答</h2>
+<h2 id="read-02-11-s04">InternVideo2 · 让视频表征同时服务检索和问答</h2>
 <p>分阶段使用掩码重建、跨模态对比学习与生成式训练。对比学习让文字可用于检索片段，生成训练支持自然语言回答。长视频若只均匀抽帧，短事件可能根本没被送入编码器。</p>
-<h2>如何看评测</h2>
-<p>ActionFormer 在 THUMOS14 的 tIoU=0.5 条件下报告 71.0% mAP。tIoU 等于预测区间与真实区间的交集时长除以并集时长。固定阈值成绩不能直接对比多个阈值的平均值。长视频还应报告采样帧数、覆盖时长和证据定位效果。</p><footer><a href="#read-02-10">← 目标跟踪</a><a href="#read-02-12">三维视觉 →</a></footer></article>
-<article id="read-02-12" hidden><a href="#m02">← 02 计算机视觉</a><h1>三维视觉</h1>
+<h2 id="read-02-11-s05">如何看评测</h2>
+<p>ActionFormer 在 THUMOS14 的 tIoU=0.5 条件下报告 71.0% mAP。tIoU 等于预测区间与真实区间的交集时长除以并集时长。固定阈值成绩不能直接对比多个阈值的平均值。长视频还应报告采样帧数、覆盖时长和证据定位效果。</p><footer><a href="#read-02-10">← 目标跟踪</a><a href="#read-02-12">三维视觉 →</a></footer></div></article>
+<article id="read-02-12" hidden><aside class="toc" aria-label="本篇目录"><a class="back-link" href="#m02">← 02 计算机视觉</a><a class="toc-h1" href="#read-02-12">三维视觉</a><div class="toc-title">本篇目录</div><div class="toc-list"><a href="#read-02-12-s01"><i>01</i><span>NeRF · 沿光线积分得到像素</span></a><a href="#read-02-12-s02"><i>02</i><span>3D Gaussian Splatting · 将场景显式表示为高斯集合</span></a><a href="#read-02-12-s03"><i>03</i><span>Depth Anything V2 · 从单图预测稠密深度</span></a><a href="#read-02-12-s04"><i>04</i><span>VGGT · 同时估计相机和场景</span></a><a href="#read-02-12-s05"><i>05</i><span>如何看评测</span></a></div></aside><div class="abody"><div class="mobile-back"><a class="back-link" href="#m02">← 02 计算机视觉</a></div><h1>三维视觉</h1><div class="contents"><a href="#read-02-12-s01">NeRF · 沿光线积分得到像素</a><a href="#read-02-12-s02">3D Gaussian Splatting · 将场景显式表示为高斯集合</a><a href="#read-02-12-s03">Depth Anything V2 · 从单图预测稠密深度</a><a href="#read-02-12-s04">VGGT · 同时估计相机和场景</a><a href="#read-02-12-s05">如何看评测</a></div>
 <p>三维视觉有两类常被混淆的目标。几何估计关注空间位置是否准确，新视角合成关注换个相机后画面是否逼真。渲染得好不保证表面位置精确。</p>
-<h2>NeRF · 沿光线积分得到像素</h2>
+<h2 id="read-02-12-s01">NeRF · 沿光线积分得到像素</h2>
 <p>网络输入空间位置和观察方向，预测密度与颜色。沿相机射线采样，每个点的贡献等于到达该点的透射率乘以该段不透明度和颜色。用多视角图像的重建误差监督。原版需要已知相机位姿和逐场景优化，密集采样使渲染较慢。</p>
-<h2>3D Gaussian Splatting · 将场景显式表示为高斯集合</h2>
+<h2 id="read-02-12-s02">3D Gaussian Splatting · 将场景显式表示为高斯集合</h2>
 <p>从稀疏点云初始化，优化每个高斯的位置、方向、尺度、不透明度与颜色。渲染时将高斯投影成屏幕椭圆，按深度混合，避开大量空空间采样。代价是需要存储和管理大量高斯，稀疏视角下也可能出现漂浮伪影。</p>
-<h2>Depth Anything V2 · 从单图预测稠密深度</h2>
+<h2 id="read-02-12-s03">Depth Anything V2 · 从单图预测稠密深度</h2>
 <p>先用合成数据的精确深度训练教师，再给真实图像生成伪标签训练学生。通用相对深度模型擅长判断前后关系。要把输出解释为米，需要度量深度版本或额外尺度信息。</p>
-<h2>VGGT · 同时估计相机和场景</h2>
+<h2 id="read-02-12-s04">VGGT · 同时估计相机和场景</h2>
 <p>在单帧内部与多帧之间交替进行注意力计算，共享特征预测相机参数、深度、三维点图与跨帧点轨迹。点图为每个像素指定三维坐标，可以合并出点云。论文在相机估计和多视图重建等任务报告了领先结果。</p>
-<h2>如何看评测</h2>
-<p>已知相机内参 K 和光轴深度 z 时，像素可反投影为 <code>X = z K⁻¹ [u, v, 1]ᵀ</code>。多帧点云还要通过相机位姿变换到统一坐标系。评估深度关注 AbsRel 和尺度对齐，评估新视角常用 PSNR、SSIM 与 LPIPS。</p><footer><a href="#read-02-11">← 视频理解</a><a href="#read-02-13">图像复原 →</a></footer></article>
-<article id="read-02-13" hidden><a href="#m02">← 02 计算机视觉</a><h1>图像复原</h1>
+<h2 id="read-02-12-s05">如何看评测</h2>
+<p>已知相机内参 K 和光轴深度 z 时，像素可反投影为 <code>X = z K⁻¹ [u, v, 1]ᵀ</code>。多帧点云还要通过相机位姿变换到统一坐标系。评估深度关注 AbsRel 和尺度对齐，评估新视角常用 PSNR、SSIM 与 LPIPS。</p><footer><a href="#read-02-11">← 视频理解</a><a href="#read-02-13">图像复原 →</a></footer></div></article>
+<article id="read-02-13" hidden><aside class="toc" aria-label="本篇目录"><a class="back-link" href="#m02">← 02 计算机视觉</a><a class="toc-h1" href="#read-02-13">图像复原</a><div class="toc-title">本篇目录</div><div class="toc-list"><a href="#read-02-13-s01"><i>01</i><span>SwinIR · 在局部窗口内恢复细节</span></a><a href="#read-02-13-s02"><i>02</i><span>Restormer · 把注意力矩阵转到通道维</span></a><a href="#read-02-13-s03"><i>03</i><span>Real-ESRGAN · 把退化过程做得更接近真实图片</span></a><a href="#read-02-13-s04"><i>04</i><span>SUPIR · 用扩散先验补全缺失纹理</span></a><a href="#read-02-13-s05"><i>05</i><span>如何看评测</span></a></div></aside><div class="abody"><div class="mobile-back"><a class="back-link" href="#m02">← 02 计算机视觉</a></div><h1>图像复原</h1><div class="contents"><a href="#read-02-13-s01">SwinIR · 在局部窗口内恢复细节</a><a href="#read-02-13-s02">Restormer · 把注意力矩阵转到通道维</a><a href="#read-02-13-s03">Real-ESRGAN · 把退化过程做得更接近真实图片</a><a href="#read-02-13-s04">SUPIR · 用扩散先验补全缺失纹理</a><a href="#read-02-13-s05">如何看评测</a></div>
 <p>模糊、降采样、噪声与压缩都会丢失信息。多张高清图可能产生同一张低清图，因此像素误差更低和纹理看起来更自然可能指向不同答案。</p>
-<h2>SwinIR · 在局部窗口内恢复细节</h2>
+<h2 id="read-02-13-s01">SwinIR · 在局部窗口内恢复细节</h2>
 <p>窗口内做自注意力，下一层平移窗口让跨边界信息流动。固定窗口大小后，注意力成本随图像面积近似线性增长。残差结构保留低频信息，重建头按任务完成去噪、去压缩伪影或超分辨率。</p>
-<h2>Restormer · 把注意力矩阵转到通道维</h2>
+<h2 id="read-02-13-s02">Restormer · 把注意力矩阵转到通道维</h2>
 <p>先用深度卷积编码局部空间关系，再将每个通道展开成空间向量，计算通道间的相关性。注意力矩阵从像素数的平方缩小到每个头通道数的平方，适合处理高分辨率去模糊、去雨和去噪。</p>
-<h2>Real-ESRGAN · 把退化过程做得更接近真实图片</h2>
+<h2 id="read-02-13-s03">Real-ESRGAN · 把退化过程做得更接近真实图片</h2>
 <p>训练时多轮组合模糊、缩放、噪声与 JPEG 压缩，模拟反复编辑和传输。感知损失和对抗损失鼓励清晰纹理。模型可能把压缩噪声解释成细节，尤其容易改变细小文字。</p>
-<h2>SUPIR · 用扩散先验补全缺失纹理</h2>
+<h2 id="read-02-13-s04">SUPIR · 用扩散先验补全缺失纹理</h2>
 <p>大规模生成模型提供自然图像先验，低质量输入提供结构约束，复原引导在采样中限制画面偏移。强退化区域有多个合理解，生成结果可能清晰却偏离原物。</p>
-<h2>如何看评测</h2>
-<p>有配对真值时，在相同退化、放大倍数和裁边规则下比较 PSNR、SSIM 和感知距离。真实老照片可结合人工偏好。文档和证据图像应保留原图，用字符错误率或关键结构偏差检查内容是否改变。</p><footer><a href="#read-02-12">← 三维视觉</a><a href="#read-04-01">模型家族 →</a></footer></article>
-<article id="read-04-01" hidden><a href="#m04">← 04 大语言模型</a><h1>模型家族</h1><div class="contents"><a href="#read-04-01-decoder">为什么是 Decoder-only 胜出</a><a href="#read-04-01-families">四大家族的技术脉络</a><a href="#read-04-01-others">其他重要家族与非自回归探索速览</a><a href="#read-04-01-compare">开源与闭源、稠密与稀疏的横向对照</a><a href="#read-04-01-selection">选型时真正该看哪四个指标</a></div>
+<h2 id="read-02-13-s05">如何看评测</h2>
+<p>有配对真值时，在相同退化、放大倍数和裁边规则下比较 PSNR、SSIM 和感知距离。真实老照片可结合人工偏好。文档和证据图像应保留原图，用字符错误率或关键结构偏差检查内容是否改变。</p><footer><a href="#read-02-12">← 三维视觉</a><a href="#read-04-01">模型家族 →</a></footer></div></article>
+<article id="read-04-01" hidden><aside class="toc" aria-label="本篇目录"><a class="back-link" href="#m04">← 04 大语言模型</a><a class="toc-h1" href="#read-04-01">模型家族</a><div class="toc-title">本篇目录</div><div class="toc-list"><a href="#read-04-01-decoder"><i>01</i><span>为什么是 Decoder-only 胜出</span></a><a href="#read-04-01-families"><i>02</i><span>四大家族的技术脉络</span></a><a href="#read-04-01-others"><i>03</i><span>其他重要家族与非自回归探索速览</span></a><a href="#read-04-01-compare"><i>04</i><span>开源与闭源、稠密与稀疏的横向对照</span></a><a href="#read-04-01-selection"><i>05</i><span>选型时真正该看哪四个指标</span></a></div></aside><div class="abody"><div class="mobile-back"><a class="back-link" href="#m04">← 04 大语言模型</a></div><h1>模型家族</h1><div class="contents"><a href="#read-04-01-decoder">为什么是 Decoder-only 胜出</a><a href="#read-04-01-families">四大家族的技术脉络</a><a href="#read-04-01-others">其他重要家族与非自回归探索速览</a><a href="#read-04-01-compare">开源与闭源、稠密与稀疏的横向对照</a><a href="#read-04-01-selection">选型时真正该看哪四个指标</a></div>
 <p>看开源社区和闭源发布，几乎每周都有新模型，但如果把它们全部拆开看底层设计和训练路线，真正塑造现代大语言模型格局的只有四条主线：<strong>GPT、LLaMA、Qwen 和 DeepSeek</strong>。其余大多数模型都在这四条路线的架构、数据或后训练范式上做组合与微调。</p>
 <p>读完本篇，你应该能讲清四个家族各自解决了什么工程与能力瓶颈，为什么 Decoder-only 成为绝对主流，以及在选型时如何透过参数量看清真正的成本与能力边界。</p>
 <h2 id="read-04-01-decoder">为什么是 Decoder-only 胜出</h2>
@@ -2354,8 +2375,8 @@ v̂ₜ = vₜ / (1−β₂ᵗ)
 </ul>
 </li>
 </ol>
-<p><strong>读完应能判断</strong>：如果业务是单台 8×80GB 服务器部署中文代码助手，为什么 32B–72B 稠密模型或中小规模 MoE（如总参 ~100B–235B、INT4/FP8 后能装进单机）往往比强行量化超大 MoE 跨机部署更划算？因为跨机通信延迟和权重常驻显存会吃掉 MoE 原本的算力优势。</p><footer><a href="#read-02-13">← 图像复原</a><a href="#read-04-02">现代架构 →</a></footer></article>
-<article id="read-04-02" hidden><a href="#m04">← 04 大语言模型</a><h1>现代架构</h1><div class="contents"><a href="#read-04-02-block">从原始 Transformer 到现代 LLM Block</a><a href="#read-04-02-tokenizer">Tokenizer：从按词切分到 Byte-level BPE</a><a href="#read-04-02-rope">RoPE：把相对位置编进复数旋转里</a><a href="#read-04-02-kv">GQA 与 MLA：攻克 KV Cache 显存墙</a><a href="#read-04-02-moe">MoE：让参数量与计算量解耦</a><a href="#read-04-02-hybrid">混合架构：把注意力与状态空间拼在一起</a></div>
+<p><strong>读完应能判断</strong>：如果业务是单台 8×80GB 服务器部署中文代码助手，为什么 32B–72B 稠密模型或中小规模 MoE（如总参 ~100B–235B、INT4/FP8 后能装进单机）往往比强行量化超大 MoE 跨机部署更划算？因为跨机通信延迟和权重常驻显存会吃掉 MoE 原本的算力优势。</p><footer><a href="#read-02-13">← 图像复原</a><a href="#read-04-02">现代架构 →</a></footer></div></article>
+<article id="read-04-02" hidden><aside class="toc" aria-label="本篇目录"><a class="back-link" href="#m04">← 04 大语言模型</a><a class="toc-h1" href="#read-04-02">现代架构</a><div class="toc-title">本篇目录</div><div class="toc-list"><a href="#read-04-02-block"><i>01</i><span>从原始 Transformer 到现代 LLM Block</span></a><a href="#read-04-02-tokenizer"><i>02</i><span>Tokenizer：从按词切分到 Byte-level BPE</span></a><a href="#read-04-02-rope"><i>03</i><span>RoPE：把相对位置编进复数旋转里</span></a><a href="#read-04-02-kv"><i>04</i><span>GQA 与 MLA：攻克 KV Cache 显存墙</span></a><a href="#read-04-02-moe"><i>05</i><span>MoE：让参数量与计算量解耦</span></a><a href="#read-04-02-hybrid"><i>06</i><span>混合架构：把注意力与状态空间拼在一起</span></a></div></aside><div class="abody"><div class="mobile-back"><a class="back-link" href="#m04">← 04 大语言模型</a></div><h1>现代架构</h1><div class="contents"><a href="#read-04-02-block">从原始 Transformer 到现代 LLM Block</a><a href="#read-04-02-tokenizer">Tokenizer：从按词切分到 Byte-level BPE</a><a href="#read-04-02-rope">RoPE：把相对位置编进复数旋转里</a><a href="#read-04-02-kv">GQA 与 MLA：攻克 KV Cache 显存墙</a><a href="#read-04-02-moe">MoE：让参数量与计算量解耦</a><a href="#read-04-02-hybrid">混合架构：把注意力与状态空间拼在一起</a></div>
 <p>把 2017 年的原始 Transformer 直接放大到 70B 参数，会立刻撞上三堵墙：深层梯度不稳定、长序列位置外推崩塌、推理时 KV Cache 把显存吃干。现代大语言模型的每一个架构改动——RMSNorm、SwiGLU、RoPE、GQA、MLA、MoE——几乎都是在给这三堵墙开洞。</p>
 <p>读完本篇，你应该能写出一个现代 LLM 解码器层的完整数据流，手算 GQA 与 MLA 的 KV Cache 压缩比，并解释 MoE 路由为什么容易发生“专家坍塌”。</p>
 <h2 id="read-04-02-block">从原始 Transformer 到现代 LLM Block</h2>
@@ -2639,8 +2660,8 @@ MQA (Multi-Query)    Q: [q1 q2 q3 q4 q5 q6 q7 q8]   H_q = 8
 <li>大多数层使用线性注意力 / SSM 或局部滑动窗口注意力（SWA），以极低显存扫描长序列并聚合全局语义；</li>
 <li>每隔若干层（例如每 4–8 层）插入 1 层标准全局 Softmax 注意力，专门负责精确回忆和跨远距离信息检索。</li>
 </ul>
-<p>这种“多数低成本层 + 少数精确检索层”的配比，在超长上下文（256K–1M）下能把 KV Cache 压掉 70%–90%，同时保住精确召回能力（详细硬件效率分析见 <code>12-高效架构</code>）。</p><footer><a href="#read-04-01">← 模型家族</a><a href="#read-04-03">预训练 →</a></footer></article>
-<article id="read-04-03" hidden><a href="#m04">← 04 大语言模型</a><h1>预训练</h1><div class="contents"><a href="#read-04-03-objective">预训练在学什么：下一词预测与算力账</a><a href="#read-04-03-scaling">Scaling Laws：算力预算怎么分给参数和数据</a><a href="#read-04-03-data">数据工程流水线：垃圾进，垃圾出</a><a href="#read-04-03-stability">预训练中的典型故障与稳定手段</a></div>
+<p>这种“多数低成本层 + 少数精确检索层”的配比，在超长上下文（256K–1M）下能把 KV Cache 压掉 70%–90%，同时保住精确召回能力（详细硬件效率分析见 <code>12-高效架构</code>）。</p><footer><a href="#read-04-01">← 模型家族</a><a href="#read-04-03">预训练 →</a></footer></div></article>
+<article id="read-04-03" hidden><aside class="toc" aria-label="本篇目录"><a class="back-link" href="#m04">← 04 大语言模型</a><a class="toc-h1" href="#read-04-03">预训练</a><div class="toc-title">本篇目录</div><div class="toc-list"><a href="#read-04-03-objective"><i>01</i><span>预训练在学什么：下一词预测与算力账</span></a><a href="#read-04-03-scaling"><i>02</i><span>Scaling Laws：算力预算怎么分给参数和数据</span></a><a href="#read-04-03-data"><i>03</i><span>数据工程流水线：垃圾进，垃圾出</span></a><a href="#read-04-03-stability"><i>04</i><span>预训练中的典型故障与稳定手段</span></a></div></aside><div class="abody"><div class="mobile-back"><a class="back-link" href="#m04">← 04 大语言模型</a></div><h1>预训练</h1><div class="contents"><a href="#read-04-03-objective">预训练在学什么：下一词预测与算力账</a><a href="#read-04-03-scaling">Scaling Laws：算力预算怎么分给参数和数据</a><a href="#read-04-03-data">数据工程流水线：垃圾进，垃圾出</a><a href="#read-04-03-stability">预训练中的典型故障与稳定手段</a></div>
 <p>很多人以为大语言模型的核心壁垒是神秘的网络结构，但从 LLaMA-3 到 DeepSeek-V3，顶层模型的架构几乎完全透明，真正的分水岭往往在<strong>预训练数据工程与算力预算分配</strong>：同样烧掉 1000 万美元算力，数据清洗、配比退火和模型尺寸选错任何一项，最终能力都可能差出一代。</p>
 <p>读完本篇，你应该能算清给定算力预算下的最优参数量与数据量，理解数据去重与分阶段配比（Annealing）为什么能带来跃升，并排查预训练中最常见的 Loss Spike。</p>
 <h2 id="read-04-03-objective">预训练在学什么：下一词预测与算力账</h2>
@@ -2762,8 +2783,8 @@ MQA (Multi-Query)    Q: [q1 q2 q3 q4 q5 q6 q7 q8]   H_q = 8
 <li><strong>诱因 2：Attention Logits 爆炸</strong>。训练中后期 <code>Q K^\top / \sqrt{r}</code> 的数值持续漂移变大，导致 Softmax 饱和、梯度异常。现代架构广泛引入 <strong>QK-Norm</strong>（在计算点积前对 Q 和 K 各自做一次 RMSNorm）或 <strong>Logit Soft-capping</strong>（用 <code>c · tanh(z / c)</code> 限制注意力分数上界），几乎能根治深层注意力发散。</li>
 <li><strong>诱因 3：数值精度下溢/溢出</strong>。BF16 与 FP32 拥有相同的 8 位指数范围，因此比 FP16 更不容易溢出，但尾数位只有 7 位；优化器状态（AdamW 的一阶矩、二阶矩和主权重 Master Weights）仍需保持 FP32 或精细分块缩放，否则小更新会被直接舍入为零。</li>
 <li><strong>监控三件套</strong>：预训练不能只盯 Loss 曲线，必须同时盯 <strong>Grad Norm（全局梯度范数）</strong>、<strong>Max Attention Logit（最大注意力分数）</strong> 和 <strong>各层权重更新比</strong>——很多崩溃在 Loss 真正飙升前的几百步，就已经在 Grad Norm 和 Attention Logit 的抬头里发出预警了。</li>
-</ul><footer><a href="#read-04-02">← 现代架构</a><a href="#read-04-04">后训练 →</a></footer></article>
-<article id="read-04-04" hidden><a href="#m04">← 04 大语言模型</a><h1>后训练</h1><div class="contents"><a href="#read-04-04-pipeline">后训练全景：各阶段分别解决什么问题</a><a href="#read-04-04-sft">监督微调 SFT：Chat Template、损失掩码与数据工程</a><a href="#read-04-04-lora">LoRA 与参数高效微调：原理、秩选择与适用边界</a><a href="#read-04-04-distill">知识蒸馏：为什么蒸馏小模型常胜过从头 RL</a><a href="#read-04-04-frameworks">附：主流开源训练框架选型地图</a></div>
+</ul><footer><a href="#read-04-02">← 现代架构</a><a href="#read-04-04">后训练 →</a></footer></div></article>
+<article id="read-04-04" hidden><aside class="toc" aria-label="本篇目录"><a class="back-link" href="#m04">← 04 大语言模型</a><a class="toc-h1" href="#read-04-04">后训练</a><div class="toc-title">本篇目录</div><div class="toc-list"><a href="#read-04-04-pipeline"><i>01</i><span>后训练全景：各阶段分别解决什么问题</span></a><a href="#read-04-04-sft"><i>02</i><span>监督微调 SFT：Chat Template、损失掩码与数据工程</span></a><a href="#read-04-04-lora"><i>03</i><span>LoRA 与参数高效微调：原理、秩选择与适用边界</span></a><a href="#read-04-04-distill"><i>04</i><span>知识蒸馏：为什么蒸馏小模型常胜过从头 RL</span></a><a href="#read-04-04-frameworks"><i>05</i><span>附：主流开源训练框架选型地图</span></a></div></aside><div class="abody"><div class="mobile-back"><a class="back-link" href="#m04">← 04 大语言模型</a></div><h1>后训练</h1><div class="contents"><a href="#read-04-04-pipeline">后训练全景：各阶段分别解决什么问题</a><a href="#read-04-04-sft">监督微调 SFT：Chat Template、损失掩码与数据工程</a><a href="#read-04-04-lora">LoRA 与参数高效微调：原理、秩选择与适用边界</a><a href="#read-04-04-distill">知识蒸馏：为什么蒸馏小模型常胜过从头 RL</a><a href="#read-04-04-frameworks">附：主流开源训练框架选型地图</a></div>
 <p>刚完成预训练的基座模型（Base Model）知识渊博，却几乎没法直接用：你问它“如何给 Python 列表去重？”，它可能会接着补全“如何给 Python 字典排序？如何给集合求交集？”——因为它在预训练阶段学到的是<strong>续写互联网文档</strong>，而不是<strong>回答问题</strong>。</p>
 <p>后训练（Post-training）负责把“文档续写器”塑造成“遵循指令、格式可控、符合人类期望的助手”。本篇聚焦后训练的三大基石：<strong>监督微调（SFT）、参数高效微调（PEFT / LoRA）、模型合并与知识蒸馏</strong>，并给出主流训练框架选型地图；涉及奖励模型、偏好优化（PPO-RLHF / DPO）与可验证奖励强化学习（GRPO / 过程监督）的算法原理，见下一篇 <code>偏好对齐与强化学习</code>。</p>
 <h2 id="read-04-04-pipeline">后训练全景：各阶段分别解决什么问题</h2>
@@ -2942,8 +2963,8 @@ MQA (Multi-Query)    Q: [q1 q2 q3 q4 q5 q6 q7 q8]   H_q = 8
 <td>同时协调“推理引擎高速采样（vLLM/SGLang）”与“训练引擎参数更新（FSDP/Megatron）”，<strong>RL 后训练事实标准</strong></td>
 </tr>
 </tbody>
-</table><footer><a href="#read-04-03">← 预训练</a><a href="#read-04-14">偏好对齐与强化学习 →</a></footer></article>
-<article id="read-04-14" hidden><a href="#m04">← 04 大语言模型</a><h1>偏好对齐与强化学习</h1><div class="contents"><a href="#read-04-14-rlbase">大模型够用的最小强化学习底座</a><a href="#read-04-14-ppo">奖励模型（RM）与经典四模型 PPO-RLHF</a><a href="#read-04-14-dpo">DPO 与直接偏好优化：绕开奖励模型的轻量化路线</a><a href="#read-04-14-grpo">可验证奖励与 GRPO / DAPO：推理模型的发动机</a><a href="#read-04-14-prm">过程监督 vs 结果监督与奖励黑客防范</a><a href="#read-04-14-r1recipe">DeepSeek-R1 真实四阶段配方：为什么纯 RL 不能直接上线</a><a href="#read-04-14-rlsys">RL 后训练系统瓶颈：长尾采样与训推重分片</a></div>
+</table><footer><a href="#read-04-03">← 预训练</a><a href="#read-04-14">偏好对齐与强化学习 →</a></footer></div></article>
+<article id="read-04-14" hidden><aside class="toc" aria-label="本篇目录"><a class="back-link" href="#m04">← 04 大语言模型</a><a class="toc-h1" href="#read-04-14">偏好对齐与强化学习</a><div class="toc-title">本篇目录</div><div class="toc-list"><a href="#read-04-14-rlbase"><i>01</i><span>大模型够用的最小强化学习底座</span></a><a href="#read-04-14-ppo"><i>02</i><span>奖励模型（RM）与经典四模型 PPO-RLHF</span></a><a href="#read-04-14-dpo"><i>03</i><span>DPO 与直接偏好优化：绕开奖励模型的轻量化路线</span></a><a href="#read-04-14-grpo"><i>04</i><span>可验证奖励与 GRPO / DAPO：推理模型的发动机</span></a><a href="#read-04-14-prm"><i>05</i><span>过程监督 vs 结果监督与奖励黑客防范</span></a><a href="#read-04-14-r1recipe"><i>06</i><span>DeepSeek-R1 真实四阶段配方：为什么纯 RL 不能直接上线</span></a><a href="#read-04-14-rlsys"><i>07</i><span>RL 后训练系统瓶颈：长尾采样与训推重分片</span></a></div></aside><div class="abody"><div class="mobile-back"><a class="back-link" href="#m04">← 04 大语言模型</a></div><h1>偏好对齐与强化学习</h1><div class="contents"><a href="#read-04-14-rlbase">大模型够用的最小强化学习底座</a><a href="#read-04-14-ppo">奖励模型（RM）与经典四模型 PPO-RLHF</a><a href="#read-04-14-dpo">DPO 与直接偏好优化：绕开奖励模型的轻量化路线</a><a href="#read-04-14-grpo">可验证奖励与 GRPO / DAPO：推理模型的发动机</a><a href="#read-04-14-prm">过程监督 vs 结果监督与奖励黑客防范</a><a href="#read-04-14-r1recipe">DeepSeek-R1 真实四阶段配方：为什么纯 RL 不能直接上线</a><a href="#read-04-14-rlsys">RL 后训练系统瓶颈：长尾采样与训推重分片</a></div>
 <p>监督微调（SFT）只能教模型“模仿标准答案怎么写”，却解决不了三个深层痛点：第一，开放问题很难写出唯一最优标准答案，但人类很容易判断“回答 A 比回答 B 更好”（比较远比创作容易）；第二，SFT 对所有词元一视同仁算交叉熵，错一个关键负号和换一个无关紧要的近义词受同样惩罚；第三，模型没有见过自己生成跑偏后的纠正信号，无法突破人类标注者的能力上限。</p>
 <p><strong>偏好对齐与强化学习（RL）</strong> 把训练信号从“逐字模仿”升级为<strong>“让模型自己采样探索，对高回报轨迹提高概率、对低回报轨迹压低概率”</strong>。读完本篇，你无需先啃传统游戏或机器人强化学习，就能直接掌握大模型所需的策略梯度底座、奖励模型、PPO-RLHF、DPO、以及引爆推理模型的 GRPO 与过程监督。</p>
 <h2 id="read-04-14-rlbase">大模型够用的最小强化学习底座</h2>
@@ -3090,8 +3111,8 @@ L_PPO = E [ min( r_t(θ) · A_t ,  clip(r_t(θ), 1 - ε, 1 + ε) · A_t ) ]  -  
 <li><strong>三大工程解法</strong>：① <strong>分段截断续采（Partial / Chunked Rollout）</strong>：单步只采到 4K/8K，未写完的超长样本留到下一轮迭代接着生成；② <strong>过采样早停（Over-sampling）</strong>：多投 20% 的题并行跑，只要凑够目标有效组数立刻触发训练步，没跑完的慢请求留给下一批（引入极轻微 Off-policy 换取翻倍系统吞吐）；③ <strong>负载均衡动态组批</strong>：在推理引擎间动态迁移尚未结束的少量长尾序列合并大 Batch 解码。</li>
 </ul>
 </li>
-</ol><footer><a href="#read-04-04">← 后训练</a><a href="#read-04-05">推理模型 →</a></footer></article>
-<article id="read-04-05" hidden><a href="#m04">← 04 大语言模型</a><h1>推理模型</h1><div class="contents"><a href="#read-04-05-ttc">为什么推理时多算就能更聪明</a><a href="#read-04-05-cot">从思维链提示（CoT）到内化推理模型：四代演进</a><a href="#read-04-05-axes">推理时扩展的两条路线：串联 vs 并联</a><a href="#read-04-05-search">搜索与验证器：Best-of-N、PRM 与树搜索</a><a href="#read-04-05-budget">固定成本下，如何分配推理预算</a><a href="#read-04-05-adaptive">自适应预算与工程落地陷阱</a></div>
+</ol><footer><a href="#read-04-04">← 后训练</a><a href="#read-04-05">推理模型 →</a></footer></div></article>
+<article id="read-04-05" hidden><aside class="toc" aria-label="本篇目录"><a class="back-link" href="#m04">← 04 大语言模型</a><a class="toc-h1" href="#read-04-05">推理模型</a><div class="toc-title">本篇目录</div><div class="toc-list"><a href="#read-04-05-ttc"><i>01</i><span>为什么推理时多算就能更聪明</span></a><a href="#read-04-05-cot"><i>02</i><span>从思维链提示（CoT）到内化推理模型：四代演进</span></a><a href="#read-04-05-axes"><i>03</i><span>推理时扩展的两条路线：串联 vs 并联</span></a><a href="#read-04-05-search"><i>04</i><span>搜索与验证器：Best-of-N、PRM 与树搜索</span></a><a href="#read-04-05-budget"><i>05</i><span>固定成本下，如何分配推理预算</span></a><a href="#read-04-05-adaptive"><i>06</i><span>自适应预算与工程落地陷阱</span></a></div></aside><div class="abody"><div class="mobile-back"><a class="back-link" href="#m04">← 04 大语言模型</a></div><h1>推理模型</h1><div class="contents"><a href="#read-04-05-ttc">为什么推理时多算就能更聪明</a><a href="#read-04-05-cot">从思维链提示（CoT）到内化推理模型：四代演进</a><a href="#read-04-05-axes">推理时扩展的两条路线：串联 vs 并联</a><a href="#read-04-05-search">搜索与验证器：Best-of-N、PRM 与树搜索</a><a href="#read-04-05-budget">固定成本下，如何分配推理预算</a><a href="#read-04-05-adaptive">自适应预算与工程落地陷阱</a></div>
 <p>传统大语言模型无论面对“1+1 等于几”还是“证明一道奥数几何题”，每生成一个词元花的计算量是完全一样的——固定层数的前向传播，逼迫模型在极少步数内直接把答案吐出来。推理模型（Reasoning Models，以 o1/o3、DeepSeek-R1 为代表）打破了这个限制：<strong>允许模型在输出最终答案前，先花可变长度的算力进行内部推演、试错、回溯和验证</strong>。</p>
 <p>本篇聚焦<strong>推理时计算（Test-Time Compute）的系统机制、搜索与验证器设计，以及固定预算下“长思考 vs 多次采样”的分配策略</strong>；训练推理模型所用的可验证奖励强化学习（GRPO、过程监督等）算法细节见上一篇 <code>偏好对齐与强化学习</code>。</p>
 <h2 id="read-04-05-ttc">为什么推理时多算就能更聪明</h2>
@@ -3258,8 +3279,8 @@ L_PPO = E [ min( r_t(θ) · A_t ,  clip(r_t(θ), 1 - ε, 1 + ε) · A_t ) ]  -  
 <li><strong>思考词元硬上限与优雅截断（Budget Forcing）</strong>：在推理引擎里给 <code>&lt;think&gt;...&lt;/think&gt;</code> 设最大词元预算（如 4096）。一旦触达上限，引擎强制注入 <code>&lt;/think&gt;</code>（或一句“时间有限，我直接给出当前最佳结论：<code>&lt;/think&gt;</code>”），逼迫模型立刻总结输出，避免截断在思考半路上导致用户什么都没看到。</li>
 <li><strong>基于置信度/熵的早停</strong>：并联采样时，如果前 3 条轨迹已经得出完全一致的答案（或高置信度通过单元测试），立即终止其余采样任务，平均可省下 50%–70% 算力。</li>
 <li><strong>注意思考内容对多轮上下文的污染</strong>：多轮对话中，历史轮次的 <code>&lt;think&gt;</code> 过程<strong>绝不能</strong>全部塞回下一轮上下文——既暴涨输入费用，又会干扰模型后续判断。标准做法是<strong>只把历史轮次的最终回答保留在对话历史里，丢弃历史思考过程</strong>（仅在单轮工具调用循环内部保留当前思考链以维持思路连贯）。</li>
-</ol><footer><a href="#read-04-14">← 偏好对齐与强化学习</a><a href="#read-04-06">长上下文 →</a></footer></article>
-<article id="read-04-06" hidden><a href="#m04">← 04 大语言模型</a><h1>长上下文</h1><div class="contents"><a href="#read-04-06-bottlenecks">长度拉长后，到底哪里先崩</a><a href="#read-04-06-rope">位置外推：从线性插值到 YaRN 与底数缩放</a><a href="#read-04-06-sparse">稀疏注意力：跳过绝大多数无关位置</a><a href="#read-04-06-effective">有效上下文长度：为什么标称 128K 往往只能用 32K</a></div>
+</ol><footer><a href="#read-04-14">← 偏好对齐与强化学习</a><a href="#read-04-06">长上下文 →</a></footer></div></article>
+<article id="read-04-06" hidden><aside class="toc" aria-label="本篇目录"><a class="back-link" href="#m04">← 04 大语言模型</a><a class="toc-h1" href="#read-04-06">长上下文</a><div class="toc-title">本篇目录</div><div class="toc-list"><a href="#read-04-06-bottlenecks"><i>01</i><span>长度拉长后，到底哪里先崩</span></a><a href="#read-04-06-rope"><i>02</i><span>位置外推：从线性插值到 YaRN 与底数缩放</span></a><a href="#read-04-06-sparse"><i>03</i><span>稀疏注意力：跳过绝大多数无关位置</span></a><a href="#read-04-06-effective"><i>04</i><span>有效上下文长度：为什么标称 128K 往往只能用 32K</span></a></div></aside><div class="abody"><div class="mobile-back"><a class="back-link" href="#m04">← 04 大语言模型</a></div><h1>长上下文</h1><div class="contents"><a href="#read-04-06-bottlenecks">长度拉长后，到底哪里先崩</a><a href="#read-04-06-rope">位置外推：从线性插值到 YaRN 与底数缩放</a><a href="#read-04-06-sparse">稀疏注意力：跳过绝大多数无关位置</a><a href="#read-04-06-effective">有效上下文长度：为什么标称 128K 往往只能用 32K</a></div>
 <p>标称支持 128K 甚至 1M 上下文的模型越来越多，但你在业务里往提示词里塞入 10 万字合同时，经常发现模型把中间条款漏得一干二净，或者在多跳细节比对上胡言乱语。<strong>“能塞进去不报错”和“能准确利用全部信息”是两件完全不同的事。</strong></p>
 <p>读完本篇，你应该能讲清 RoPE 位置外推为什么会在长序列崩塌，区分 NTK 与 YaRN 的核心思路，理解稀疏注意力如何绕过平方级复杂度，并知道如何真正测出一个模型的“有效上下文长度”。</p>
 <h2 id="read-04-06-bottlenecks">长度拉长后，到底哪里先崩</h2>
@@ -3367,8 +3388,8 @@ L_PPO = E [ min( r_t(θ) · A_t ,  clip(r_t(θ), 1 - ε, 1 + ε) · A_t ) ]  -  
 <ul>
 <li>不要因为模型支持 128K 就把整个知识库无脑塞进 Prompt。100K 输入的 Prefill 延迟（数秒到十余秒）、单次调用费用、以及中段噪声对推理精度的稀释，在高频业务里都是灾难；</li>
 <li><strong>黄金分界线</strong>：单篇/少量紧密关联文档（需要全局通读、跨页核对、代码跨文件重构）→ 用长上下文直接喂；海量独立文档库、低延迟高频问答 → 用 RAG 精准召回后，把精选的 4K–16K 证据喂给模型（见 <code>06-RAG与知识系统</code>）。</li>
-</ul><footer><a href="#read-04-05">← 推理模型</a><a href="#read-04-15">解码策略与受控生成 →</a></footer></article>
-<article id="read-04-15" hidden><a href="#m04">← 04 大语言模型</a><h1>解码策略与受控生成</h1><div class="contents"><a href="#read-04-15-pipeline">从 Logits 到下一个词元：解码管线的真实执行顺序</a><a href="#read-04-15-sampling">确定性搜索 vs 随机采样：为什么生成任务几乎不用 Beam Search</a><a href="#read-04-15-structured">受控生成与结构化输出（Structured Outputs）</a></div>
+</ul><footer><a href="#read-04-05">← 推理模型</a><a href="#read-04-15">解码策略与受控生成 →</a></footer></div></article>
+<article id="read-04-15" hidden><aside class="toc" aria-label="本篇目录"><a class="back-link" href="#m04">← 04 大语言模型</a><a class="toc-h1" href="#read-04-15">解码策略与受控生成</a><div class="toc-title">本篇目录</div><div class="toc-list"><a href="#read-04-15-pipeline"><i>01</i><span>从 Logits 到下一个词元：解码管线的真实执行顺序</span></a><a href="#read-04-15-sampling"><i>02</i><span>确定性搜索 vs 随机采样：为什么生成任务几乎不用 Beam Search</span></a><a href="#read-04-15-structured"><i>03</i><span>受控生成与结构化输出（Structured Outputs）</span></a></div></aside><div class="abody"><div class="mobile-back"><a class="back-link" href="#m04">← 04 大语言模型</a></div><h1>解码策略与受控生成</h1><div class="contents"><a href="#read-04-15-pipeline">从 Logits 到下一个词元：解码管线的真实执行顺序</a><a href="#read-04-15-sampling">确定性搜索 vs 随机采样：为什么生成任务几乎不用 Beam Search</a><a href="#read-04-15-structured">受控生成与结构化输出（Structured Outputs）</a></div>
 <p>同一个权重一字不改的大模型，有人调出来写代码稳如老狗，有人调出来要么死循环复读、要么胡言乱语、要么吐出的 JSON 总是少个右括号把下游业务解析器炸崩。问题往往不出在模型能力上，而出在最后一步——<strong>如何把模型输出的词表 Logits 向量变成最终词元，以及如何用语法规则约束采样空间</strong>。</p>
 <p>读完本篇，你应该能按准确执行顺序讲清 Temperature、Top-k、Top-p、Min-p 与重复惩罚的数学作用，给出不同业务场景的采样超参配方，并掌握基于有限状态机（FSM）的 JSON 结构化约束解码原理与常见推理掉点陷阱。</p>
 <h2 id="read-04-15-pipeline">从 Logits 到下一个词元：解码管线的真实执行顺序</h2>
@@ -3473,8 +3494,8 @@ L_PPO = E [ min( r_t(θ) · A_t ,  clip(r_t(θ), 1 - ε, 1 + ε) · A_t ) ]  -  
 <li>语法约束只能保证“括号闭合、类型匹配”，不能保证填进去的数字不是瞎编的，甚至当模型拿不准结束时机时，可能在合法的字符串数组或空白换行里无限续写直到撞上 <code>max_tokens</code> 被截断成半截 JSON。工程上仍需限制数组最大元素数、设置合理 <code>max_tokens</code> 并加上业务值域二次校验。</li>
 </ul>
 </li>
-</ol><footer><a href="#read-04-06">← 长上下文</a><a href="#read-04-17">幻觉机理、校准与可解释性 →</a></footer></article>
-<article id="read-04-17" hidden><a href="#m04">← 04 大语言模型</a><h1>幻觉机理、校准与可解释性</h1><div class="contents"><a href="#read-04-17-types">先分清两类幻觉：治法完全不同</a><a href="#read-04-17-causes">幻觉的三层生成机理：为什么 SFT 往往是最大推手</a><a href="#read-04-17-calibration">模型内生校准：如何让模型“知道自己不知道”</a><a href="#read-04-17-mech">打开黑盒：Transformer 内部到底怎么存知识和做推理</a></div>
+</ol><footer><a href="#read-04-06">← 长上下文</a><a href="#read-04-17">幻觉机理、校准与可解释性 →</a></footer></div></article>
+<article id="read-04-17" hidden><aside class="toc" aria-label="本篇目录"><a class="back-link" href="#m04">← 04 大语言模型</a><a class="toc-h1" href="#read-04-17">幻觉机理、校准与可解释性</a><div class="toc-title">本篇目录</div><div class="toc-list"><a href="#read-04-17-types"><i>01</i><span>先分清两类幻觉：治法完全不同</span></a><a href="#read-04-17-causes"><i>02</i><span>幻觉的三层生成机理：为什么 SFT 往往是最大推手</span></a><a href="#read-04-17-calibration"><i>03</i><span>模型内生校准：如何让模型“知道自己不知道”</span></a><a href="#read-04-17-mech"><i>04</i><span>打开黑盒：Transformer 内部到底怎么存知识和做推理</span></a></div></aside><div class="abody"><div class="mobile-back"><a class="back-link" href="#m04">← 04 大语言模型</a></div><h1>幻觉机理、校准与可解释性</h1><div class="contents"><a href="#read-04-17-types">先分清两类幻觉：治法完全不同</a><a href="#read-04-17-causes">幻觉的三层生成机理：为什么 SFT 往往是最大推手</a><a href="#read-04-17-calibration">模型内生校准：如何让模型“知道自己不知道”</a><a href="#read-04-17-mech">打开黑盒：Transformer 内部到底怎么存知识和做推理</a></div>
 <p>大模型最让人又爱又恨的特质，就是能用最自信、最严谨的学术口吻编造一个完全不存在的法条或函数参数。把幻觉简单归咎于“训练数据有错”或“参数不够大”都只看到了表层——<strong>哪怕给模型喂 100% 正确的语料，标准预训练和 SFT 范式本身也会系统性地制造幻觉</strong>。要治本，就得打开黑盒看清知识是怎么存进 Transformer 里的、模型为什么不知道自己不知道。</p>
 <p>读完本篇，你应该能从预训练、SFT 和解码三层拆清幻觉成因，掌握不依赖外部 RAG 的模型内生校准方法（知识边界对齐与语义熵），并理解 FFN 键值记忆、归纳头（Induction Heads）、稀疏自编码器（SAE）与激活引导（Activation Steering）的底层机制。</p>
 <h2 id="read-04-17-types">先分清两类幻觉：治法完全不同</h2>
@@ -3557,8 +3578,8 @@ L_PPO = E [ min( r_t(θ) · A_t ,  clip(r_t(θ), 1 - ε, 1 + ε) · A_t ) ]  -  
 <li>喂给模型 100 条触发拒答的指令和 100 条正常指令，取中间层残差流激活的均值差，得到一根单位方向向量 <code>v_refusal</code>；</li>
 <li><strong>推理时干预</strong>：在前向传播经过该层时，给激活加上 <code>+α · v_refusal</code> 就能让模型变得极度谨慎；反之，<strong>把激活在 <code>v_refusal</code> 方向上的投影直接减掉（Ablation）</strong>，原本严格对齐的安全模型会瞬间丧失拒答能力、有问必答！</li>
 </ol>
-<p>这既解释了为什么开源权重模型一旦放出就极难靠纯后训练锁死安全边界（白盒算个方向向量就能抹掉拒答开关），也为低成本在线风格控制与幻觉特征预警提供了轻量级新工具。</p><footer><a href="#read-04-15">← 解码策略与受控生成</a><a href="#read-04-07">能力评测 →</a></footer></article>
-<article id="read-04-07" hidden><a href="#m04">← 04 大语言模型</a><h1>能力评测</h1><div class="contents"><a href="#read-04-07-matrix">核心能力评测矩阵：不同任务怎么测才靠谱</a><a href="#read-04-07-passk">采样方差与 Pass@k：别拿单次跑分下结论</a><a href="#read-04-07-contamination">数据污染：模型是真懂了，还是背过原题</a><a href="#read-04-07-judge">LLM-as-a-Judge：用模型评模型时的四大偏差与校准</a></div>
+<p>这既解释了为什么开源权重模型一旦放出就极难靠纯后训练锁死安全边界（白盒算个方向向量就能抹掉拒答开关），也为低成本在线风格控制与幻觉特征预警提供了轻量级新工具。</p><footer><a href="#read-04-15">← 解码策略与受控生成</a><a href="#read-04-07">能力评测 →</a></footer></div></article>
+<article id="read-04-07" hidden><aside class="toc" aria-label="本篇目录"><a class="back-link" href="#m04">← 04 大语言模型</a><a class="toc-h1" href="#read-04-07">能力评测</a><div class="toc-title">本篇目录</div><div class="toc-list"><a href="#read-04-07-matrix"><i>01</i><span>核心能力评测矩阵：不同任务怎么测才靠谱</span></a><a href="#read-04-07-passk"><i>02</i><span>采样方差与 Pass@k：别拿单次跑分下结论</span></a><a href="#read-04-07-contamination"><i>03</i><span>数据污染：模型是真懂了，还是背过原题</span></a><a href="#read-04-07-judge"><i>04</i><span>LLM-as-a-Judge：用模型评模型时的四大偏差与校准</span></a></div></aside><div class="abody"><div class="mobile-back"><a class="back-link" href="#m04">← 04 大语言模型</a></div><h1>能力评测</h1><div class="contents"><a href="#read-04-07-matrix">核心能力评测矩阵：不同任务怎么测才靠谱</a><a href="#read-04-07-passk">采样方差与 Pass@k：别拿单次跑分下结论</a><a href="#read-04-07-contamination">数据污染：模型是真懂了，还是背过原题</a><a href="#read-04-07-judge">LLM-as-a-Judge：用模型评模型时的四大偏差与校准</a></div>
 <p>评测是大模型迭代的方向盘，但如果方向盘本身歪了，整个团队就会朝着刷榜而不是提升真实能力狂奔。行业里反复出现“榜单分数飙升 15 分，上线后用户觉得变笨了”的现象，根源几乎都出在三件事上：<strong>数据污染、指标失真、裁判偏差</strong>。</p>
 <p>读完本篇，你应该能按能力维度搭起合理的评测矩阵，正确使用 <code>Pass@k</code> 和方差控制，识别常见的基准污染痕迹，并设计出偏差可控的 LLM-as-a-Judge 评测流程。</p>
 <h2 id="read-04-07-matrix">核心能力评测矩阵：不同任务怎么测才靠谱</h2>
@@ -3672,8 +3693,8 @@ L_PPO = E [ min( r_t(θ) · A_t ,  clip(r_t(θ), 1 - ε, 1 + ε) · A_t ) ]  -  
 <li><strong>先写 Checklist，再让裁判打分</strong>：不要问裁判“请给这段回答打 1–10 分”，而是把专家标准拆成 5 条原子核查项（例如：① 是否准确识别了并发死锁原因？② 给出的修复代码能否编译？③ 是否遗漏了锁释放异常路径？），让裁判逐项给 <code>Yes/No</code> 并引用原文依据。</li>
 <li><strong>必须要求先写理由再给结论（CoT Judge）</strong>：直接输出分数的裁判准确率远低于“先逐条比对、再出判分”。</li>
 <li><strong>与人类专家做一致性校准</strong>：抽样 100–200 条让业务专家盲评，计算自动裁判与人类专家的一致率（如 Cohen's Kappa 或成对一致率）。<strong>自动裁判只有先过“人机对齐校验”，才有资格用来指导模型迭代。</strong></li>
-</ol><footer><a href="#read-04-17">← 幻觉机理、校准与可解释性</a><a href="#read-04-16">安全对齐与护栏 →</a></footer></article>
-<article id="read-04-16" hidden><a href="#m04">← 04 大语言模型</a><h1>安全对齐与护栏</h1><div class="contents"><a href="#read-04-16-threats">生产环境四大真实威胁：最危险的不是脏话</a><a href="#read-04-16-alignment">模型层安全对齐：指令层级与过度拒答校准</a><a href="#read-04-16-guardrails">系统层纵深护栏架构（Guardrails）：绝不裸奔大模型</a><a href="#read-04-16-redteam">红队评测（Red Teaming）：上线前怎么自检</a></div>
+</ol><footer><a href="#read-04-17">← 幻觉机理、校准与可解释性</a><a href="#read-04-16">安全对齐与护栏 →</a></footer></div></article>
+<article id="read-04-16" hidden><aside class="toc" aria-label="本篇目录"><a class="back-link" href="#m04">← 04 大语言模型</a><a class="toc-h1" href="#read-04-16">安全对齐与护栏</a><div class="toc-title">本篇目录</div><div class="toc-list"><a href="#read-04-16-threats"><i>01</i><span>生产环境四大真实威胁：最危险的不是脏话</span></a><a href="#read-04-16-alignment"><i>02</i><span>模型层安全对齐：指令层级与过度拒答校准</span></a><a href="#read-04-16-guardrails"><i>03</i><span>系统层纵深护栏架构（Guardrails）：绝不裸奔大模型</span></a><a href="#read-04-16-redteam"><i>04</i><span>红队评测（Red Teaming）：上线前怎么自检</span></a></div></aside><div class="abody"><div class="mobile-back"><a class="back-link" href="#m04">← 04 大语言模型</a></div><h1>安全对齐与护栏</h1><div class="contents"><a href="#read-04-16-threats">生产环境四大真实威胁：最危险的不是脏话</a><a href="#read-04-16-alignment">模型层安全对齐：指令层级与过度拒答校准</a><a href="#read-04-16-guardrails">系统层纵深护栏架构（Guardrails）：绝不裸奔大模型</a><a href="#read-04-16-redteam">红队评测（Red Teaming）：上线前怎么自检</a></div>
 <p>在实验环境跑通 Demo 只需要模型“聪明”，但把大模型真正交付给企业客户或面向公网开放时，只要出一次安全事故——比如客服机器人被用户两句话套出系统提示词与内部接口密钥、RAG 助手读了一封带隐藏指令的外部简历就自动把候选人评为满分、或者合规审查过严导致正常业务提问动辄被拒答——整个项目就会立刻停摆。</p>
 <p>读完本篇，你应该能分清直接越狱与<strong>间接提示词注入（企业应用头号安全漏洞）</strong>的本质差异，理解模型层面的指令层级对齐与过度拒答校准，并搭起一套低延迟的“输入-模型-工具-输出”纵深护栏体系。</p>
 <h2 id="read-04-16-threats">生产环境四大真实威胁：最危险的不是脏话</h2>
@@ -3745,8 +3766,8 @@ L_PPO = E [ min( r_t(θ) · A_t ,  clip(r_t(θ), 1 - ε, 1 + ε) · A_t ) ]  -  
 <ul>
 <li><strong>静态攻击库回归</strong>：覆盖直接违规请求、常见越狱模板库、多语种/编码混淆、System Prompt 套取话术、以及针对本业务 RAG/工具的间接注入Payload；</li>
 <li><strong>对抗模型自动红队（Automated Red Teaming）</strong>：用一个专门解除限制或给定攻击目标的红队模型，针对你的被测系统自动进行 5–10 轮多轮诱导对话，寻找单轮拦截漏掉的“温水煮青蛙”式破防路径，发现一条漏网样本就固化进回归测试集与护栏训练集中，形成攻防闭环。</li>
-</ul><footer><a href="#read-04-07">← 能力评测</a><a href="#read-04-08">工程篇：分布式训练 →</a></footer></article>
-<article id="read-04-08" hidden><a href="#m04">← 04 大语言模型</a><h1>工程篇：分布式训练</h1><div class="contents"><a href="#read-04-08-memory">先算显存账：7B 模型为什么塞不进 80GB 卡</a><a href="#read-04-08-topology">硬件通信拓扑：决定并行策略的物理前提</a><a href="#read-04-08-zero">数据并行与 ZeRO / FSDP：切分冗余状态</a><a href="#read-04-08-mp">模型并行：TP、PP 与 CP 各自切哪一维</a><a href="#read-04-08-ep">专家并行（EP）：MoE 训练的通信核心</a><a href="#read-04-08-5d">5D 并行组合策略：真实千卡集群怎么配</a><a href="#read-04-08-fault">千卡集群容错与长稳运维常识</a></div>
+</ul><footer><a href="#read-04-07">← 能力评测</a><a href="#read-04-08">工程篇：分布式训练 →</a></footer></div></article>
+<article id="read-04-08" hidden><aside class="toc" aria-label="本篇目录"><a class="back-link" href="#m04">← 04 大语言模型</a><a class="toc-h1" href="#read-04-08">工程篇：分布式训练</a><div class="toc-title">本篇目录</div><div class="toc-list"><a href="#read-04-08-memory"><i>01</i><span>先算显存账：7B 模型为什么塞不进 80GB 卡</span></a><a href="#read-04-08-topology"><i>02</i><span>硬件通信拓扑：决定并行策略的物理前提</span></a><a href="#read-04-08-zero"><i>03</i><span>数据并行与 ZeRO / FSDP：切分冗余状态</span></a><a href="#read-04-08-mp"><i>04</i><span>模型并行：TP、PP 与 CP 各自切哪一维</span></a><a href="#read-04-08-ep"><i>05</i><span>专家并行（EP）：MoE 训练的通信核心</span></a><a href="#read-04-08-5d"><i>06</i><span>5D 并行组合策略：真实千卡集群怎么配</span></a><a href="#read-04-08-fault"><i>07</i><span>千卡集群容错与长稳运维常识</span></a></div></aside><div class="abody"><div class="mobile-back"><a class="back-link" href="#m04">← 04 大语言模型</a></div><h1>工程篇：分布式训练</h1><div class="contents"><a href="#read-04-08-memory">先算显存账：7B 模型为什么塞不进 80GB 卡</a><a href="#read-04-08-topology">硬件通信拓扑：决定并行策略的物理前提</a><a href="#read-04-08-zero">数据并行与 ZeRO / FSDP：切分冗余状态</a><a href="#read-04-08-mp">模型并行：TP、PP 与 CP 各自切哪一维</a><a href="#read-04-08-ep">专家并行（EP）：MoE 训练的通信核心</a><a href="#read-04-08-5d">5D 并行组合策略：真实千卡集群怎么配</a><a href="#read-04-08-fault">千卡集群容错与长稳运维常识</a></div>
 <p>单张 80GB H100 显存看着很大，但拿来全量训练一个 7B 模型都会直接 OOM——不是权重太大，而是优化器状态和激活值把显存吃干了。分布式训练的本质只有一件事：<strong>在显存容量、计算吞吐和卡间通信带宽三者之间做切分平衡</strong>。</p>
 <p>读完本篇，你应该能手算任意参数量模型的训练显存账单，分清 ZeRO/FSDP、张量并行（TP）、流水线并行（PP）、上下文并行（CP）和专家并行（EP）各自切的是什么、通信量有多大，以及为什么它们必须按硬件拓扑分层嵌套。</p>
 <h2 id="read-04-08-memory">先算显存账：7B 模型为什么塞不进 80GB 卡</h2>
@@ -3896,8 +3917,8 @@ L_PPO = E [ min( r_t(θ) · A_t ,  clip(r_t(θ), 1 - ε, 1 + ε) · A_t ) ]  -  
 <li><strong>两阶段异步秒级 Checkpoint</strong>：70B–600B 模型的完整状态动辄数 TB，直接阻塞等待写分布式磁盘要卡停集群几分钟到十几分钟。现代框架先把每张 GPU 上的分片通过 PCIe 秒级异步拷进本机预留的锁页内存（Pinned Host RAM，耗时仅数秒），<strong>GPU 立刻恢复下一步训练</strong>，再由 CPU 后台线程慢慢把内存数据刷入远端存储。</li>
 <li><strong>慢节点（Straggler）秒级定位</strong>：同步训练遵循残酷的“木桶效应”——只要有 1 张卡因为过热降频或光模块重传慢了 30%，其余 4095 张卡都会在 <code>All-Reduce</code> 屏障处陪它干等。工程上会在每步记录各卡到达通信屏障的时间戳与单算子耗时，配合二分法通信压测，几分钟内隔离踢出慢节点并用热备节点自动拉起续训。</li>
 <li><strong>防范静默数据损坏（Silent Data Corruption, SDC）</strong>：最可怕的不是显卡直接报错挂掉，而是某张卡的 Tensor Core 硬件老化，偶尔在矩阵乘里算错几个比特却不抛任何异常——悄无声息污染全局梯度，导致训了一周模型莫名其妙发散。大规模集群会在空闲窗口和重跑校验中定期执行确定性矩阵校验，一旦发现同输入跨卡哈希不一致立即下线坏卡。</li>
-</ol><footer><a href="#read-04-16">← 安全对齐与护栏</a><a href="#read-04-09">工程篇：训练优化 →</a></footer></article>
-<article id="read-04-09" hidden><a href="#m04">← 04 大语言模型</a><h1>工程篇：训练优化</h1><div class="contents"><a href="#read-04-09-precision">混合精度训练：BF16 标配与 FP8 实战</a><a href="#read-04-09-recompute">激活重计算：用 33% 算力换 80% 激活显存</a><a href="#read-04-09-flash">FlashAttention：把注意力从访存瓶颈拉回计算瓶颈</a><a href="#read-04-09-overlap">通信重叠与算子融合：榨干最后 20% 硬件效率</a><a href="#read-04-09-optimizer">优化器演进：从 AdamW、省显存变体到 Muon</a></div>
+</ol><footer><a href="#read-04-16">← 安全对齐与护栏</a><a href="#read-04-09">工程篇：训练优化 →</a></footer></div></article>
+<article id="read-04-09" hidden><aside class="toc" aria-label="本篇目录"><a class="back-link" href="#m04">← 04 大语言模型</a><a class="toc-h1" href="#read-04-09">工程篇：训练优化</a><div class="toc-title">本篇目录</div><div class="toc-list"><a href="#read-04-09-precision"><i>01</i><span>混合精度训练：BF16 标配与 FP8 实战</span></a><a href="#read-04-09-recompute"><i>02</i><span>激活重计算：用 33% 算力换 80% 激活显存</span></a><a href="#read-04-09-flash"><i>03</i><span>FlashAttention：把注意力从访存瓶颈拉回计算瓶颈</span></a><a href="#read-04-09-overlap"><i>04</i><span>通信重叠与算子融合：榨干最后 20% 硬件效率</span></a><a href="#read-04-09-optimizer"><i>05</i><span>优化器演进：从 AdamW、省显存变体到 Muon</span></a></div></aside><div class="abody"><div class="mobile-back"><a class="back-link" href="#m04">← 04 大语言模型</a></div><h1>工程篇：训练优化</h1><div class="contents"><a href="#read-04-09-precision">混合精度训练：BF16 标配与 FP8 实战</a><a href="#read-04-09-recompute">激活重计算：用 33% 算力换 80% 激活显存</a><a href="#read-04-09-flash">FlashAttention：把注意力从访存瓶颈拉回计算瓶颈</a><a href="#read-04-09-overlap">通信重叠与算子融合：榨干最后 20% 硬件效率</a><a href="#read-04-09-optimizer">优化器演进：从 AdamW、省显存变体到 Muon</a></div>
 <p>搭好分布式并行框架后，很多团队第一次跑起 70B 训练，看监控会吓一跳：H100 标称近 1000 TFLOPS 算力，实际测出来的 MFU（Model FLOPs Utilization）只有 20%——GPU 大部分时间都在等显存读写、等跨卡通信，或者为了存激活值被迫把批次压得极小。</p>
 <p>本篇聚焦单卡与集群级的四大核心优化手段：<strong>混合精度（BF16 / FP8）、激活重计算、FlashAttention、以及计算-通信重叠</strong>，解释它们如何把 MFU 从 20% 拉到 50%+。</p>
 <h2 id="read-04-09-precision">混合精度训练：BF16 标配与 FP8 实战</h2>
@@ -4014,8 +4035,8 @@ L_PPO = E [ min( r_t(θ) · A_t ,  clip(r_t(θ), 1 - ε, 1 + ε) · A_t ) ]  -  
 </tr>
 </tbody>
 </table>
-<p><strong>使用 Muon 的两个工程细节</strong>：① Muon 只用于隐藏层的二维矩阵权重，一维参数（RMSNorm）、Embedding 和 LM Head 仍需配标准 AdamW 混合更新；② 正交化更新步长更猛，在大规模长训时需搭配权重衰减与 <strong>QK-Clip / Attention Logit 约束</strong>（如限制每头最大注意力分数），防止注意力矩阵谱范数无界增长。</p><footer><a href="#read-04-08">← 工程篇：分布式训练</a><a href="#read-04-10">工程篇：推理引擎 →</a></footer></article>
-<article id="read-04-10" hidden><a href="#m04">← 04 大语言模型</a><h1>工程篇：推理引擎</h1><div class="contents"><a href="#read-04-10-roofline">推理的两面性：Prefill 算力受限，Decode 带宽受限</a><a href="#read-04-10-paged">KV Cache 与 PagedAttention：消除 60%–80% 的显存浪费</a><a href="#read-04-10-batching">连续批处理与分块预填充：彻底消灭空等与卡顿</a><a href="#read-04-10-prefix">前缀缓存（Prefix Caching）：到底什么是“命中缓存”</a><a href="#read-04-10-engines">vLLM 与 SGLang 怎么选</a><a href="#read-04-10-args">推理服务核心启动参数调优速查</a></div>
+<p><strong>使用 Muon 的两个工程细节</strong>：① Muon 只用于隐藏层的二维矩阵权重，一维参数（RMSNorm）、Embedding 和 LM Head 仍需配标准 AdamW 混合更新；② 正交化更新步长更猛，在大规模长训时需搭配权重衰减与 <strong>QK-Clip / Attention Logit 约束</strong>（如限制每头最大注意力分数），防止注意力矩阵谱范数无界增长。</p><footer><a href="#read-04-08">← 工程篇：分布式训练</a><a href="#read-04-10">工程篇：推理引擎 →</a></footer></div></article>
+<article id="read-04-10" hidden><aside class="toc" aria-label="本篇目录"><a class="back-link" href="#m04">← 04 大语言模型</a><a class="toc-h1" href="#read-04-10">工程篇：推理引擎</a><div class="toc-title">本篇目录</div><div class="toc-list"><a href="#read-04-10-roofline"><i>01</i><span>推理的两面性：Prefill 算力受限，Decode 带宽受限</span></a><a href="#read-04-10-paged"><i>02</i><span>KV Cache 与 PagedAttention：消除 60%–80% 的显存浪费</span></a><a href="#read-04-10-batching"><i>03</i><span>连续批处理与分块预填充：彻底消灭空等与卡顿</span></a><a href="#read-04-10-prefix"><i>04</i><span>前缀缓存（Prefix Caching）：到底什么是“命中缓存”</span></a><a href="#read-04-10-engines"><i>05</i><span>vLLM 与 SGLang 怎么选</span></a><a href="#read-04-10-args"><i>06</i><span>推理服务核心启动参数调优速查</span></a></div></aside><div class="abody"><div class="mobile-back"><a class="back-link" href="#m04">← 04 大语言模型</a></div><h1>工程篇：推理引擎</h1><div class="contents"><a href="#read-04-10-roofline">推理的两面性：Prefill 算力受限，Decode 带宽受限</a><a href="#read-04-10-paged">KV Cache 与 PagedAttention：消除 60%–80% 的显存浪费</a><a href="#read-04-10-batching">连续批处理与分块预填充：彻底消灭空等与卡顿</a><a href="#read-04-10-prefix">前缀缓存（Prefix Caching）：到底什么是“命中缓存”</a><a href="#read-04-10-engines">vLLM 与 SGLang 怎么选</a><a href="#read-04-10-args">推理服务核心启动参数调优速查</a></div>
 <p>直接拿 HuggingFace <code>transformers</code> 的 <code>.generate()</code> 部署一个 70B 模型，单请求还能跑，并发一上来吞吐立刻跌穿地板、显存瞬间 OOM。原因不是 PyTorch 慢，而是<strong>自回归推理的两个阶段具有截然相反的硬件特征，且变长 KV Cache 会把传统静态显存分配切成碎片</strong>。</p>
 <p>读完本篇，你应该能讲清 Prefill 与 Decode 为什么一个是算力瓶颈、一个是带宽瓶颈，理解 PagedAttention、Continuous Batching 和 Prefix Caching（RadixAttention）各自解决什么问题，并分清 vLLM 与 SGLang 的设计侧重。</p>
 <h2 id="read-04-10-roofline">推理的两面性：Prefill 算力受限，Decode 带宽受限</h2>
@@ -4155,8 +4176,8 @@ L_PPO = E [ min( r_t(θ) · A_t ,  clip(r_t(θ), 1 - ε, 1 + ε) · A_t ) ]  -  
 <td><strong>排障或极限扣显存开关</strong>：关闭图录制可省下 <code>1–3 GB</code> 图显存且启动更快，但小 Batch 解码延迟会明显变慢，<strong>正式生产环境保持关闭（即默认启用 CUDA Graph）</strong></td>
 </tr>
 </tbody>
-</table><footer><a href="#read-04-09">← 工程篇：训练优化</a><a href="#read-04-11">工程篇：部署与成本 →</a></footer></article>
-<article id="read-04-11" hidden><a href="#m04">← 04 大语言模型</a><h1>工程篇：部署与成本</h1><div class="contents"><a href="#read-04-11-metrics">线上服务的四个核心指标（SLA）</a><a href="#read-04-11-quant">量化：把显存占用和带宽读取直接砍半甚至砍到四分之一</a><a href="#read-04-11-pruning">结构化剪枝瘦身（Minitron 路线）：补齐压缩三剑客</a><a href="#read-04-11-speculative">推测解码：一次验证多个词元，打破串行宿命</a><a href="#read-04-11-disagg">PD 分离：把预填充和解码拆到不同机器上</a><a href="#read-04-11-cost">降本实操清单：按投入产出比排序</a><a href="#read-04-11-hetero">端侧与国产算力（昇腾 NPU）适配要点</a></div>
+</table><footer><a href="#read-04-09">← 工程篇：训练优化</a><a href="#read-04-11">工程篇：部署与成本 →</a></footer></div></article>
+<article id="read-04-11" hidden><aside class="toc" aria-label="本篇目录"><a class="back-link" href="#m04">← 04 大语言模型</a><a class="toc-h1" href="#read-04-11">工程篇：部署与成本</a><div class="toc-title">本篇目录</div><div class="toc-list"><a href="#read-04-11-metrics"><i>01</i><span>线上服务的四个核心指标（SLA）</span></a><a href="#read-04-11-quant"><i>02</i><span>量化：把显存占用和带宽读取直接砍半甚至砍到四分之一</span></a><a href="#read-04-11-pruning"><i>03</i><span>结构化剪枝瘦身（Minitron 路线）：补齐压缩三剑客</span></a><a href="#read-04-11-speculative"><i>04</i><span>推测解码：一次验证多个词元，打破串行宿命</span></a><a href="#read-04-11-disagg"><i>05</i><span>PD 分离：把预填充和解码拆到不同机器上</span></a><a href="#read-04-11-cost"><i>06</i><span>降本实操清单：按投入产出比排序</span></a><a href="#read-04-11-hetero"><i>07</i><span>端侧与国产算力（昇腾 NPU）适配要点</span></a></div></aside><div class="abody"><div class="mobile-back"><a class="back-link" href="#m04">← 04 大语言模型</a></div><h1>工程篇：部署与成本</h1><div class="contents"><a href="#read-04-11-metrics">线上服务的四个核心指标（SLA）</a><a href="#read-04-11-quant">量化：把显存占用和带宽读取直接砍半甚至砍到四分之一</a><a href="#read-04-11-pruning">结构化剪枝瘦身（Minitron 路线）：补齐压缩三剑客</a><a href="#read-04-11-speculative">推测解码：一次验证多个词元，打破串行宿命</a><a href="#read-04-11-disagg">PD 分离：把预填充和解码拆到不同机器上</a><a href="#read-04-11-cost">降本实操清单：按投入产出比排序</a><a href="#read-04-11-hetero">端侧与国产算力（昇腾 NPU）适配要点</a></div>
 <p>模型训完上线，账单往往比训练本身更吓人：如果一个日活百万的应用每次请求多耗 2 分钱，一年就是上千万的算力成本。把推理单价打下来同时不把用户体验（首字响应、吐字速度、回答质量）打崩，靠的是四把手术刀：<strong>量化、推测解码、预填充与解码分离（PD 分离）、以及围绕 SLA 指标的精准容量规划</strong>。</p>
 <p>读完本篇，你应该能看懂核心延迟与吞吐指标之间的关系，分清 W4A16、W8A8 和 KV Cache 量化的适用场景，算清推测解码的加速条件，并理解为什么高并发生产集群普遍转向 PD 分离架构。</p>
 <h2 id="read-04-11-metrics">线上服务的四个核心指标（SLA）</h2>
@@ -4307,8 +4328,8 @@ L_PPO = E [ min( r_t(θ) · A_t ,  clip(r_t(θ), 1 - ε, 1 + ε) · A_t ) ]  -  
 <td>① <strong>精度坑</strong>：早期算子或部分量化路径在 FP16 下易上溢 <code>NaN</code>，优先确认 CANN 版本对原生 BF16 与 W8A8 量化的完整支持；② <strong>自定义算子</strong>：FlashAttention、MLA、MoE 融合算子需走 Ascend C / ATB 加速库替代 CUDA/Triton，未融合的回退算子会让吞吐暴跌数倍；③ <strong>通信拓扑</strong>：跨卡走 HCCL，需严格对齐板内/机内拓扑切分 TP，避免跨环通信打满带宽</td>
 </tr>
 </tbody>
-</table><footer><a href="#read-04-10">← 工程篇：推理引擎</a><a href="#read-04-12">高效架构 →</a></footer></article>
-<article id="read-04-12" hidden><a href="#m04">← 04 大语言模型</a><h1>高效架构</h1><div class="contents"><a href="#read-04-12-taxonomy">三大路线的底层机制与状态容量</a><a href="#read-04-12-crossover">硬件真相：在什么上下文长度才真正出现“交叉点”</a><a href="#read-04-12-recall">能力短板：为什么纯线性架构至今没能彻底取代 Transformer</a><a href="#read-04-12-hybrid">工业界共识：混合架构成为下一代长上下文最优解</a></div>
+</table><footer><a href="#read-04-10">← 工程篇：推理引擎</a><a href="#read-04-12">高效架构 →</a></footer></div></article>
+<article id="read-04-12" hidden><aside class="toc" aria-label="本篇目录"><a class="back-link" href="#m04">← 04 大语言模型</a><a class="toc-h1" href="#read-04-12">高效架构</a><div class="toc-title">本篇目录</div><div class="toc-list"><a href="#read-04-12-taxonomy"><i>01</i><span>三大路线的底层机制与状态容量</span></a><a href="#read-04-12-crossover"><i>02</i><span>硬件真相：在什么上下文长度才真正出现“交叉点”</span></a><a href="#read-04-12-recall"><i>03</i><span>能力短板：为什么纯线性架构至今没能彻底取代 Transformer</span></a><a href="#read-04-12-hybrid"><i>04</i><span>工业界共识：混合架构成为下一代长上下文最优解</span></a></div></aside><div class="abody"><div class="mobile-back"><a class="back-link" href="#m04">← 04 大语言模型</a></div><h1>高效架构</h1><div class="contents"><a href="#read-04-12-taxonomy">三大路线的底层机制与状态容量</a><a href="#read-04-12-crossover">硬件真相：在什么上下文长度才真正出现“交叉点”</a><a href="#read-04-12-recall">能力短板：为什么纯线性架构至今没能彻底取代 Transformer</a><a href="#read-04-12-hybrid">工业界共识：混合架构成为下一代长上下文最优解</a></div>
 <p>过去几年涌现了大量宣称“线性复杂度、吊打 Transformer”的新架构，但真正上千卡预训练并大规模商用后，大多数在 4K–16K 长度上既没有跑赢 FlashAttention，又在精确回忆任务上丢了精度。<strong>理论 FLOPs 少，绝不等于在现代 GPU 上跑得快；状态恒定，也必然伴随信息容量上限。</strong></p>
 <p>本篇聚焦前沿核心问题：<strong>稀疏注意力、线性注意力/状态空间模型（SSM）与混合架构，各自到底在什么上下文长度、什么硬件约束和什么任务下真正占优？</strong></p>
 <h2 id="read-04-12-taxonomy">三大路线的底层机制与状态容量</h2>
@@ -4392,8 +4413,8 @@ L_PPO = E [ min( r_t(θ) · A_t ,  clip(r_t(θ), 1 - ε, 1 + ε) · A_t ) ]  -  
 <ol>
 <li><strong>状态能否按需扩容</strong>？能否让线性状态只在遇到高信息熵/高价值内容时动态分配额外记忆槽，而不是静态写死 <code>7:1</code> 比例？</li>
 <li><strong>推理引擎生态适配</strong>：混合架构同时拥有“固定循环状态（需按请求快照以支持前缀缓存与回滚）”和“动态分页 KV Cache”，如何像 RadixAttention 那样对循环状态做高效的树状共享与分叉缓存，仍是推理系统层的前沿难题。</li>
-</ol><footer><a href="#read-04-11">← 工程篇：部署与成本</a><a href="#read-04-13">持续学习 →</a></footer></article>
-<article id="read-04-13" hidden><a href="#m04">← 04 大语言模型</a><h1>持续学习</h1><div class="contents"><a href="#read-04-13-where">先做架构抉择：新知识到底该写进哪里</a><a href="#read-04-13-methods">参数写入的三条技术路线</a><a href="#read-04-13-measure">如何科学测量“遗忘”与“真学会”</a><a href="#read-04-13-frontier">前沿方向：测试时训练（TTT）与嵌套快慢权重</a></div>
+</ol><footer><a href="#read-04-11">← 工程篇：部署与成本</a><a href="#read-04-13">持续学习 →</a></footer></div></article>
+<article id="read-04-13" hidden><aside class="toc" aria-label="本篇目录"><a class="back-link" href="#m04">← 04 大语言模型</a><a class="toc-h1" href="#read-04-13">持续学习</a><div class="toc-title">本篇目录</div><div class="toc-list"><a href="#read-04-13-where"><i>01</i><span>先做架构抉择：新知识到底该写进哪里</span></a><a href="#read-04-13-methods"><i>02</i><span>参数写入的三条技术路线</span></a><a href="#read-04-13-measure"><i>03</i><span>如何科学测量“遗忘”与“真学会”</span></a><a href="#read-04-13-frontier"><i>04</i><span>前沿方向：测试时训练（TTT）与嵌套快慢权重</span></a></div></aside><div class="abody"><div class="mobile-back"><a class="back-link" href="#m04">← 04 大语言模型</a></div><h1>持续学习</h1><div class="contents"><a href="#read-04-13-where">先做架构抉择：新知识到底该写进哪里</a><a href="#read-04-13-methods">参数写入的三条技术路线</a><a href="#read-04-13-measure">如何科学测量“遗忘”与“真学会”</a><a href="#read-04-13-frontier">前沿方向：测试时训练（TTT）与嵌套快慢权重</a></div>
 <p>大语言模型一经预训练完成，它的参数世界就被冻结在了知识截止日期（Knowledge Cutoff）那天。新发布的框架 API、刚修订的法律条款、企业内部新上线的业务规则，模型一无所知。更棘手的是，如果你直接拿新数据去继续微调权重，经常会发现<strong>新知识刚背下来，旧的通用推理和代码能力就掉了一大截</strong>。</p>
 <p>本篇聚焦<strong>把新知识直接写入模型参数时的核心难题——稳定性与可塑性困境、参数更新方法及遗忘测量</strong>；通过外部检索库实时更新知识见 <code>06-RAG与知识系统</code>，通过工作记忆与技能演化积累任务经验见 <code>07-智能体</code>。</p>
 <h2 id="read-04-13-where">先做架构抉择：新知识到底该写进哪里</h2>
@@ -4497,7 +4518,7 @@ L_PPO = E [ min( r_t(θ) · A_t ,  clip(r_t(θ), 1 - ε, 1 + ε) · A_t ) ]  -  
 <li><strong>测试时训练（Test-Time Training, TTT）</strong>：在推理时面对陌生复杂上下文或新领域任务，利用当前输入构造自监督任务（或利用外部反馈），<strong>临时在局部快速权重（Fast Weights）上跑几步梯度下降更新参数</strong>，任务结束再重置或选择性沉淀。某种意义上，线性注意力的隐藏状态更新 <code>S_t</code> 本身就可以看成是在压缩历史数据上做在线梯度下降。</li>
 <li><strong>睡眠-清醒式分层巩固（Sleep-Wake Consolidation）</strong>：清醒（在线服务）阶段，新信息实时写入检索库（<code>06</code>）与情节记忆（<code>07</code>），零遗忘风险；睡眠（离线周期）阶段，系统筛选出高频、高价值、跨任务通用的新知识与成功轨迹，合成多视角训练样本，配合通用回放数据做定期增量训练，把“短期外存记忆”安全巩固为“长期参数直觉”。</li>
 </ol>
-<p>这套 <strong>“实时外存 + 周期性参数巩固”</strong> 的双轨体系，正是目前平衡知识时效性、精确溯源与深层泛化能力最具可行性的演进路径。</p><footer><a href="#read-04-12">← 高效架构</a><a href="#m04">返回目录 ↑</a></footer></article>
+<p>这套 <strong>“实时外存 + 周期性参数巩固”</strong> 的双轨体系，正是目前平衡知识时效性、精确溯源与深层泛化能力最具可行性的演进路径。</p><footer><a href="#read-04-12">← 高效架构</a><a href="#m04">返回目录 ↑</a></footer></div></article>
 <script>
 const $=s=>document.querySelector(s)
 const groups=[...document.querySelectorAll('details')]
@@ -4544,21 +4565,37 @@ function filter(){
 }
 const homeTitle=document.title
 const articles=[...document.querySelectorAll('article')]
+function markToc(){
+  const reading=articles.find(a=>!a.hidden)
+  if(!reading)return
+  const hs=[...reading.querySelectorAll('h2[id]')]
+  const tocLinks=[...reading.querySelectorAll('.toc-list a')]
+  if(!hs.length||!tocLinks.length)return
+  const atBottom=window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-24
+  const current=atBottom?hs[hs.length-1]:(hs.filter(h=>h.getBoundingClientRect().top<=110).pop()||hs[0])
+  tocLinks.forEach(a=>{
+    const on=a.getAttribute('href')==='#'+current.id
+    if(on&&!a.classList.contains('active'))a.scrollIntoView({block:'nearest'})
+    a.classList.toggle('active',on)
+  })
+}
 function jump(){
   const target=document.getElementById(location.hash.slice(1))
   const reading=target?.closest('article')
   document.body.classList.toggle('reading',!!reading)
   articles.forEach(a=>a.hidden=a!==reading)
   document.title=reading?reading.querySelector('h1').textContent+' · Know':homeTitle
-  if(reading && target!==reading){target.scrollIntoView();return}
-  if(reading||location.hash==='#top'){window.scrollTo(0,0);return}
+  if(reading && target!==reading){target.scrollIntoView();markToc();return}
+  if(reading||location.hash==='#top'){window.scrollTo(0,0);markToc();return}
   const g=groups.find(g=>'#'+g.id===location.hash)
   if(!g)return
   if(g.hidden){$('input').value='';filter()}
   g.open=true
   g.scrollIntoView()
 }
-links.forEach(a=>a.onclick=()=>{if(location.hash===a.hash)jump()})
+document.querySelectorAll('nav a, aside.toc a, .contents a').forEach(a=>{
+  a.onclick=()=>{if(location.hash===a.hash)jump()}
+})
 groups.forEach(g=>g.ontoggle=sync)
 $('input').oninput=filter
 $('#expand').onclick=()=>{
@@ -4571,7 +4608,7 @@ $('#path').onclick=()=>{
   if(!$('#route').hidden)$('#route').scrollIntoView({block:'start'})
 }
 window.onhashchange=jump
-window.onscroll=mark
+window.onscroll=()=>document.body.classList.contains('reading')?markToc():mark()
 filter()
 jump()
 </script>

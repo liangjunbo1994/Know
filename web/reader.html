@@ -73,10 +73,31 @@ li p{font-size:14px;margin-top:2px;overflow-wrap:anywhere}
 .read,article a{color:var(--blue)}
 .read:hover,article a:hover{text-decoration:underline;text-underline-offset:4px}
 body.reading :is(.cover,main,header input){display:none}
-article{width:min(740px,90%);margin:36px auto 80px;line-height:1.85;overflow-wrap:anywhere}
-article h1{font-size:clamp(29px,4vw,40px);margin:22px 0}
-.contents{display:grid;gap:5px;padding:14px 18px;background:var(--wash);font-size:15px;counter-reset:part}
+article{width:min(1080px,92%);margin:32px auto 80px;display:grid;grid-template-columns:230px minmax(0,740px);gap:48px;justify-content:center;line-height:1.85;overflow-wrap:anywhere}
+.abody{min-width:0}
+.mobile-back,.contents{display:none}
+aside.toc{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow-y:auto;padding:4px 8px 16px 0;scrollbar-width:thin}
+aside.toc .back-link{display:inline-block;font-size:13.5px;margin:0 0 12px 10px;color:var(--muted)}
+aside.toc .back-link:hover{color:var(--blue);text-decoration:none}
+aside.toc .toc-h1{display:block;font-weight:700;font-size:15px;line-height:1.4;color:var(--ink);padding:0 10px 10px;border-bottom:1px solid var(--line);margin-bottom:10px}
+aside.toc .toc-h1:hover{color:var(--blue);text-decoration:none}
+aside.toc .toc-title{font:600 12px ui-monospace,monospace;color:var(--muted);letter-spacing:.12em;padding:0 10px 6px}
+.toc-list{display:flex;flex-direction:column;gap:2px}
+.toc-list a{display:flex;align-items:baseline;gap:8px;padding:6px 10px;border-radius:6px;border-left:2px solid transparent;font-size:13.5px;line-height:1.45;color:#3b4d6b;transition:background .15s,color .15s}
+.toc-list a i{font:500 12px ui-monospace,monospace;color:#8a9bb5;flex-shrink:0}
+.toc-list a:hover{background:var(--wash);color:var(--blue);text-decoration:none}
+.toc-list a.active{background:var(--wash);color:var(--blue);font-weight:600;border-left-color:var(--blue)}
+.toc-list a.active i{color:var(--blue)}
+article h1{font-size:clamp(29px,4vw,40px);margin:8px 0 20px}
+.contents{gap:5px;padding:14px 18px;background:var(--wash);font-size:15px;counter-reset:part;border-radius:8px;margin-bottom:18px}
 .contents a:before{counter-increment:part;content:counter(part,decimal-leading-zero);margin-right:12px;font:13px monospace;color:var(--muted)}
+@media(max-width:960px){
+ article{display:block;width:min(740px,90%)}
+ aside.toc{display:none}
+ .mobile-back{display:block;margin-bottom:8px}
+ .contents{display:grid}
+ article h1{margin:16px 0 18px}
+}
 article h3{font-size:17px;margin:24px 0 8px}
 article h2{scroll-margin-top:24px;font-size:21px;margin:34px 0 12px}
 article p{color:var(--ink);margin:14px 0}
@@ -195,21 +216,37 @@ function filter(){
 }
 const homeTitle=document.title
 const articles=[...document.querySelectorAll('article')]
+function markToc(){
+  const reading=articles.find(a=>!a.hidden)
+  if(!reading)return
+  const hs=[...reading.querySelectorAll('h2[id]')]
+  const tocLinks=[...reading.querySelectorAll('.toc-list a')]
+  if(!hs.length||!tocLinks.length)return
+  const atBottom=window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-24
+  const current=atBottom?hs[hs.length-1]:(hs.filter(h=>h.getBoundingClientRect().top<=110).pop()||hs[0])
+  tocLinks.forEach(a=>{
+    const on=a.getAttribute('href')==='#'+current.id
+    if(on&&!a.classList.contains('active'))a.scrollIntoView({block:'nearest'})
+    a.classList.toggle('active',on)
+  })
+}
 function jump(){
   const target=document.getElementById(location.hash.slice(1))
   const reading=target?.closest('article')
   document.body.classList.toggle('reading',!!reading)
   articles.forEach(a=>a.hidden=a!==reading)
   document.title=reading?reading.querySelector('h1').textContent+' · Know':homeTitle
-  if(reading && target!==reading){target.scrollIntoView();return}
-  if(reading||location.hash==='#top'){window.scrollTo(0,0);return}
+  if(reading && target!==reading){target.scrollIntoView();markToc();return}
+  if(reading||location.hash==='#top'){window.scrollTo(0,0);markToc();return}
   const g=groups.find(g=>'#'+g.id===location.hash)
   if(!g)return
   if(g.hidden){$('input').value='';filter()}
   g.open=true
   g.scrollIntoView()
 }
-links.forEach(a=>a.onclick=()=>{if(location.hash===a.hash)jump()})
+document.querySelectorAll('nav a, aside.toc a, .contents a').forEach(a=>{
+  a.onclick=()=>{if(location.hash===a.hash)jump()}
+})
 groups.forEach(g=>g.ontoggle=sync)
 $('input').oninput=filter
 $('#expand').onclick=()=>{
@@ -222,7 +259,7 @@ $('#path').onclick=()=>{
   if(!$('#route').hidden)$('#route').scrollIntoView({block:'start'})
 }
 window.onhashchange=jump
-window.onscroll=mark
+window.onscroll=()=>document.body.classList.contains('reading')?markToc():mark()
 filter()
 jump()
 </script>

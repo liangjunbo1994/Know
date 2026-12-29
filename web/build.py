@@ -91,23 +91,46 @@ for i, part in enumerate(parts):
             key = f"read-{num}-{article_id}"
             assert all(item[0] != key for item in lessons), key
             source = source.replace("](https://liangjunbo1994.github.io/Know/#read-", "](#read-")
-            # Section anchors preserve bookmarks to the former short lessons.
-            headings = re.findall(r"^## (.+) <!-- (read-[\w-]+) -->$", source, re.M)
-            source = re.sub(r" <!-- (read-[\w-]+) -->", r" {#\1}", source)
+            # Section anchors preserve bookmarks to the former short lessons; auto-number plain h2s.
+            headings = []
+            out_lines = []
+            in_fence = False
+            auto_idx = 0
+            for ln in source.splitlines():
+                if ln.strip().startswith("```"):
+                    in_fence = not in_fence
+                if not in_fence and ln.startswith("## "):
+                    m_h = re.match(r"^## (.+?) <!-- (read-[\w-]+) -->$", ln)
+                    if m_h:
+                        raw_label, anchor = m_h.group(1).strip(), m_h.group(2)
+                    else:
+                        auto_idx += 1
+                        raw_label = ln[3:].strip()
+                        anchor = f"{key}-s{auto_idx:02d}"
+                    headings.append((raw_label.replace("`", ""), anchor))
+                    ln = f"## {raw_label} {{#{anchor}}}"
+                out_lines.append(ln)
+            source = "\n".join(out_lines)
             source = compile_diagrams(source)
             body = markdown.markdown(source, extensions=["tables", "fenced_code", "attr_list"])
             assert not any(re.search(r"\n\s*(?:-\s|\d+\.\s)", m.group(1))
                            for m in re.finditer(r"<p>([\s\S]*?)</p>", body)), f"Unrendered list in {path}"
+            side_toc = ""
             if headings:
                 toc = "".join(f'<a href="#{anchor}">{escape(label)}</a>'
                               for label, anchor in headings)
                 body = body.replace("</h1>", f'</h1><div class="contents">{toc}</div>', 1)
+                side_items = "".join(
+                    f'<a href="#{anchor}"><i>{idx:02d}</i><span>{escape(label)}</span></a>'
+                    for idx, (label, anchor) in enumerate(headings, 1)
+                )
+                side_toc = f'<div class="toc-title">本篇目录</div><div class="toc-list">{side_items}</div>'
                 search_key = key
             def size_table(match):
                 columns = len(re.findall(r"<th(?:\s|>)", match.group(1)))
                 return f'<table class="table-{columns}">{match.group(1)}</table>'
             body = re.sub(r"<table>(.*?)</table>", size_table, body, flags=re.S)
-            lessons.append((key, topic, num, escape(title), body))
+            lessons.append((key, topic, num, escape(title), body, side_toc))
             topic = f'<a class="read" href="#{key}">{topic}</a>'
         search = f' data-article="{search_key}"' if search_key else ""
         rows.append(f'<li{search}><i>{j:02d}</i><div><b>{topic}</b>'
@@ -127,14 +150,18 @@ if "--scaffold" in sys.argv:
     for name in ("papers", "implementations", "notebooks", "assets", "projects"):
         (study / name).mkdir(exist_ok=True)
 articles = []
-for k, (key, topic, num, module, body) in enumerate(lessons):
+for k, (key, topic, num, module, body, side_toc) in enumerate(lessons):
     prev = (f'<a href="#{lessons[k-1][0]}">← {lessons[k-1][1]}</a>'
             if k else '<a href="#top">← 学习地图</a>')
     nxt = (f'<a href="#{lessons[k+1][0]}">{lessons[k+1][1]} →</a>'
            if k+1 < len(lessons) else f'<a href="#m{num}">返回目录 ↑</a>')
-    articles.append(f'<article id="{key}" hidden><a href="#m{num}">← {num} {module}</a>'
-                    f'{body}'
-                    f'<footer>{prev}{nxt}</footer></article>')
+    back = f'<a class="back-link" href="#m{num}">← {num} {module}</a>'
+    articles.append(
+        f'<article id="{key}" hidden>'
+        f'<aside class="toc" aria-label="本篇目录">{back}<a class="toc-h1" href="#{key}">{topic}</a>{side_toc}</aside>'
+        f'<div class="abody"><div class="mobile-back">{back}</div>{body}<footer>{prev}{nxt}</footer></div>'
+        f'</article>'
+    )
 page = (root / "web/reader.html").read_text(encoding="utf8")
 for key, value in dict(menu="".join(menu), blocks="\n".join(blocks), modules=len(parts), count=count,
                        articles="\n".join(articles), route=escape(intro.strip().splitlines()[-1])).items():
