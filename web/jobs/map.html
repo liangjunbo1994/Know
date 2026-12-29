@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>北京招聘地图 · Know</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../map.css">
+<script src="../map.js" defer></script>
+</head>
+<body>
+{{header}}
+<main class="wrap">
+<div class="heading">
+  <div><small id="stamp">BOSS 直聘 · 北京</small><h1>北京招聘地图</h1></div>
+  <div id="metrics" aria-live="polite"></div>
+</div>
+<form id="filters" class="tools" role="search">
+  <select id="kind" aria-label="岗位类型"><option value="算法">核心算法</option><option value="应用">应用研发</option><option value="系统">训练与推理系统</option><option value="">全部类型</option></select>
+  <select id="direction" aria-label="技术方向"><option value="">全部方向</option></select>
+  <select id="district" aria-label="行政区"><option value="">全北京</option></select>
+  <select id="minimum" aria-label="月薪下限"><option value="0">不限月薪</option><option value="20">20K 起</option><option value="30">30K 起</option><option value="40">40K 起</option><option value="50">50K 起</option><option value="60">60K 起</option></select>
+  <input type="search" id="search" aria-label="搜索公司、职位、技能或商圈" placeholder="搜索公司、职位、技能或商圈">
+  <button type="button" id="clearFilters">重置筛选</button>
+</form>
+<div class="originBar">
+  <button id="originButton"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 0v5m0 14v5M0 12h5m14 0h5"/></svg><span>设置通勤起点</span></button>
+  <select id="radius" aria-label="直线距离范围" hidden><option value="0">不限距离</option><option value="5">5 km 内</option><option value="10">10 km 内</option><option value="15">15 km 内</option><option value="20">20 km 内</option><option value="25">25 km 内</option><option value="30">30 km 内</option></select>
+  <p id="hint">设置起点后可按直线距离筛选，位置仅在本机使用。</p>
+  <button id="unknown" hidden></button>
+</div>
+<div id="layout">
+  <section id="map" aria-label="商圈分布图">
+    <canvas id="canvas" tabindex="0" aria-label="北京商圈地图，可拖动平移，使用方向键和加减键缩放平移。商圈和岗位也可从列表查看。"></canvas>
+    <div class="modes">
+      <button id="dots" aria-pressed="true">岗位数</button>
+      <button id="heat" aria-pressed="false">热力图</button>
+      <button id="subway" aria-pressed="false">地铁线</button>
+    </div>
+    <div class="zoom">
+      <button id="fit" title="显示全部匹配商圈" aria-label="显示全部匹配商圈"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button>
+      <button id="plus" aria-label="放大">+</button>
+      <button id="minus" aria-label="缩小">−</button>
+    </div>
+    <div id="tip" hidden></div>
+    <button id="picking" hidden>点地图设置起点 · 取消</button>
+    <button id="outside" hidden></button>
+    <p id="legend"></p>
+    <small id="credit">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap 贡献者</a></small>
+  </section>
+  <aside aria-label="查看岗位" id="results">
+    <div class="sidehead">
+      <div class="line"><h2 id="listTitle">商圈排行</h2><select id="sort" aria-label="商圈排序"><option value="count">按岗位数</option><option value="distance">距离优先</option><option value="salary">按薪资中位数</option></select><button id="back" hidden>返回商圈</button></div>
+      <div class="line brief"><div id="subhead"></div><button id="listAll">查看岗位</button></div>
+    </div>
+    <div id="rows" tabindex="0"></div>
+  </aside>
+</div>
+<div id="caption"><p id="coverage" role="status">正在加载数据…</p><p>点击圆点展开商圈，拖动平移。距离为直线估算。</p></div>
+<details id="notes">
+  <summary>地点、距离与薪资怎么算</summary>
+  <p id="sample"></p>
+  <p>沿用岗位的区和商圈标签。同名地铁站、附近车站或地标作为代表点，每个商圈共用一个位置。只有“北京”或区名和商圈疑似不符的记录可在“未定位”核对，不参与距离计算。筛选距离时仍可单独查看这些记录。</p>
+  <p>距离按北京城区局部等距近似计算，四舍五入到 0.1 km，筛选使用舍入前的值。代表点与办公楼可能相差数公里。直线距离无法反映路程、换乘和通勤时间。</p>
+  <p>薪资取每条月薪区间中点，再取中位数。忽略额外薪月，时薪、日薪和面议不参与计算。筛选月薪时按区间下限判断。公司按展示名称去重。</p>
+  <p>初始视野优先展示岗位密集的城区，缩放和平移不改变统计。圆点数字为岗位数，带“等”的圆点合并相邻商圈，点击可放大拆分。热力按商圈岗位数叠加，颜色随当前样本和缩放变化。道路与地铁为简化示意，线路和站点可能不全。</p>
+  <p>底图与站点经简化，取自 <a href="https://download.bbbike.org/osm/bbbike/Beijing/">BBBike 北京提取数据</a>，© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap 贡献者</a>。<a href="../beijing.json">地图数据</a>与<a href="../areas.json">商圈索引</a>按 <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a> 提供。仅作求职参考。</p>
+</details>
+</main>
+<dialog id="originDialog" aria-labelledby="originTitle">
+  <form id="choose">
+    <div class="line"><h2 id="originTitle">通勤起点</h2><button type="button" id="close" aria-label="关闭">×</button></div>
+    <p>输入地铁站名或岗位商圈，也可以直接在地图上选点。位置只在本机使用。</p>
+    <input id="station" type="search" list="stations" placeholder="搜索地铁站或商圈" aria-label="地铁站或商圈" autocomplete="off">
+    <datalist id="stations"></datalist>
+    <div class="options"><button type="submit">使用此地点</button><button type="button" id="pick">在图上选点</button></div>
+    <label id="saveLabel"><input type="checkbox" id="remember"> 在此浏览器记住起点</label>
+    <div class="options"><button type="button" id="restore" hidden>恢复本机预设</button><button type="button" id="forget" hidden>清除起点</button></div>
+  </form>
+</dialog>
+</body>
+</html>

@@ -164,7 +164,18 @@ if "--site" in sys.argv:
         assert set(job["skills"]) == set().union(*sections.values()) <= vocabulary
     site_jobs = output / "jobs"
     site_jobs.mkdir(exist_ok=True)
-    for filename in ("style.css", "app.js", "data.json", "reports.js", "reports.css"):
+    # 地点按区和商圈一起匹配。空值表示待核实，不为整座城市指定坐标。
+    areas = json.loads((jobs / "areas.json").read_text(encoding="utf8"))
+    geography = json.loads((jobs / "beijing.json").read_text(encoding="utf8"))
+    assert set(geography) == {"credit", "paths", "stations"}
+    assert set(areas) == {j["loc"] for j in snapshot["jobs"]
+                          if j["state"] == "完整 JD" and j["loc"] != "北京"}
+    for anchor in areas.values():
+        if anchor is not None:
+            x, y = geography["stations"][anchor] if isinstance(anchor, str) else anchor
+            assert -3000 < x < 3300 and -3500 < y < 2700
+    for filename in ("style.css", "app.js", "data.json", "reports.js", "reports.css",
+                     "map.css", "map.js", "areas.json", "beijing.json"):
         shutil.copyfile(jobs / filename, site_jobs / filename)
 
     # 只将手写能力说明、项目练习与站内学习链接编入公开报告。
@@ -190,7 +201,7 @@ if "--site" in sys.argv:
     (site_jobs / "guide.json").write_text(json.dumps(
         dict(guide=guide, tracks=tracks, lessons=lesson_names), ensure_ascii=False), encoding="utf8")
 
-    routes = {"": "岗位总览", "skills": "技能详解", "tracks": "方向画像", "compare": "需求对比"}
+    routes = {"": "岗位总览", "map": "招聘地图", "skills": "技能详解", "tracks": "方向画像", "compare": "需求对比"}
     for path, label in routes.items():
         base = "../" if path else "./"
         target = site_jobs / path
@@ -203,7 +214,7 @@ if "--site" in sys.argv:
                   f'<span>职位分析</span><a href="{base}../resume/">个人简历</a>'
                   f'<a href="{base}../">学习地图 ↗</a></div></header>'
                   f'<nav aria-label="北京岗位分析"><div class="wrap">{nav}</div></nav>')
-        template = "reports.html" if path else "index.html"
+        template = {"": "index.html", "map": "map.html"}.get(path, "reports.html")
         content = (jobs / template).read_text(encoding="utf8")
         content = content.replace("{{header}}", header).replace("{{path}}", path).replace("{{title}}", label)
         (target / "index.html").write_text(content, encoding="utf8")
