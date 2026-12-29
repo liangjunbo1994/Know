@@ -139,8 +139,9 @@ if "--site" in sys.argv:
     allowed = set("title company loc pay exp edu kind cat industry own ref url skills state sections wording".split())
     assert set(snapshot) == set("date total summary sources jobs checked search full groups".split())
     search = snapshot["search"]
-    assert set(search) == set("terms pages cards unique beijing previous rechecked excluded".split())
+    assert set(search) == set("terms pages cards unique beijing previous rechecked excluded internships unverifiedType".split())
     assert all(type(search[k]) is int and search[k] >= 0 for k in search.keys() - {"rechecked", "terms"})
+    assert search["internships"] + search["unverifiedType"] <= search["excluded"]
     assert search["cards"] >= search["unique"] >= search["beijing"]
     assert snapshot["total"] == search["beijing"] + search["previous"]
     assert snapshot["total"] >= snapshot["full"] == len(snapshot["jobs"]) + search["excluded"]
@@ -168,14 +169,18 @@ if "--site" in sys.argv:
     areas = json.loads((jobs / "areas.json").read_text(encoding="utf8"))
     geography = json.loads((jobs / "beijing.json").read_text(encoding="utf8"))
     assert set(geography) == {"credit", "paths", "stations"}
-    assert set(areas) == {j["loc"] for j in snapshot["jobs"]
-                          if j["state"] == "完整 JD" and j["loc"] != "北京"}
-    for anchor in areas.values():
+    # 复核过的地点索引留在源目录，公开地图只加载本次入选岗位所需的地点。
+    active_locations = {j["loc"] for j in snapshot["jobs"]
+                        if j["state"] == "完整 JD" and j["loc"] != "北京"}
+    assert active_locations <= areas.keys(), active_locations - areas.keys()
+    active_areas = {loc: areas[loc] for loc in sorted(active_locations)}
+    for anchor in active_areas.values():
         if anchor is not None:
             x, y = geography["stations"][anchor] if isinstance(anchor, str) else anchor
             assert -3000 < x < 3300 and -3500 < y < 2700
+    (site_jobs / "areas.json").write_text(json.dumps(active_areas, ensure_ascii=False), encoding="utf8")
     for filename in ("style.css", "app.js", "data.json", "reports.js", "reports.css",
-                     "map.css", "map.js", "areas.json", "beijing.json"):
+                     "map.css", "map.js", "beijing.json"):
         shutil.copyfile(jobs / filename, site_jobs / filename)
 
     # 只将手写能力说明、项目练习与站内学习链接编入公开报告。

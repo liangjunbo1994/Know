@@ -41,7 +41,7 @@ function init({jobs,total,summary,sources,date,checked,full,groups,search}, {gui
   $('split').textContent='共 '+current.length+' 个岗位可分析，含应用和系统岗';
   $('progress').textContent=full+' / '+total+' 份正文 · '+pct(full,total);
   $('fill').style.width=pct(full,total);
-  $('audit').textContent='待补 '+(total-full)+' 份　复核剔除 '+search.excluded+' 岗　入选后失效 '+history+' 岗';
+  $('audit').textContent='缺正文 '+(total-full)+' 份　复核剔除 '+search.excluded+' 岗　入选后失效 '+history+' 岗';
   const terms=Object.entries(search.terms);
   const searchTitle=terms.length+' 组 · '+terms.flatMap(([,v])=>v).length+' 个检索词与筛选过程';
   $('showSearch').textContent=searchTitle+' ↓';
@@ -50,7 +50,7 @@ function init({jobs,total,summary,sources,date,checked,full,groups,search}, {gui
     $('showSearch').setAttribute('aria-expanded',!hide);
     $('showSearch').textContent=hide?searchTitle+' ↓':'收起检索词 ↑';
   };
-  $('scopeNote').textContent=search.pages+' 个列表页共 '+search.cards+' 条记录，按详情 ID 去重后剩 '+search.unique+' 条。其中 '+search.beijing+' 条标记北京，再合并早期独有的 '+search.previous+' 条，共 '+total+' 条。取得 '+full+' 份正文，排除 '+search.excluded+' 份非目标记录，再扣除 '+history+' 份已关闭或过期的入选记录，剩 '+current.length+' 份。';
+  $('scopeNote').textContent=search.pages+' 个列表页共 '+search.cards+' 条记录，按详情 ID 去重后剩 '+search.unique+' 条。其中 '+search.beijing+' 条标记北京，再合并早期独有的 '+search.previous+' 条，共 '+total+' 条。取得 '+full+' 份正文，按职责等条件排除 '+(search.excluded-search.internships-search.unverifiedType)+' 岗，再排除 '+search.internships+' 个实习岗及 '+search.unverifiedType+' 个用工性质待核实的岗位。扣除 '+history+' 个已关闭或过期的入选岗位，剩 '+current.length+' 岗。';
   const review=search.rechecked, old=Object.values(review).reduce((a,b)=>a+b,0);
   $('recheck').textContent='首轮未入选的 '+old+' 岗中，复核了 '+(old-review.待匹配)+' 份正文。按职责找回算法 '+review.算法+' 岗、应用 '+review.应用+' 岗和系统 '+review.系统+' 岗（含历史），仍排除 '+review.排除+' 岗，另有 '+review.待匹配+' 岗未匹配。优先补查旧样本会影响分布。';
   $('terms').innerHTML=terms.map(([g,words])=>'<dt>'+esc(g)+'</dt><dd>'+esc(words.join('、'))+'</dd>').join('');
@@ -65,7 +65,7 @@ function init({jobs,total,summary,sources,date,checked,full,groups,search}, {gui
   function matrix(current) {
     const columns=['互联网','民企','国央企','科研院所','待核实'];
     const row=(name,set)=>[name,set.length,...columns.map(v=>set.filter(j=>(v==='互联网'?j.industry:j.own)===v).length)];
-    const rows=[['范围','合计',...columns],['北京列表',total,...columns.map(k=>summary[k])],
+    const rows=[['范围','合计',...columns],['筛选前列表',total,...columns.map(k=>summary[k])],
       row('核心算法',byKind('算法')),row('应用研发',byKind('应用')),row('训推系统',byKind('系统')),row('当前筛选',current)];
     $('matrix').innerHTML=rows.map((r,i)=>r.map((v,k)=>{
       const tag=i&&k?'b':'small';

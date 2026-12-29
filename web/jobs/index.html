@@ -13,7 +13,7 @@
 <div class="heading"><div><small id="stamp">BOSS 直聘 · 北京</small><h1>北京算法岗位观察</h1></div><button id="method">统计口径</button></div>
 <div id="highlights" aria-label="重点发现"></div>
 <div class="audit"><div><strong>JD 覆盖率</strong> <span id="progress"></span></div><div class="rail"><i id="fill"></i></div><p id="audit"></p></div>
-<div class="method-row"><p class="notice">默认只分析已读取正文、未发现关闭或过期提示的核心算法岗。样本不能推算全市在招总数。</p>
+<div class="method-row"><p class="notice">已排除实习岗。默认查看已读取正文、未见关闭或过期提示的核心算法岗。样本不能推算全市在招总数。</p>
 <button id="showSearch" aria-controls="searchInfo" aria-expanded="false"></button></div>
 <section id="searchInfo" hidden>
 <h2>采集与复核</h2><p id="scopeNote"></p><p id="recheck"></p>
@@ -62,7 +62,8 @@
 <p class="coverage" id="industryNote"></p>
 </section>
 <details id="notes"><summary>数据来源与分类方法</summary>
-<p>北京列表按详情 ID 去重。公司、标题和地点相同的不同 ID 仍分别计数，不能据此推断招聘人数。含实习、校招和多地岗位。薪资与条件取自本轮或早期列表。先读取 JD，再核对公司、职位、地点及职责，未取得正文的不进入岗位明细或技术统计。</p>
+<p>原始列表按详情 ID 去重，用于说明检索覆盖率。公司、标题和地点相同的不同 ID 仍分别计数，不能据此推断招聘人数。薪资与条件取自本轮或早期列表。先读取 JD，再核对公司、职位、地点及职责，未取得正文的不进入岗位明细或技术统计。</p>
+<p>按标题和正文排除实习、实习转正及要求先实习的岗位。日薪且要求在读的按实习处理，用工性质不明确的日薪岗暂不纳入。可直接入职的校招、应届和全职选项保留。仅提及以往实习经历不影响入选。历史岗位也沿用这一口径。</p>
 <p>核心算法以模型设计、训练、效果评测、策略或检索算法为主。应用研发侧重集成、工作流和业务落地。训练与推理系统侧重训练框架、算子、编译优化和推理加速。后端、纯平台运维、单纯标注或报表、职责不清的混合招聘等单独排除。主方向互斥，正文中的技能和方向词允许交叉。</p>
 <p>互联网按 BOSS 行业标签精确计数，不含互联网金融等相邻行业。单位性质按招聘品牌及所属集团的公开依据判断，未必等于实际签约主体。点带下划线的单位性质可查依据。未核实项单列。</p>
 <p>“未见失效”仅表示核对时未见关闭标识或已过截止日期，不能保证仍在招。历史记录只包含已入选但关闭或过期的职位。完整 JD 指详情页可读取的全部职位描述，部分企业只写了简短职责。公开页面只保留结构化字段。</p>

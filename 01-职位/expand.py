@@ -35,6 +35,36 @@ def key(title, company, loc):
     return tuple(map(compact, (title, company, loc)))
 
 
+def internship_title(title):
+    # 同时提供全职入职选项的混合招聘可以保留。全职实习仍算实习。
+    title = norm(title)
+    if re.search(r"非实习|实习生?勿投|不招实习|实习(?:经验|经历)", title):
+        return False
+    if re.search(r"实习生?\s*[/、或]\s*(?:全职|社招|正式|校招)|(?:全职|社招|正式|校招)\s*[/、或]\s*实习", title):
+        return False
+    return bool(re.search(r"实习|(?<![a-z])intern(?:ship)?s?(?![a-z])", title, re.I))
+
+
+def employment_exclusion(title, body, pay, exp):
+    if internship_title(title):
+        return "实习岗（职位名）"
+    text = norm(body)
+    # “实习经验优先”“实习生勿投”以及接受全职的招聘不构成实习要求。
+    if re.search(r"要求(?:能够|可以|能)?参加实习|必须先实习|需先实习", text):
+        return "实习岗（必须参加实习）"
+    if re.search(r"实习\s*[/、或]\s*全职|全职\s*[/、或]\s*实习", text):
+        return ""
+    if re.search(r"[(【]实习生?[)】]|(?:本岗位|本职位|岗位类型|职位类型)(?:为|是|[:：])实习|"
+                 r"可实习周期|实习(?:时长|要求)[:：]|(?:连续|至少)实习\s*\d+\s*个月", text):
+        return "实习岗（JD 明示）"
+    if pay.endswith("元/天") and exp == "未列明":
+        if "在读" in text:
+            return "实习岗（日薪且要求在读）"
+        if not re.search(r"全职|兼职|劳务|外包|自由职业", text + title):
+            return "用工性质待核实（日薪且未列经验）"
+    return ""
+
+
 def uid(url):
     match = re.fullmatch(r"https://(?:www|m)\.zhipin\.com/job_detail/([\w~-]+)\.html", url)
     assert match, url
@@ -137,6 +167,7 @@ def export(folder, output, reports=None):
     assert missing <= index.keys()
     summary = company_info(index, baseline["jobs"])
     public, local, phrases = [], [], []
+    employment = Counter()
     names = {"work":"岗位职责", "need":"任职要求", "plus":"优先项", "other":"其他提及"}
     for i, j in index.items():
         assert uid(j["url"]) == i
@@ -152,6 +183,11 @@ def export(folder, output, reports=None):
             state = "已关闭" if r["closed"] else m.get("state", "完整 JD")
             kind, cat, reason = m["kind"], m["cat"], m["reason"]
             assert kind in ("算法","系统","应用","排除") and (kind == "排除") == bool(reason)
+            if not reason:
+                reason = employment_exclusion(title, r["body"], j["pay"], j["exp"])
+                if reason:
+                    kind, cat = "排除", ""
+                    employment["internships" if reason.startswith("实习岗") else "unverifiedType"] += 1
             evidence = []
             sections = section_skills(r["body"], m.get("start","work"), m.get("needsFrom"), evidence)
             if not reason:
@@ -174,11 +210,15 @@ def export(folder, output, reports=None):
                       [("work","职责技术"),("need","要求技术"),("plus","优先技术"),("other","其他提及")]}})
     search["rechecked"] = revisit(folder, local, reports)
     search["excluded"] = len(details) - len(public)
+    search["internships"] = employment["internships"]
+    search["unverifiedType"] = employment["unverifiedType"]
     write_csv(reports / "技能原句核对.csv", phrases)
     write_csv(reports / "分方向技能统计.csv", skill_table(public))
     write_csv(reports / "北京岗位JD核对表.csv", local)
-    write_csv(reports / "待补采.csv", [r for r in local if not r["正文"]])
+    write_csv(reports / "待补采.csv", [r for r in local if not r["正文"] and not internship_title(r["职位"])])
     write_csv(reports / "已剔除.csv", [r for r in local if r["剔除原因"]])
+    if employment["unverifiedType"]:
+        write_csv(reports / "用工性质待核实.csv", [r for r in local if r["剔除原因"].startswith("用工性质待核实")])
     snapshot = dict(date=baseline["date"], checked=review["date"], total=len(index), full=len(details),
                     search=search, summary=summary, sources=baseline["sources"], jobs=public,
                     groups={name:list(terms) for name,terms in GROUPS.items()})

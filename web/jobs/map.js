@@ -45,7 +45,7 @@ function start({jobs, checked}, anchors, {paths, stations}) {
     district:j.loc.slice(2,j.loc.indexOf('区')+1),
     text:[j.title,j.company,j.loc,j.cat,...j.skills].join(' ').toLowerCase()
   }));
-  $('stamp').textContent = 'BOSS 直聘 · 核对至 ' + checked;
+  $('stamp').textContent = 'BOSS 直聘 · 核对至 ' + checked + ' · 不含实习岗';
   $('sample').textContent = '样本包含 ' + active.length + ' 个已读完整 JD 且核对时未见失效的北京岗位，默认展示核心算法岗。每个详情 ID 只计一次，无法推算全市在招总数或保证岗位仍然有效。';
   for (const d of unique(active.map(j => j.district)).filter(Boolean).sort((a,b)=>a.localeCompare(b,'zh')))
     $('district').add(new Option(d,d));

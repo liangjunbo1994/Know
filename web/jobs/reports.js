@@ -72,7 +72,7 @@ function report(data,{guide,tracks,lessons}){
     q=q.trim().toLowerCase();
     return term.toLowerCase().includes(q)||term===aliases[q];
   };
-  $('stamp').textContent='北京 · BOSS 直聘 · '+data.checked;
+  $('stamp').textContent='北京 · BOSS 直聘 · '+data.checked+' · 不含实习岗';
   $('methodText').textContent=`北京列表共 ${data.total} 个详情 ID，已获取 ${data.full} 份正文。排除 ${data.search.excluded} 条非目标记录与 ${data.jobs.length-jobs.length} 条入选历史记录，剩 ${core.length} 个核心算法、${groups.get('应用研发').length} 个应用研发、${groups.get('训练与推理优化').length} 个训练与推理系统岗位。样本受检索词和详情可得性影响，无法推算全市实时招聘总量。`;
 
   // 完整显示筛选后岗位的结构化标签，在每一处标出匹配的是哪一段。
