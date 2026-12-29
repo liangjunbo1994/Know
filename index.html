@@ -132,7 +132,7 @@ header a.joblink:before{display:none}
 </div>
 <p id="route" hidden>建议路线：有经验工程师直通 04 大语言模型 → 06 RAG与知识系统 → 07 智能体 → 05 多模态大模型；从零系统主线 00 全景 → 01 基础 → 03 语言建模 → 04 大语言模型 → 06 RAG → 07 智能体；视觉与具身方向 02 视觉与 OCR → 05 多模态大模型 → 08 具身智能。搜索「前沿」查看跨章研究问题。</p>
 <p id="empty" role="status" hidden>没有匹配的专题。请更换关键词或切回全部大纲。</p>
-<details id="m00" open><summary><i>00</i><strong>技术发展全景</strong><small>2 个专题</small></summary><div class="topic-group"><ol><li data-article="read-00-01"><i>01</i><div><b><a class="read" href="#read-00-01">人工智能发展时间线</a></b><p>速览 · 1943–2026，按年代追踪神经网络、生成模型、大语言模型与智能体，2023 年起逐年展开</p></div></li><li><i>02</i><div><b><a class="read" href="#read-00-02">核心技术演进关系</a></b><p>重点 · 从特征学习到预训练，理解 Transformer、多模态与后训练的关系</p></div></li></ol></div></details>
+<details id="m00" open><summary><i>00</i><strong>技术发展全景</strong><small>2 个专题</small></summary><div class="topic-group"><ol><li data-article="read-00-01"><i>01</i><div><b><a class="read" href="#read-00-01">人工智能发展时间线</a></b><p>速览 · 1943–2026，按年代追踪神经网络、生成模型、大语言模型与智能体，2023 年起逐年展开</p></div></li><li data-article="read-00-02"><i>02</i><div><b><a class="read" href="#read-00-02">核心技术演进关系</a></b><p>重点 · 从特征学习、硬件驱动架构、三大扩展范式到多模态、RAG 与智能体系统的全景脉络</p></div></li></ol></div></details>
 <details id="m01" open><summary><i>01</i><strong>深度学习基础</strong><small>4 个专题</small></summary><div class="topic-group"><ol><li data-article="read-01-01"><i>01</i><div><b><a class="read" href="#read-01-01">神经网络如何学习</a></b><p>重点 · 神经元与全连接层、激活函数速查、输出与损失函数选型、反向传播和梯度下降</p></div></li><li data-article="read-01-08"><i>02</i><div><b><a class="read" href="#read-01-08">网络结构与信息传递</a></b><p>重点 · MLP、卷积与池化、循环网络和注意力，初始化、残差与归一化</p></div></li><li data-article="read-01-02"><i>03</i><div><b><a class="read" href="#read-01-02">Transformer 的完整计算过程</a></b><p>重点 · 从翻译读懂编码器与解码器，手算注意力，对比 BERT、GPT、T5，推导参数量与 KV 缓存</p></div></li><li data-article="read-01-03"><i>04</i><div><b><a class="read" href="#read-01-03">训练优化与泛化诊断</a></b><p>重点 · 数据划分、批量与训练轮次、优化器与学习率、正则化、评估指标及故障诊断</p></div></li></ol></div></details>
 <details id="m02"><summary><i>02</i><strong>计算机视觉</strong><small>13 个专题</small></summary><div class="topic-group"><h3>图像识别：判断类别与匹配对象</h3><ol><li data-article="read-02-01"><i>01</i><div><b><a class="read" href="#read-02-01">图像分类</a></b><p>重点 · ResNet、ViT、ConvNeXt 与 DINOv3 自监督骨干的关系，CIFAR、ImageNet、CUB 和 Places365 的评测差异</p></div></li><li><i>02</i><div><b><a class="read" href="#read-02-02">图像检索与重识别</a></b><p>速览 · FaceNet、ArcFace、OSNet、TransReID · 人脸验证、行人检索与角度间隔</p></div></li></ol></div><div class="topic-group"><h3>目标定位：从边界框到像素掩码</h3><ol><li><i>03</i><div><b><a class="read" href="#read-02-03">目标检测</a></b><p>重点 · YOLO v1、DETR、DINO、Grounding DINO · 从候选框去重到开放词汇定位</p></div></li><li><i>04</i><div><b><a class="read" href="#read-02-04">图像分割</a></b><p>重点 · U-Net、Mask2Former、SAM 2、SAM 3 · 从像素分类到概念提示分割</p></div></li></ol></div><div class="topic-group"><h3>OCR 与文档智能：从文字定位到结构还原</h3><ol><li><i>05</i><div><b><a class="read" href="#read-02-05">OCR 文字检测</a></b><p>重点 · EAST、DBNet、PAN、DPText-DETR · 倾斜与弯曲文字的边界建模</p></div></li><li><i>06</i><div><b><a class="read" href="#read-02-06">OCR 文字识别</a></b><p>重点 · CRNN、SVTR、PARSeq、SVTRv2 · CTC 对齐与上下文解码</p></div></li><li><i>07</i><div><b><a class="read" href="#read-02-07">OCR 端到端系统</a></b><p>重点 · ABCNet v2、DeepSolo++、PP-OCRv5、PaddleOCR-VL-1.5 · 检测和识别如何共享信息</p></div></li><li><i>08</i><div><b><a class="read" href="#read-02-08">OCR 文档解析</a></b><p>重点 · Donut、Docling、MinerU2.5、PaddleOCR-VL-1.5 · 版面、阅读顺序与结构还原</p></div></li></ol></div><div class="topic-group"><h3>运动分析：从单帧姿态到视频事件</h3><ol><li><i>09</i><div><b><a class="read" href="#read-02-09">关键点与姿态估计</a></b><p>速览 · OpenPose、HRNet、ViTPose、HaMeR · 多人关节关联与三维手部重建</p></div></li><li><i>10</i><div><b><a class="read" href="#read-02-10">目标跟踪</a></b><p>速览 · ByteTrack、OSTrack、OC-SORT · 单目标匹配、遮挡与身份保持</p></div></li><li><i>11</i><div><b><a class="read" href="#read-02-11">视频理解</a></b><p>重点 · SlowFast、VideoMAE、ActionFormer、InternVideo2 · 动作识别、时序定位与视频问答</p></div></li></ol></div><div class="topic-group"><h3>视觉重建：恢复场景几何与图像细节</h3><ol><li><i>12</i><div><b><a class="read" href="#read-02-12">三维视觉</a></b><p>重点 · NeRF、3D Gaussian Splatting、Depth Anything V2、VGGT · 单目深度、多视图几何与新视角合成</p></div></li><li><i>13</i><div><b><a class="read" href="#read-02-13">图像复原</a></b><p>速览 · SwinIR、Restormer、Real-ESRGAN、SUPIR · 去噪、去模糊与扩散先验超分辨率</p></div></li></ol></div></details>
 <details id="m03"><summary><i>03</i><strong>自然语言处理</strong><small>17 个专题</small></summary><div class="topic-group"><h3>技术演进：语言如何表示与建模</h3><ol><li><i>01</i><div><b>统计语言建模</b><p>速览 · 分词、N-gram、平滑与稀疏表示</p></div></li><li><i>02</i><div><b>分布式词表示</b><p>速览 · Word2Vec、GloVe、FastText 与静态词向量的局限</p></div></li><li><i>03</i><div><b>循环序列建模</b><p>速览 · 从 BiLSTM-CRF 实体识别到 Seq2Seq 翻译，理解序列表示的瓶颈</p></div></li><li><i>04</i><div><b>序列注意力演进</b><p>速览 · 从 Seq2Seq 注意力对齐到全自注意力迁移；完整矩阵推导见 01</p></div></li><li><i>05</i><div><b>预训练语言模型</b><p>重点 · 从 ELMo 到 BERT、T5 与 GPT，用分类、问答和摘要对比训练目标</p></div></li></ol></div><div class="topic-group"><h3>经典任务：词句分析与信息抽取</h3><ol><li><i>06</i><div><b>中文分词与词性标注</b><p>速览 · 词边界、未登录词、HMM 与 CRF</p></div></li><li><i>07</i><div><b>句法分析</b><p>速览 · 成分句法、依存关系与歧义消解</p></div></li><li><i>08</i><div><b>命名实体识别</b><p>速览 · BIO 标注、嵌套实体、BiLSTM-CRF 与实体级 F1</p></div></li><li><i>09</i><div><b>关系与事件抽取</b><p>重点 · 实体对、触发词、论元与结构化生成</p></div></li><li><i>10</i><div><b>指代消解与实体链接</b><p>速览 · 跨句共指、实体消歧与知识库对齐</p></div></li></ol></div><div class="topic-group"><h3>经典任务：语义理解与文本生成</h3><ol><li><i>11</i><div><b>文本分类与情感分析</b><p>速览 · 主题、意图、多标签与细粒度情感</p></div></li><li><i>12</i><div><b>语义匹配与自然语言推断</b><p>重点 · 相似度、复述识别、蕴含与矛盾</p></div></li><li><i>13</i><div><b>阅读理解与问答</b><p>重点 · 抽取式、生成式、多跳推理与不可回答问题</p></div></li><li><i>14</i><div><b>机器翻译</b><p>速览 · 统计翻译、神经翻译、低资源语言与 BLEU</p></div></li><li><i>15</i><div><b>自动摘要</b><p>速览 · 抽取与生成、多文档归纳、ROUGE 与事实一致性</p></div></li><li><i>16</i><div><b>对话系统</b><p>速览 · 意图识别、槽位填充、状态跟踪与多轮响应</p></div></li><li><i>17</i><div><b>文本纠错与改写</b><p>速览 · 拼写、语法、风格迁移与语义保持</p></div></li></ol></div></details>
@@ -436,6 +436,10 @@ header a.joblink:before{display:none}
 <td><strong>语言模型缩放定律</strong> 量化模型参数、训练数据、计算量与语言模型损失的经验关系，为分配训练预算提供依据。</td>
 </tr>
 <tr>
+<td>2020.04</td>
+<td><strong>DPR 稠密段落检索</strong> 用双编码器对比学习把文本检索从关键词匹配推向稠密向量空间，奠定现代 RAG 向量召回基础。</td>
+</tr>
+<tr>
 <td>2020.05</td>
 <td><strong>RAG</strong> 把外部文档检索与生成模型结合。知识可以随索引更新，回答质量也开始取决于检索是否命中。</td>
 </tr>
@@ -549,6 +553,10 @@ header a.joblink:before{display:none}
 </tr>
 <tr>
 <td>2023.05</td>
+<td><strong>GQA 分组查询注意力</strong> 让多组查询头共享键值头，在多头表达能力与推理 KV 缓存显存之间取得平衡，成为此后开源大模型标配。</td>
+</tr>
+<tr>
+<td>2023.05</td>
 <td><strong>DPO</strong> 从偏好对直接优化策略，简化了偏好训练流程。</td>
 </tr>
 <tr>
@@ -586,6 +594,10 @@ header a.joblink:before{display:none}
 <tr>
 <td>2023.10</td>
 <td><strong>SWE-bench</strong> 把真实代码仓库中的问题与测试用例组成评测，要求模型在项目上下文里定位问题、修改代码并通过测试。</td>
+</tr>
+<tr>
+<td>2023.12</td>
+<td><strong>Mamba</strong> 让状态空间模型的循环转移矩阵随当前输入动态变化，以线性复杂度处理长序列，推动后续混合注意力架构发展。</td>
 </tr>
 <tr>
 <td>2023.12</td>
@@ -704,6 +716,10 @@ header a.joblink:before{display:none}
 <td><strong>Gemini Robotics</strong> 从多模态理解扩展到机器人控制，配套的具身推理模型侧重空间关系与动作规划。</td>
 </tr>
 <tr>
+<td>2025.04</td>
+<td><strong>A2A 协议</strong> 定义不同厂商与框架的智能体之间发现能力、委派任务和同步状态的通信规范，与连接工具的 MCP 形成互补。</td>
+</tr>
+<tr>
 <td>2025.04.16</td>
 <td><strong>OpenAI o3 与 o4-mini</strong> 把搜索、代码执行和图像分析等工具纳入推理过程，模型可以先获取证据，再据此修改解题路线。</td>
 </tr>
@@ -805,58 +821,152 @@ header a.joblink:before{display:none}
 </tr>
 </tbody>
 </table><footer><a href="#top">← 学习地图</a><a href="#read-00-02">核心技术演进关系 →</a></footer></article>
-<article id="read-00-02" hidden><a href="#m00">← 00 技术发展全景</a><h1>核心技术演进关系</h1>
-<p><strong>Transformer、GPT 和 ChatGPT 分别在哪一层改变了语言模型？</strong> Transformer 改变了序列中信息的传递方式，GPT 用其中的解码器结构做大规模语言预训练，ChatGPT 又通过指令示范和人类反馈调整模型的回答方式。</p>
-<h2>从人工特征到预训练：哪些东西可以复用？</h2>
-<p>早期图像分类常用 HOG 提取边缘方向，再训练分类器。分类出错时，训练只能调整分类器，无法改变 HOG 的提取规则。卷积网络把特征提取也纳入训练，分类损失可以通过反向传播更新卷积核。</p>
-<p>这带来了迁移学习的机会。在大规模分类数据上训练好的视觉骨干，去掉分类头后，仍能给检测器和分割模型提供特征。<strong>预训练让多个下游任务共享学习特征的成本。</strong></p>
-<p>语言模型进一步降低了对人工标注的依赖。把一段文本错开一个位置，前面的词元就是输入，下一个词元就是训练目标。海量原始文本因此可以直接用于训练。</p>
-<h2>从 RNN 到 Transformer：信息怎样跨位置传递？</h2>
-<p>RNN 逐步更新隐藏状态。第 100 个位置要利用第 1 个位置的信息，需要经过 99 次状态传递。早期翻译模型引入注意力，让解码器在生成每个词时，直接读取相关的编码器状态，但编码器本身仍要按顺序计算。</p>
-<p>Transformer 把注意力也用于序列内部。一次全局自注意力就能让第 100 个位置读取第 1 个位置。训练时，已知序列中的各位置可以并行计算。代价是序列长度翻倍时，全局注意力要计算的成对分数约增至四倍。</p>
-<p><strong>训练并行和生成并行是两回事。</strong> GPT 训练时用因果掩码挡住未来词元，生成时仍要先得到当前词元，才能将它作为下一步的输入。</p>
-<h2>同一种结构，为什么能长出不同能力？</h2>
+<article id="read-00-02" hidden><a href="#m00">← 00 技术发展全景</a><h1>核心技术演进关系</h1><div class="contents"><a href="#read-00-02-repr">第一条主线：从手工特征到自监督预训练底座</a><a href="#read-00-02-arch">第二条主线：信息传递与硬件瓶颈如何塑造网络架构</a><a href="#read-00-02-scaling">第三条主线：训练信号与“三大扩展定律”的接力</a><a href="#read-00-02-systems">第四条主线：跨模态与外部系统闭环（全站知识地图坐标）</a></div>
+<p>人工智能近二十年的技术爆发看着眼花缭乱，但底层其实只围绕四个核心矛盾层层递进：<strong>特征从哪里来？信息与算力怎么受制于硬件？监督与奖励信号怎么突破人类上限？单个冻结模型的固有边界靠什么外部系统补齐？</strong></p>
+<p>读完本篇，你应该能把深度学习、大语言模型、多模态、RAG、智能体与具身智能放进同一张因果演进图里，看清每一代新技术到底是在给上一代的哪个瓶颈“打补丁”。</p>
+<h2 id="read-00-02-repr">第一条主线：从手工特征到自监督预训练底座</h2>
+<p>机器学习的起点是“怎么把原始像素、声音和文字变成计算机能比较的向量”。这一步经历了三代范式迁移：</p>
 <table class="table-3">
 <thead>
 <tr>
-<th>模型</th>
-<th>训练时能看到什么</th>
-<th>学习目标</th>
+<th>代际范式</th>
+<th>核心做法与代表技术</th>
+<th>解决了什么痛点 / 卡在了什么新瓶颈</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>BERT</td>
-<td>被遮盖位置两侧的上下文</td>
-<td>恢复被遮盖的词元</td>
+<td><strong>1. 手工特征 + 浅层分类器</strong></td>
+<td>视觉人工设计边缘算子（HOG / SIFT），文本统计词频（TF-IDF / N-gram），再喂给 SVM 或树模型</td>
+<td>特征提取规则写死，下游分类出错时<strong>梯度传不回特征提取器</strong>，换个场景就得重新设计特征</td>
 </tr>
 <tr>
-<td>GPT</td>
-<td>当前位置及之前的词元</td>
-<td>预测下一个词元</td>
+<td><strong>2. 端到端任务监督学习</strong></td>
+<td>CNN（ResNet）、RNN（BiLSTM）把特征提取与分类头连成一张可求导网络，靠人工标注样本端到端反向传播</td>
+<td>特征能自动学了，但<strong>每个任务都要重新攒几万到上百万条人工标注</strong>，且A任务学到的权重很难直接干B任务</td>
 </tr>
 <tr>
-<td>ViT（监督分类）</td>
-<td>整张图像切成的图块</td>
-<td>预测图像类别</td>
-</tr>
-<tr>
-<td>CLIP</td>
-<td>一批配对的图像与文本</td>
-<td>从候选项中找出正确的图文配对</td>
+<td><strong>3. 自监督预训练 + 下游适配</strong></td>
+<td>从无标注原始数据内部构造预测目标（GPT 预测下一词、BERT 填空、DINOv3 图像自蒸馏），先训通用底座再迁移</td>
+<td><strong>彻底打破人工标注数据量天花板</strong>：全网数万亿词元和海量图片全部变成免费监督信号，多任务从此共享同一个特征底座</td>
 </tr>
 </tbody>
 </table>
-<p>ViT 解决了图像如何进入 Transformer 的问题。CLIP 解决了图像和文字如何比较的问题。两者可以组合，CLIP 的图像编码器就可以采用 ViT。</p>
-<p>要让模型看图回答问题，还要把视觉特征接入语言模型。以 LLaVA 为例，连接层把视觉特征映射到语言模型的输入空间，模型再根据图像和问题逐词生成回答。<strong>图文匹配提供相似度，图文生成还需要学习在视觉条件下预测文本。</strong></p>
-<h2>从续写到指令跟随：训练信号发生了什么变化？</h2>
-<ul>
-<li><strong>预训练</strong>用原文中的下一个词元做监督，学习语言、知识和常见推理模式。</li>
-<li><strong>监督微调（SFT）</strong>用筛选过的指令和回答训练。仍然预测下一个词元，但重点学习给定请求后应该怎样回答。</li>
-<li><strong>偏好优化</strong>利用同一请求下回答的优劣关系。可以先训练奖励模型再用强化学习优化，也可以用 DPO 直接学习偏好。</li>
-<li><strong>可验证奖励</strong>用测试结果或答案校验评价生成结果，适合有明确判定标准的任务。奖励能引导模型提高通过率，效果取决于判定标准能否覆盖真实目标。</li>
-</ul>
-<p>读一个新模型时，先看三个问题。<strong>它改变了信息传递方式吗？训练目标来自哪里？它复用了哪些已经学好的能力？</strong></p><footer><a href="#read-00-01">← 人工智能发展时间线</a><a href="#read-01-01">神经网络如何学习 →</a></footer></article>
+<p><strong>为什么语言领域的预训练统一得比视觉更彻底？</strong> 视觉里分类输出类别号、检测输出坐标框、分割输出像素掩码，任务接口各不相同（见 <code>02-计算机视觉</code>）；而自然语言天然可以把翻译、摘要、代码编写、逻辑推理<strong>全部统一改写成“给定上文前缀，续写下一个词元”</strong>，这直接促成了通用大语言模型（<code>04-大语言模型</code>）的诞生。</p>
+<h2 id="read-00-02-arch">第二条主线：信息传递与硬件瓶颈如何塑造网络架构</h2>
+<p>网络架构并不是纯数学游戏，而是被 <strong>GPU 硬件物理定律</strong>逼着演进的——过去十年，GPU 的矩阵乘法算力（FLOPs）暴涨了几十倍，但<strong>显存容量与显存读写带宽（Memory Bandwidth）涨得慢得多</strong>。谁能让数据少进出显存、多在片上并行做矩阵乘，谁就会胜出：</p>
+<table class="table-4">
+<thead>
+<tr>
+<th>架构演进阶段</th>
+<th>信息传递方式</th>
+<th>突破了什么旧瓶颈</th>
+<th>撞上了什么新硬件墙</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>循环网络 (RNN / LSTM)</strong></td>
+<td>沿时间步 <code>1 → T</code> 串行递推单个隐藏状态向量</td>
+<td>能处理任意变长序列</td>
+<td><strong>训练无法沿时间并行</strong>（GPU 空转），且第 1 个词的信息传百步后严重衰减</td>
+</tr>
+<tr>
+<td><strong>原始 Transformer</strong></td>
+<td>全局自注意力让任意两位置一步直连，训练全序列并行矩阵乘</td>
+<td>彻底吃满 GPU 并行算力，远距离依赖直达</td>
+<td>注意力矩阵读写显存随长度 <code>O(T²)</code> 爆炸；自回归推理时 <strong>KV Cache 吃干显存带宽</strong></td>
+</tr>
+<tr>
+<td><strong>IO 感知与 KV 压缩 (FlashAttention / GQA / MLA)</strong></td>
+<td>分块在 GPU 片上 SRAM 内算完注意力；多头共享键值或压缩成低维潜向量</td>
+<td>训练注意力显存降为 <code>O(T)</code>；推理 KV Cache 体积压降 <strong>8–50 倍</strong>，大幅拉高并发</td>
+<td>稠密模型每扩一倍知识容量，单次推理计算量就同步翻一倍，百亿以上推理太贵</td>
+</tr>
+<tr>
+<td><strong>稀疏混合专家与混合序列 (MoE + 线性/块稀疏注意力)</strong></td>
+<td>FFN 拆成上百个细粒度专家每次只激活少数几个；多数层用 <code>O(1)</code> 线性状态配合少数全局注意力层</td>
+<td><strong>总参数容量与单步计算量解耦</strong>（如 671B 总参仅 37B 激活），百万长上下文吞吐提升数倍</td>
+<td>多机多卡 <code>All-to-All</code> 通信与全部专家权重常驻显存门槛高，推动训推分布式系统演进</td>
+</tr>
+</tbody>
+</table>
+<p>记住一条极核心的工程区分：<strong>Transformer 训练并行，不等于生成并行</strong>。训练时答案已知，用下三角因果掩码就能一次矩阵乘算完所有位置（算力受限 Compute-bound）；在线推理吐字时答案未知，必须吐出第 <code>t</code> 个词才能喂进去算第 <code>t+1</code> 个词，每吐 1 个字都要把几百 GB 权重从显存搬一遍（带宽受限 Bandwidth-bound）——现代推理引擎（PagedAttention、连续批处理、推测解码、PD 分离）全部围绕这道物理鸿沟设计。</p>
+<h2 id="read-00-02-scaling">第三条主线：训练信号与“三大扩展定律”的接力</h2>
+<p>同样一套 Decoder-only 架构，为什么从“只会顺嘴续写网页的基座”一步步进化成了“能独立解奥数题和修代码仓的推理模型”？核心在于<strong>训练监督信号的四次升级</strong>，以及由此接力的<strong>三大扩展范式（Three Scaling Paradigms）</strong>：</p>
+<pre><code class="language-text">[第一棒：预训练扩展 Pre-training Scaling]
+  信号：海量无标注文本的“下一词预测”
+  作用：注入世界知识、语言语法与基础代码逻辑 ──→ 瓶颈：人类高质量自然语料接近枯竭，只会续写不会听令
+          │
+          ▼
+[第二棒：后训练与强化学习扩展 Post-training &amp; RL Scaling]
+  ├─ 阶段 A：监督微调 (SFT)          ──→ 人工/合成高质量示范问答，对齐对话格式与指令遵循（上限受限于示范者水平）
+  ├─ 阶段 B：偏好对齐 (RLHF / DPO)   ──→ 利用“比较优劣比直接写答案容易”，对齐人类主观文风、有用性与安全边界
+  └─ 阶段 C：可验证奖励 RL (GRPO)    ──→ 接入编译器、单元测试与数学判分器，让模型在亿万次自我试错中学会反思与回溯，突破人类示范上限！
+          │
+          ▼
+[第三棒：推理时计算扩展 Test-Time Compute Scaling]
+  机制：不再要求模型面对所有难题都花固定 1 次前向直觉快答（System 1），
+        允许在输出答案前动态分配数千词元的长思维链草稿纸、多次并行采样与验证器筛选（System 2）
+</code></pre>
+<p>看清这三棒接力，就能理解当前行业的主战场转移：当单纯把基座从 100B 堆到 1T 的边际性价比放缓后，<strong>高质量合成数据 + 可验证环境强化学习 + 自适应推理预算分配</strong>成了拉高智能上限的主引擎。</p>
+<h2 id="read-00-02-systems">第四条主线：跨模态与外部系统闭环（全站知识地图坐标）</h2>
+<p>哪怕把单体的纯文本大语言模型训到极致，它依然有三个<strong>靠改模型权重永远解决不了的先天边界</strong>：</p>
+<ol>
+<li><strong>感官单一</strong>：看不见图像版面、听不见语音语调、碰不到三维物理世界；</li>
+<li><strong>知识静态且易幻觉</strong>：权重冻结在训练截止日，装不下企业每天新增的百万份私有文档，硬背长尾事实必出幻觉；</li>
+<li><strong>没有手脚与持久状态</strong>：关在对话框里，没法自己查数据库、跑测试验证代码或跨天推进长程任务。</li>
+</ol>
+<p>为了打破这三个边界，技术树从大模型底座向上生长出了四大系统分支——这也正是本站 <strong><code>00</code>–<code>08</code> 九章知识体系</strong>的完整咬合关系：</p>
+<pre><code class="language-text">                        ┌─→ [06 RAG与知识系统] ──→ 挂载动态外部知识库（解析切分→向量/混合召回→重排溯源），解决知识滞后与事实幻觉
+                        │
+[01 深度学习基础]        ├─→ [07 智能体 Agent]  ──→ 赋予手脚与长程循环（工具调用 / MCP / Skills / 沙盒 Harness / Agentic RL）
+       │                │
+       ├─→ [03 NLP] ────┴─→ [04 大语言模型] (推理与语言认知核心底座)
+       │                           ▲
+       └─→ [02 计算机视觉] ─────────┼─→ [05 多模态大模型] ──→ 打通图文音视频感知与统一生成（CLIP/SigLIP 对齐 → VLM → 实时全模态）
+            (识别/检测/OCR/三维)    │          │
+                                   └──────────┴─→ [08 具身智能] ──→ 接入物理世界闭环（连续控制 RL + Diffusion/流匹配动作生成 + VLA）
+</code></pre>
+<table class="table-2">
+<thead>
+<tr>
+<th>你在工程中要解决的核心问题</th>
+<th>对应的技术演进层与本站章节</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>神经元、反向传播、注意力矩阵与训练故障怎么从零算清？</td>
+<td><code>01 深度学习基础</code>（以及语言侧传统演进 <code>03 自然语言处理</code>）</td>
+</tr>
+<tr>
+<td>图像检测分割、OCR 文档结构化解析、三维重建怎么做？</td>
+<td><code>02 计算机视觉</code>（高精度高吞吐感知器，也是文档入库与具身感知的前置）</td>
+</tr>
+<tr>
+<td>语言大模型怎么选型、预训练、微调、做 RL 对齐、控幻觉与低成本部署？</td>
+<td><code>04 大语言模型</code>（整个现代智能系统的认知与工程中枢）</td>
+</tr>
+<tr>
+<td>怎么让大模型看懂复杂跨页图表、长视频、语音乃至统一生成图像？</td>
+<td><code>05 多模态大模型</code>（对比对齐、跨模态连接与原生全模态流式交互）</td>
+</tr>
+<tr>
+<td>怎么让模型基于企业实时私有数据精准回答、严控引用且不瞎编？</td>
+<td><code>06 RAG与知识系统</code>（用检索存储成本替代昂贵且易遗忘的参数更新）</td>
+</tr>
+<tr>
+<td>怎么让模型自主拆解复杂需求、调工具写代码、跨多步纠错交付结果？</td>
+<td><code>07 智能体</code>（把单次问答升级为“感知—规划—执行—环境验证”闭环）</td>
+</tr>
+<tr>
+<td>怎么把多模态推理与控制策略装进机器人，在真实物理空间导航与操作物体？</td>
+<td><code>08 具身智能</code>（VLA 视觉语言动作模型、模仿学习与物理世界模型）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读任何一篇新论文或新框架时的定位口诀</strong>：先问它改的是<strong>底层信息传递结构</strong>（<code>01/02/04</code>）、<strong>训练监督与奖励信号</strong>（<code>04/05</code>）、<strong>外部知识存取链路</strong>（<code>06</code>），还是<strong>环境交互与执行编排闭环</strong>（<code>07/08</code>）——坐标一定，来龙去脉和工程代价就清楚了一半。</p><footer><a href="#read-00-01">← 人工智能发展时间线</a><a href="#read-01-01">神经网络如何学习 →</a></footer></article>
 <article id="read-01-01" hidden><a href="#m01">← 01 深度学习基础</a><h1>神经网络如何学习</h1><div class="contents"><a href="#read-01-map">全章地图：从数据到能用的模型</a><a href="#read-01-04">神经元、网络层与参数</a><a href="#read-01-05">激活函数：隐藏层如何表达非线性</a><a href="#read-01-06">损失函数：怎样定义一次预测的代价</a><a href="#read-01-07">反向传播：误差怎样分配给每一层</a><a href="#read-01-01-step">梯度下降：从算出梯度到更新权重</a></div>
 <p>一张手写数字图片有 28×28 个像素，答案是 0 到 9 中的一个。我们只给网络看像素和答案，没有标注哪一笔是横、哪一笔是弧。<strong>网络怎样学会把像素变成能区分数字的特征？</strong></p>
 <h2 id="read-01-map">全章地图：从数据到能用的模型</h2>
